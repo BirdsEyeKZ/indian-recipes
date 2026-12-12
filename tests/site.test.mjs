@@ -61,6 +61,7 @@ test("Built dist/ directory contains required pages and sitemap.xml", () => {
     "about/index.html",
     "pantry-101/index.html",
     "privacy-policy/index.html",
+    "cheat-sheet/index.html",
     "sitemap.xml",
   ];
   for (const rel of required) {
@@ -70,7 +71,7 @@ test("Built dist/ directory contains required pages and sitemap.xml", () => {
 
 test("Zero broken internal links and complete navigation across all built HTML pages", () => {
   const htmlFiles = walkHtmlFiles(DIST_DIR);
-  const allowedRuntimeRoutes = new Set(["/api/geo", "/sitemap.xml"]);
+  const allowedRuntimeRoutes = new Set(["/api/geo", "/api/subscribe", "/sitemap.xml"]);
 
   for (const filePath of htmlFiles) {
     const html = fs.readFileSync(filePath, "utf8");
@@ -86,6 +87,7 @@ test("Zero broken internal links and complete navigation across all built HTML p
     for (const [, rawHref] of hrefMatches) {
       assert.notEqual(rawHref.trim(), "", `${relPage} contains an empty href=""`);
       assert.notEqual(rawHref.trim(), "#", `${relPage} contains a placeholder href="#"`);
+      assert.ok(!html.includes("YOUR_NEWSLETTER_FORM_ACTION_URL"), `${relPage} still has placeholder form action`);
 
       if (rawHref.startsWith("/")) {
         const cleanPath = rawHref.split("#")[0].split("?")[0];

@@ -1,5 +1,6 @@
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
+  BUTTONDOWN_API_KEY?: string;
 }
 
 interface CfRequest extends Request {
@@ -23,6 +24,28 @@ export default {
           "Cache-Control": "no-store",
         },
       });
+    }
+
+    if (url.pathname === "/api/subscribe" && request.method === "POST") {
+      const formData = await request.formData();
+      const email = String(formData.get("email") || "").trim();
+
+      if (!email || !email.includes("@")) {
+        return new Response("Please enter a valid email address.", { status: 400 });
+      }
+
+      if (env.BUTTONDOWN_API_KEY) {
+        await fetch("https://api.buttondown.com/v1/subscribers", {
+          method: "POST",
+          headers: {
+            Authorization: `Token ${env.BUTTONDOWN_API_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email_address: email }),
+        }).catch(() => {});
+      }
+
+      return Response.redirect(`${url.origin}/cheat-sheet?subscribed=1`, 303);
     }
 
     return env.ASSETS.fetch(request);

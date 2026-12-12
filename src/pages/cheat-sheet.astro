@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const spices = [
+  {
+    name: "1. Ground Cumin (Jeera)",
+    taste: "Earthy, warm, nutty",
+    use: "Bloom in hot oil at the start of curries and dals",
+    swap: "Ground coriander (lighter, more citrusy)",
+  },
+  {
+    name: "2. Ground Coriander (Dhania)",
+    taste: "Mild, citrusy, slightly sweet",
+    use: "Adds body and balance to tomato-onion gravies",
+    swap: "Extra cumin + a squeeze of fresh lemon at the end",
+  },
+  {
+    name: "3. Ground Turmeric (Haldi)",
+    taste: "Golden color, earthy, mildly bitter",
+    use: "Use 0.5 tsp for color and warmth in lentils and vegetables",
+    swap: "Omit for color, or use a pinch of curry powder",
+  },
+  {
+    name: "4. Garam Masala",
+    taste: "Sweet-savory warmth (cinnamon, cardamom, cloves) — NOT chili-hot",
+    use: "Stir in at the very end off heat to preserve aroma",
+    swap: "3 parts cumin + 1 part cinnamon or allspice + pinch of black pepper",
+  },
+  {
+    name: "5. Kashmiri Chili Powder or Cayenne",
+    taste: "Clean chili heat (Kashmiri is mild & vibrant red; cayenne is hot)",
+    use: "Adjust from 0.25 tsp (mild) to 1 tsp (fiery)",
+    swap: "3 parts sweet paprika + 1 part cayenne pepper",
+  },
+  {
+    name: "6. Whole Cumin Seeds",
+    taste: "Toasted, crunchy, nutty aroma",
+    use: "Sizzle in hot oil for 15 seconds before adding onions",
+    swap: "Use 3/4 the amount of ground cumin",
+  },
+  {
+    name: "7. Kasuri Methi (Dried Fenugreek Leaves)",
+    taste: "Savory, maple-like 'Indian restaurant' finish",
+    use: "Crush 1 tbsp between palms at the end of creamy curries",
+    swap: "Omit, or use a tiny pinch of dried celery leaves",
+  },
+];
+---
+
+<BaseLayout
+  title="Printable 7-Spice Indian Cheat Sheet | Approachable Indian Cooking"
+  description="One-page printable fridge guide covering the 7 foundational Indian spices, flavor profiles, and emergency supermarket swaps."
+>
+  <main class="mx-auto max-w-3xl px-4 py-10 print:py-2">
+    <div
+      id="subscribed-banner"
+      class="mb-6 hidden rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900 print:hidden"
+    >
+      <strong>You're in!</strong> Your 7-Spice Indian Cheat Sheet is unlocked below. Click <strong>Print / Save as PDF</strong> to keep a copy on your fridge.
+    </div>
+
+    <div class="flex flex-wrap items-start justify-between gap-4 border-b border-stone-200 pb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">
+          1-Page Printable Fridge Guide
+        </span>
+        <h1 class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          The 7-Spice Indian Kitchen Cheat Sheet
+        </h1>
+        <p class="mt-2 text-sm text-stone-600">
+          Keep this reference next to your stove to decode Indian spice profiles, cooking order, and supermarket substitutions.
+        </p>
+      </div>
+
+      <button
+        id="print-sheet-btn"
+        type="button"
+        class="rounded-lg bg-amber-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-800 print:hidden"
+      >
+        Print / Save as PDF
+      </button>
+    </div>
+
+    <!-- 3 Golden Rules Bar -->
+    <section class="mt-6 grid gap-3 rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs sm:grid-cols-3">
+      <div>
+        <strong class="block font-bold text-amber-950">Rule 1: Whole Spices First</strong>
+        <span class="text-stone-700">Sizzle whole seeds in hot oil for 15–20 seconds before onions.</span>
+      </div>
+      <div>
+        <strong class="block font-bold text-amber-950">Rule 2: Ground Spices Mid-Way</strong>
+        <span class="text-stone-700">Toast ground cumin, coriander &amp; turmeric 30 seconds after garlic.</span>
+      </div>
+      <div>
+        <strong class="block font-bold text-amber-950">Rule 3: Garam Masala Last</strong>
+        <span class="text-stone-700">Stir in garam masala &amp; lemon juice off the heat at the end.</span>
+      </div>
+    </section>
+
+    <!-- 7-Spice Table -->
+    <section class="mt-6 overflow-hidden rounded-2xl border border-stone-200 bg-white">
+      <div class="divide-y divide-stone-200">
+        {spices.map((s) => (
+          <div class="p-4 sm:grid sm:grid-cols-12 sm:gap-4">
+            <div class="sm:col-span-4">
+              <h2 class="text-sm font-bold text-stone-900">{s.name}</h2>
+              <p class="mt-0.5 text-xs font-medium text-amber-800">{s.taste}</p>
+            </div>
+            <div class="mt-2 text-xs text-stone-700 sm:col-span-4 sm:mt-0">
+              <strong class="text-stone-900">When to use:</strong> {s.use}
+            </div>
+            <div class="mt-1 text-xs text-stone-600 sm:col-span-4 sm:mt-0">
+              <strong class="text-stone-900">Supermarket swap:</strong> {s.swap}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("subscribed") === "1") {
+      document.getElementById("subscribed-banner")?.classList.remove("hidden");
+    }
+    document.getElementById("print-sheet-btn")?.addEventListener("click", () => {
+      window.print();
+    });
+  </script>
+</BaseLayout>
