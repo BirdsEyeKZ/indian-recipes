@@ -1,49 +1,35 @@
 ---
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Privacy Policy &amp; Affiliate Disclosure | Approachable Indian Cooking</title>
-  </head>
-  <body class="bg-stone-50 text-stone-900 antialiased">
-    <main class="mx-auto max-w-3xl px-4 py-12">
-      <nav class="mb-8 flex gap-5 text-sm font-semibold text-amber-800">
-        <a href="/" class="hover:underline">Recipes</a>
-        <a href="/pantry-101" class="hover:underline">Pantry 101</a>
-        <a href="/about" class="hover:underline">About</a>
-        <a href="/privacy-policy" class="underline">Privacy Policy</a>
-      </nav>
+<BaseLayout title="Privacy Policy & Affiliate Disclosure | Approachable Indian Cooking">
+  <main class="mx-auto max-w-3xl px-4 py-10">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+      Privacy Policy &amp; Affiliate Disclosure
+    </h1>
+    <p class="mt-2 text-xs text-stone-500">Last updated: December 2026</p>
 
-      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
-        Privacy Policy &amp; Affiliate Disclosure
-      </h1>
-      <p class="mt-2 text-xs text-stone-500">Last updated: December 2026</p>
+    <div class="mt-6 space-y-5 text-sm leading-relaxed text-stone-700">
+      <section>
+        <h2 class="text-lg font-bold text-stone-900">1. Affiliate Disclosure</h2>
+        <p class="mt-1">
+          This website participates in affiliate marketing programs, including the Amazon Associates Program. When you click on links to spices, cookware, or pantry staples and make a qualifying purchase, we may earn a small commission at no additional cost to you.
+        </p>
+      </section>
 
-      <div class="mt-6 space-y-5 text-sm leading-relaxed text-stone-700">
-        <section>
-          <h2 class="text-lg font-bold text-stone-900">1. Affiliate Disclosure</h2>
-          <p class="mt-1">
-            This website participates in affiliate marketing programs, including the Amazon Associates Program. When you click on links to spices, cookware, or pantry staples and make a qualifying purchase, we may earn a small commission at no additional cost to you.
-          </p>
-        </section>
+      <section>
+        <h2 class="text-lg font-bold text-stone-900">2. Region Detection &amp; Local Storage</h2>
+        <p class="mt-1">
+          To display local ingredient names (such as cilantro vs. coriander) and nearby store links, our edge server reads approximate country and city headers provided by Cloudflare. We do not store your IP address or precise location on our servers. If you manually select a country, your preference is saved locally in your browser via <code>localStorage</code>.
+        </p>
+      </section>
 
-        <section>
-          <h2 class="text-lg font-bold text-stone-900">2. Region Detection &amp; Local Storage</h2>
-          <p class="mt-1">
-            To display local ingredient names (such as cilantro vs. coriander) and nearby store links, our edge server reads approximate country and city headers provided by Cloudflare. We do not store your IP address or precise location on our servers. If you manually select a country, your preference is saved locally in your browser via <code>localStorage</code>.
-          </p>
-        </section>
-
-        <section>
-          <h2 class="text-lg font-bold text-stone-900">3. Analytics, Ads &amp; Email Subscriptions</h2>
-          <p class="mt-1">
-            We may use privacy-conscious analytics tools (such as Google Analytics) and third-party advertising partners to understand traffic patterns and support free recipes. If you subscribe to our email list to download a recipe guide, your email address is used solely to send requested guides and recipe updates, and you can unsubscribe at any time.
-          </p>
-        </section>
-      </div>
-    </main>
-  </body>
-</html>
+      <section>
+        <h2 class="text-lg font-bold text-stone-900">3. Analytics, Ads &amp; Email Subscriptions</h2>
+        <p class="mt-1">
+          We may use privacy-conscious analytics tools and third-party advertising partners to understand traffic patterns and support free recipes. If you subscribe to our email list to download a recipe guide, your email address is used solely to send requested guides and recipe updates, and you can unsubscribe at any time.
+        </p>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

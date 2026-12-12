@@ -22,8 +22,12 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     aliases: { "Fresh cilantro": "Fresh cilantro", "kosher salt": "kosher salt" },
     aisleHints: {
       "garam masala": { where: "Supermarket", tip: "Standard spice aisle (McCormick / Simply Organic)." },
+      "turmeric": { where: "Supermarket", tip: "Standard spice aisle; buy small jars for fresher color." },
+      "cumin": { where: "Supermarket", tip: "Check the international/Mexican aisle ('comino') for larger value bags." },
+      "coriander": { where: "Supermarket", tip: "Found next to cumin in any supermarket spice rack." },
       "kasuri methi": { where: "South Asian Grocer", tip: "Dried herbs rack at Patel Brothers or any Indian grocer." },
-      "whole cumin seeds": { where: "Supermarket", tip: "Check the international/Mexican aisle ('comino entero') for value bags." },
+      "paneer": { where: "South Asian Grocer", tip: "Refrigerated dairy case at Indian grocers, Whole Foods, or Costco." },
+      "basmati rice": { where: "Supermarket", tip: "Look for 'aged' extra-long grain white basmati in the rice aisle." },
     },
   },
   UK: {
@@ -36,8 +40,12 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     aliases: { "Fresh cilantro": "Fresh coriander", "kosher salt": "sea salt flakes" },
     aisleHints: {
       "garam masala": { where: "Supermarket", tip: "World Foods aisle (TRS, Natco, or Schwartz)." },
+      "turmeric": { where: "Supermarket", tip: "World Foods aisle pouches offer better value than small jars." },
+      "cumin": { where: "Supermarket", tip: "Available in both standard spice racks and World Foods pouches." },
+      "coriander": { where: "Supermarket", tip: "World Foods aisle (TRS / Natco)." },
       "kasuri methi": { where: "Supermarket", tip: "Larger Tesco/Asda World Foods aisles or local Asian grocers." },
-      "whole cumin seeds": { where: "Supermarket", tip: "Buy 100g+ pouches in the World Foods aisle." },
+      "paneer": { where: "Supermarket", tip: "Chilled cheese aisle at Tesco, Sainsbury's, and Asda." },
+      "basmati rice": { where: "Supermarket", tip: "Tilda or Kohinoor bags in the rice aisle." },
     },
   },
   NL: {
@@ -49,9 +57,13 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     affiliateTag: "YOUR-NL-TAG-21",
     aliases: { "Fresh cilantro": "Verse koriander", "kosher salt": "grof zeezout" },
     aisleHints: {
-      "garam masala": { where: "Supermarket", tip: "Albert Heijn & Jumbo (Jonnie Boer or Verstegen jars)." },
-      "kasuri methi": { where: "South Asian Grocer", tip: "Amazing Oriental or local Indian/Surinamese tokos." },
-      "whole cumin seeds": { where: "Supermarket", tip: "Labeled as 'komijnzaad' in the spice aisle." },
+      "garam masala": { where: "Supermarket", tip: "Albert Heijn & Jumbo (Jonnie Boer or Verstegen spice jars)." },
+      "turmeric": { where: "Supermarket", tip: "Labeled 'kurkuma' or 'koenjit' in the spice aisle." },
+      "cumin": { where: "Supermarket", tip: "Labeled 'komijn' or 'djinten' at Albert Heijn & Jumbo." },
+      "coriander": { where: "Supermarket", tip: "Labeled 'koriander' or 'ketoembar' in the spice section." },
+      "kasuri methi": { where: "South Asian Grocer", tip: "Stocked at Amazing Oriental or local Indian/Surinamese tokos." },
+      "paneer": { where: "South Asian Grocer", tip: "Chilled section at Amazing Oriental or local Indian toko." },
+      "basmati rice": { where: "Supermarket", tip: "Lassie or Tilda basmati in the rice aisle." },
     },
   },
   DE: {
@@ -64,8 +76,12 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     aliases: { "Fresh cilantro": "Frischer Koriander", "kosher salt": "Meersalz" },
     aisleHints: {
       "garam masala": { where: "Supermarket", tip: "Larger REWE or Edeka spice sections (Ostmann / Fuchs)." },
+      "turmeric": { where: "Supermarket", tip: "Labeled 'Kurkuma' in the standard spice aisle." },
+      "cumin": { where: "Supermarket", tip: "Labeled 'Kreuzkümmel' (avoid 'Kümmel', which is caraway)." },
+      "coriander": { where: "Supermarket", tip: "Labeled 'Koriander gemahlen' in the spice aisle." },
       "kasuri methi": { where: "South Asian Grocer", tip: "Indischer Supermarkt or Asia Markt." },
-      "whole cumin seeds": { where: "Supermarket", tip: "Labeled 'Kreuzkümmel ganz' (avoid 'Kümmel', which is caraway)." },
+      "paneer": { where: "South Asian Grocer", tip: "Refrigerated section at Indischer Supermarkt or Asia Markt." },
+      "basmati rice": { where: "Supermarket", tip: "Available at REWE, Edeka, and Lidl." },
     },
   },
   CA: {
@@ -78,8 +94,12 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     aliases: { "Fresh cilantro": "Fresh cilantro", "kosher salt": "kosher salt" },
     aisleHints: {
       "garam masala": { where: "Supermarket", tip: "International aisle (Suraj or Club House)." },
+      "turmeric": { where: "Supermarket", tip: "International spice section." },
+      "cumin": { where: "Supermarket", tip: "International spice section." },
+      "coriander": { where: "Supermarket", tip: "International spice section." },
       "kasuri methi": { where: "South Asian Grocer", tip: "South Asian grocers or FreshCo international aisles." },
-      "whole cumin seeds": { where: "Supermarket", tip: "International spice section." },
+      "paneer": { where: "Supermarket", tip: "Chilled deli/cheese section at Loblaws, FreshCo, or Walmart." },
+      "basmati rice": { where: "Supermarket", tip: "International aisle bags." },
     },
   },
   IN: {
@@ -92,8 +112,12 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     aliases: { "Fresh cilantro": "Fresh coriander leaves (dhania)", "kosher salt": "regular table or rock salt" },
     aisleHints: {
       "garam masala": { where: "Supermarket", tip: "Any local kirana store or instant delivery app." },
+      "turmeric": { where: "Supermarket", tip: "Standard haldi powder available everywhere." },
+      "cumin": { where: "Supermarket", tip: "Standard jeera available everywhere." },
+      "coriander": { where: "Supermarket", tip: "Standard dhania powder available everywhere." },
       "kasuri methi": { where: "Supermarket", tip: "Standard pantry staple (MDH / Everest)." },
-      "whole cumin seeds": { where: "Supermarket", tip: "Standard jeera available everywhere." },
+      "paneer": { where: "Supermarket", tip: "Local dairy or instant delivery apps." },
+      "basmati rice": { where: "Supermarket", tip: "Available at any kirana or supermarket." },
     },
   },
 };

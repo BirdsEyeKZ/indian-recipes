@@ -1,171 +1,203 @@
 ---
 import { getCollection } from "astro:content";
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
 const recipes = await getCollection("recipes");
 const categories = ["All", ...new Set(recipes.map((r) => r.data.category))];
 const heatLevels = ["All", "Mild", "Mild-Medium", "Medium", "Fiery"];
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Approachable Indian Cooking | Everyday Pantry Recipes</title>
-    <meta
-      name="description"
-      content="Authentic Indian recipes explained clearly for non-Indian kitchens—with supermarket substitutions, heat ratings, and sensory cooking cues."
-    />
-  </head>
-  <body class="bg-stone-50 text-stone-900 antialiased">
-    <main class="mx-auto max-w-4xl px-4 py-12">
-      <header class="mb-10 border-b border-stone-200 pb-8">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">
-          Indian Cooking Without Intimidation
-        </span>
-        <h1 class="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
-          Real Indian Food, Made With Your Everyday Pantry
-        </h1>
-        <p class="mt-4 max-w-2xl text-lg text-stone-600">
-          Every recipe separates chili heat from warm spices, splits supermarket essentials from optional authentic upgrades, and tells you what to look and smell for at every step.
-        </p>
-      </header>
-
-      <!-- Search & Filter Controls -->
-      <section class="mb-8 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-        <div class="grid gap-3 sm:grid-cols-3">
-          <div>
-            <label for="recipe-search" class="block text-xs font-semibold text-stone-500">
-              Search Dish or Ingredient
-            </label>
-            <input
-              id="recipe-search"
-              type="search"
-              placeholder="e.g., chickpeas, 30 mins..."
-              class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-amber-600 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label for="category-filter" class="block text-xs font-semibold text-stone-500">
-              Category
-            </label>
-            <select
-              id="category-filter"
-              class="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-amber-600 focus:outline-none"
-            >
-              {categories.map((cat) => (
-                <option value={cat}>{cat}</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label for="heat-filter" class="block text-xs font-semibold text-stone-500">
-              Chili Heat Level
-            </label>
-            <select
-              id="heat-filter"
-              class="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-amber-600 focus:outline-none"
-            >
-              {heatLevels.map((level) => (
-                <option value={level}>{level}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-      </section>
-
-      <!-- Recipe Grid -->
-      <section>
-        <div class="mb-6 flex items-center justify-between">
-          <h2 class="text-xl font-bold">Recipes</h2>
-          <span id="recipe-count" class="text-xs font-medium text-stone-500">
-            Showing {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
-          </span>
-        </div>
-
-        <div id="recipe-grid" class="grid gap-6 sm:grid-cols-2">
-          {recipes.map((recipe) => (
-            <a
-              href={`/recipes/${recipe.id}`}
-              data-recipe-card
-              data-title={recipe.data.title.toLowerCase()}
-              data-subtitle={recipe.data.subtitle.toLowerCase()}
-              data-category={recipe.data.category}
-              data-heat={recipe.data.chiliHeat}
-              class="group flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:border-amber-600"
-            >
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">
-                  {recipe.data.category}
-                </span>
-                <h3 class="mt-1 text-xl font-bold group-hover:text-amber-800">
-                  {recipe.data.title}
-                </h3>
-                <p class="mt-2 text-sm text-stone-600">{recipe.data.subtitle}</p>
-              </div>
-
-              <div class="mt-5 flex flex-wrap gap-2 border-t border-stone-100 pt-4 text-xs font-medium text-stone-600">
-                <span class="rounded bg-stone-100 px-2 py-1">{recipe.data.totalTime}</span>
-                <span class="rounded bg-red-50 px-2 py-1 text-red-800">
-                  Heat: {recipe.data.chiliHeat}
-                </span>
-                <span class="rounded bg-amber-50 px-2 py-1 text-amber-900">
-                  {recipe.data.aromaticDepth}
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
-
-        <p
-          id="no-results"
-          class="hidden rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-600"
+<BaseLayout title="Approachable Indian Cooking | Everyday Pantry Recipes">
+  <main class="mx-auto max-w-4xl px-4 py-10">
+    <header class="mb-8 border-b border-stone-200 pb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-amber-700">
+        Indian Cooking Without Intimidation
+      </span>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
+        Real Indian Food, Made With Your Everyday Pantry
+      </h1>
+      <p class="mt-4 max-w-2xl text-base text-stone-600 sm:text-lg">
+        Every recipe separates chili heat from warm spices, splits supermarket essentials from optional authentic upgrades, and tells you what to look and smell for at every step.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a
+          href="/pantry-101"
+          class="rounded-lg bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800"
         >
-          No recipes match your current filters. Try resetting the category or heat level.
-        </p>
-      </section>
-    </main>
+          Start Here: The 7-Spice Pantry Guide →
+        </a>
+        <a
+          href="/recipes/weeknight-chana-masala"
+          class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-100"
+        >
+          Cook Recipe #1: Weeknight Chana Masala
+        </a>
+      </div>
+    </header>
 
-    <script>
-      const searchInput = document.getElementById("recipe-search") as HTMLInputElement;
-      const categorySelect = document.getElementById("category-filter") as HTMLSelectElement;
-      const heatSelect = document.getElementById("heat-filter") as HTMLSelectElement;
-      const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-recipe-card]"));
-      const countEl = document.getElementById("recipe-count");
-      const emptyEl = document.getElementById("no-results");
+    <!-- Search & Filter Controls -->
+    <section class="mb-8 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+      <div class="grid gap-3 sm:grid-cols-3">
+        <div>
+          <label for="recipe-search" class="block text-xs font-semibold text-stone-500">
+            Search Dish or Ingredient
+          </label>
+          <input
+            id="recipe-search"
+            type="search"
+            placeholder="e.g., chickpeas, paneer, 30 mins..."
+            class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-amber-600 focus:outline-none"
+          />
+        </div>
 
-      function filterRecipes() {
-        const query = (searchInput?.value || "").trim().toLowerCase();
-        const category = categorySelect?.value || "All";
-        const heat = heatSelect?.value || "All";
-        let visible = 0;
+        <div>
+          <label for="category-filter" class="block text-xs font-semibold text-stone-500">
+            Category
+          </label>
+          <select
+            id="category-filter"
+            class="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-amber-600 focus:outline-none"
+          >
+            {categories.map((cat) => (
+              <option value={cat}>{cat}</option>
+            ))}
+          </select>
+        </div>
 
-        cards.forEach((card) => {
-          const matchesQuery =
-            !query ||
-            (card.dataset.title || "").includes(query) ||
-            (card.dataset.subtitle || "").includes(query);
-          const matchesCategory = category === "All" || card.dataset.category === category;
-          const matchesHeat = heat === "All" || card.dataset.heat === heat;
+        <div>
+          <label for="heat-filter" class="block text-xs font-semibold text-stone-500">
+            Chili Heat Level
+          </label>
+          <select
+            id="heat-filter"
+            class="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-amber-600 focus:outline-none"
+          >
+            {heatLevels.map((level) => (
+              <option value={level}>{level}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+    </section>
 
-          const show = matchesQuery && matchesCategory && matchesHeat;
-          card.classList.toggle("hidden", !show);
-          if (show) visible++;
-        });
+    <!-- Recipe Grid -->
+    <section>
+      <div class="mb-6 flex items-center justify-between">
+        <h2 class="text-xl font-bold">Recipes</h2>
+        <span id="recipe-count" class="text-xs font-medium text-stone-500">
+          Showing {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
+        </span>
+      </div>
 
-        if (countEl) {
-          countEl.textContent = `Showing ${visible} ${visible === 1 ? "recipe" : "recipes"}`;
-        }
-        if (emptyEl) {
-          emptyEl.classList.toggle("hidden", visible > 0);
-        }
+      <div id="recipe-grid" class="grid gap-6 sm:grid-cols-2">
+        {recipes.map((recipe) => (
+          <a
+            href={`/recipes/${recipe.id}`}
+            data-recipe-card
+            data-title={recipe.data.title.toLowerCase()}
+            data-subtitle={recipe.data.subtitle.toLowerCase()}
+            data-ingredients={recipe.data.tier1Ingredients.join(" ").toLowerCase()}
+            data-category={recipe.data.category}
+            data-heat={recipe.data.chiliHeat}
+            class="group flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:border-amber-600"
+          >
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">
+                {recipe.data.category}
+              </span>
+              <h3 class="mt-1 text-xl font-bold group-hover:text-amber-800">
+                {recipe.data.title}
+              </h3>
+              <p class="mt-2 text-sm text-stone-600">{recipe.data.subtitle}</p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap gap-2 border-t border-stone-100 pt-4 text-xs font-medium text-stone-600">
+              <span class="rounded bg-stone-100 px-2 py-1">{recipe.data.totalTime}</span>
+              <span class="rounded bg-red-50 px-2 py-1 text-red-800">
+                Heat: {recipe.data.chiliHeat}
+              </span>
+              <span class="rounded bg-amber-50 px-2 py-1 text-amber-900">
+                {recipe.data.aromaticDepth}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div
+        id="no-results"
+        class="hidden rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-600"
+      >
+        <p>No recipes match your current filters.</p>
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="mt-3 rounded-lg bg-amber-700 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-800"
+        >
+          Reset Filters
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById("recipe-search") as HTMLInputElement;
+    const categorySelect = document.getElementById("category-filter") as HTMLSelectElement;
+    const heatSelect = document.getElementById("heat-filter") as HTMLSelectElement;
+    const resetBtn = document.getElementById("reset-filters-btn");
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-recipe-card]"));
+    const countEl = document.getElementById("recipe-count");
+    const emptyEl = document.getElementById("no-results");
+
+    function filterRecipes() {
+      const query = (searchInput?.value || "").trim().toLowerCase();
+      const category = categorySelect?.value || "All";
+      const heat = heatSelect?.value || "All";
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matchesQuery =
+          !query ||
+          (card.dataset.title || "").includes(query) ||
+          (card.dataset.subtitle || "").includes(query) ||
+          (card.dataset.ingredients || "").includes(query);
+        const matchesCategory = category === "All" || card.dataset.category === category;
+        const matchesHeat = heat === "All" || card.dataset.heat === heat;
+
+        const show = matchesQuery && matchesCategory && matchesHeat;
+        card.classList.toggle("hidden", !show);
+        if (show) visible++;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${visible} ${visible === 1 ? "recipe" : "recipes"}`;
       }
+      if (emptyEl) {
+        emptyEl.classList.toggle("hidden", visible > 0);
+      }
+    }
 
-      searchInput?.addEventListener("input", filterRecipes);
-      categorySelect?.addEventListener("change", filterRecipes);
-      heatSelect?.addEventListener("change", filterRecipes);
-    </script>
-  </body>
-</html>
+    // Apply URL query parameters if linked from footer or category badges
+    const params = new URLSearchParams(window.location.search);
+    const paramCategory = params.get("category");
+    const paramQuery = params.get("q");
+    if (paramCategory && categorySelect) {
+      const optionExists = Array.from(categorySelect.options).some((o) => o.value === paramCategory);
+      if (optionExists) categorySelect.value = paramCategory;
+    }
+    if (paramQuery && searchInput) {
+      searchInput.value = paramQuery;
+    }
+    filterRecipes();
+
+    searchInput?.addEventListener("input", filterRecipes);
+    categorySelect?.addEventListener("change", filterRecipes);
+    heatSelect?.addEventListener("change", filterRecipes);
+    resetBtn?.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      if (categorySelect) categorySelect.value = "All";
+      if (heatSelect) heatSelect.value = "All";
+      filterRecipes();
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,123 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const DIST_DIR = path.resolve("dist");
+const RECIPES_DIR = path.resolve("src/content/recipes");
+const PANTRY_FILE = path.resolve("src/data/pantry.ts");
+
+function walkHtmlFiles(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkHtmlFiles(fullPath));
+    } else if (entry.name.endsWith(".html")) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
+test("All recipe markdown files reference valid pantryIds", () => {
+  const pantrySource = fs.readFileSync(PANTRY_FILE, "utf8");
+  const validIds = new Set(
+    [...pantrySource.matchAll(/"([a-z0-9-]+)":\s*\{/g)].map((m) => m[1])
+  );
+  assert.ok(validIds.size > 0, "Expected PANTRY_CATALOG to define product IDs");
+
+  const recipeFiles = fs.readdirSync(RECIPES_DIR).filter((f) => f.endsWith(".md"));
+  assert.ok(recipeFiles.length > 0, "Expected at least one recipe markdown file");
+
+  for (const file of recipeFiles) {
+    const content = fs.readFileSync(path.join(RECIPES_DIR, file), "utf8");
+    const match = content.match(/pantryIds:\s*(\[[^\]]*\])/);
+    assert.ok(match, `${file} is missing pantryIds frontmatter`);
+    const ids = JSON.parse(match[1]);
+    for (const id of ids) {
+      assert.ok(validIds.has(id), `${file} references unknown pantryId "${id}"`);
+    }
+  }
+});
+
+test("Built dist/ directory contains required pages and sitemap.xml", () => {
+  assert.ok(fs.existsSync(DIST_DIR), "dist/ folder missing — run npm run build first");
+  const required = [
+    "index.html",
+    "about/index.html",
+    "pantry-101/index.html",
+    "privacy-policy/index.html",
+    "sitemap.xml",
+  ];
+  for (const rel of required) {
+    assert.ok(fs.existsSync(path.join(DIST_DIR, rel)), `Missing built file: dist/${rel}`);
+  }
+});
+
+test("Zero broken internal links and complete navigation across all built HTML pages", () => {
+  const htmlFiles = walkHtmlFiles(DIST_DIR);
+  const allowedRuntimeRoutes = new Set(["/api/geo", "/sitemap.xml"]);
+
+  for (const filePath of htmlFiles) {
+    const html = fs.readFileSync(filePath, "utf8");
+    const relPage = path.relative(DIST_DIR, filePath);
+
+    // Every page must render shared header and footer navigation
+    assert.ok(html.includes("<header"), `${relPage} is missing <header> navigation`);
+    assert.ok(html.includes("<footer"), `${relPage} is missing <footer> navigation`);
+    assert.ok(html.includes('href="/pantry-101"'), `${relPage} is missing /pantry-101 link`);
+    assert.ok(html.includes('href="/about"'), `${relPage} is missing /about link`);
+    assert.ok(html.includes('href="/privacy-policy"'), `${relPage} is missing /privacy-policy link`);
+
+    // Extract and validate all href attributes
+    const hrefMatches = [...html.matchAll(/href="([^"]*)"/g)];
+    for (const [, rawHref] of hrefMatches) {
+      assert.notEqual(rawHref.trim(), "", `${relPage} contains an empty href=""`);
+      assert.notEqual(rawHref.trim(), "#", `${relPage} contains a placeholder href="#"`);
+
+      if (rawHref.startsWith("/")) {
+        const cleanPath = rawHref.split("#")[0].split("?")[0];
+        if (allowedRuntimeRoutes.has(cleanPath)) continue;
+
+        const asExact = path.join(DIST_DIR, cleanPath);
+        const asIndex = path.join(DIST_DIR, cleanPath, "index.html");
+        const exists =
+          (fs.existsSync(asExact) && fs.statSync(asExact).isFile()) ||
+          fs.existsSync(asIndex);
+
+        assert.ok(exists, `${relPage} has broken internal link: ${rawHref}`);
+      }
+    }
+  }
+});
+
+test("Every recipe page includes valid Recipe JSON-LD schema and affiliate disclosure", () => {
+  const recipeHtmlFiles = walkHtmlFiles(path.join(DIST_DIR, "recipes"));
+  const sitemapXml = fs.readFileSync(path.join(DIST_DIR, "sitemap.xml"), "utf8");
+
+  assert.ok(recipeHtmlFiles.length > 0, "Expected built recipe HTML pages in dist/recipes/");
+
+  for (const filePath of recipeHtmlFiles) {
+    const html = fs.readFileSync(filePath, "utf8");
+    const relPage = path.relative(DIST_DIR, filePath);
+    const slug = path.basename(path.dirname(filePath));
+
+    assert.ok(
+      html.includes("This recipe contains affiliate links"),
+      `${relPage} is missing affiliate disclosure`
+    );
+
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, `${relPage} is missing JSON-LD structured data`);
+    const schema = JSON.parse(ldMatch[1]);
+    assert.equal(schema["@type"], "Recipe", `${relPage} JSON-LD @type must be Recipe`);
+    assert.ok(schema.recipeIngredient.length > 0, `${relPage} JSON-LD missing ingredients`);
+    assert.ok(schema.recipeInstructions.length > 0, `${relPage} JSON-LD missing instructions`);
+
+    assert.ok(
+      sitemapXml.includes(`/recipes/${slug}</loc>`),
+      `sitemap.xml is missing /recipes/${slug}`
+    );
+  }
+});
