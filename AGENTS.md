@@ -1,22 +1,11 @@
-## Development
+# Repository Guidelines: Approachable Indian Cooking
 
-When starting the dev server, use background mode:
+## Project Stack
+- **Framework:** Astro 5 static output (`dist/`) deployed on Cloudflare Workers / Pages.
+- **Content Collection:** `src/content/recipes/*.md` validated by `src/content.config.ts`.
+- **Audience:** Non-Indian home cooks using standard supermarkets. Every recipe must separate `chiliHeat` (`Mild`, `Mild-Medium`, `Medium`, `Fiery`) from `aromaticDepth` (`Light & Fresh`, `Rich & Warm`, `Deep & Complex`), split ingredients into `tier1Ingredients` (supermarket) and `tier2Ingredients` (optional upgrades with substitutions), and include `sensoryCue` notes.
 
-```
-astro dev --background
-```
-
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
-
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+## Non-Negotiable Rules
+1. **Valid `pantryIds` Only:** Only use IDs defined in `src/data/pantry.ts` (`garam-masala`, `cumin-seeds`, `kasuri-methi`, `kashmiri-chili`, `turmeric-powder`, `basmati-rice`, `skillet-12`).
+2. **Valid Local Images:** Any `image` path starting with `/` must correspond to an existing file in `public/`.
+3. **Run Tests Before Finishing:** Always run `npm test` (which builds Astro and runs `node --test tests/site.test.mjs`) and fix any failures before finalizing a task.
