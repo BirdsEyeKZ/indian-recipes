@@ -1,13 +1,117 @@
-/* Masala Mood — Roasted Clove & Saffron Dark Mode */
+/* Masala Mood — Roasted Clove & Saffron Theme + Navbar Controls */
+:root {
+  --mm-bg: #fdfbf7;
+  --mm-surface: #ffffff;
+  --mm-surface-elevated: #f7f2e9;
+  --mm-border: #e7dec8;
+  --mm-text: #1c1917;
+  --mm-text-muted: #57534e;
+  --mm-accent: #c2410c;
+}
+
 html.dark {
   color-scheme: dark;
   --mm-bg: #14110f;
   --mm-surface: #1e1916;
-  --mm-surface-elevated: #27201c;
-  --mm-border: #362d26;
+  --mm-surface-elevated: #28211d;
+  --mm-border: #3b312a;
   --mm-text: #f5efe6;
-  --mm-text-muted: #c9bfb3;
+  --mm-text-muted: #cfc5b8;
   --mm-accent: #fbbf24;
+
+  /* Override common custom CSS variables if defined by the theme */
+  --bg: #14110f;
+  --bg-page: #14110f;
+  --bg-card: #1e1916;
+  --bg-surface: #1e1916;
+  --cream: #14110f;
+  --surface: #1e1916;
+  --card: #1e1916;
+  --ink: #f5efe6;
+  --text: #f5efe6;
+  --text-primary: #f5efe6;
+  --text-muted: #cfc5b8;
+  --muted: #cfc5b8;
+  --border: #3b312a;
+}
+
+/* Navbar Instagram Button (visible in both Light & Dark modes) */
+.mm-nav-ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none !important;
+  border: 1px solid rgba(194, 65, 12, 0.35);
+  background: rgba(194, 65, 12, 0.08);
+  color: #9a3412 !important;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.mm-nav-ig:hover {
+  background: rgba(194, 65, 12, 0.16);
+  border-color: #c2410c;
+  transform: translateY(-1px);
+}
+html.dark .mm-nav-ig {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24 !important;
+}
+html.dark .mm-nav-ig:hover {
+  background: rgba(251, 191, 36, 0.22);
+  border-color: #fbbf24;
+}
+
+/* Navbar Pill Toggle Switch (visible in both Light & Dark modes) */
+.mm-theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 54px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  border: 1px solid #d6c7b2;
+  background: #efe7da;
+  color: #9a3412;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.mm-theme-switch:hover {
+  border-color: #c2410c;
+}
+.mm-theme-switch svg {
+  width: 13px;
+  height: 13px;
+  z-index: 1;
+  pointer-events: none;
+}
+.mm-theme-switch .mm-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+}
+html.dark .mm-theme-switch {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: #2b221c;
+  color: #fbbf24;
+}
+html.dark .mm-theme-switch .mm-switch-thumb {
+  transform: translateX(26px);
+  background: #fbbf24;
 }
 
 @media screen {
@@ -17,83 +121,82 @@ html.dark {
     color: var(--mm-text) !important;
   }
 
-  /* Header & sticky bars */
+  /* Header & Navigation Bar */
   html.dark header,
   html.dark nav {
-    background-color: rgba(20, 17, 15, 0.92);
+    background-color: rgba(20, 17, 15, 0.94) !important;
     border-color: var(--mm-border) !important;
   }
 
-  /* Remap light cream, white & stone surfaces to warm espresso cards */
-  html.dark :is(
-    .bg-white,
-    .bg-stone-50,
-    .bg-stone-100,
-    .bg-amber-50,
-    [class*="bg-[#FFF"],
-    [class*="bg-[#fff"],
-    [class*="bg-[#FDF"],
-    [class*="bg-[#fdf"],
-    [class*="bg-[#FAF"],
-    [class*="bg-[#faf"]
-  ):not([class*="bg-gradient"]) {
-    background-color: var(--mm-surface) !important;
+  /* Fix invisible "Masala" wordmark in top-left brand link */
+  html.dark header a:first-of-type,
+  html.dark header a[href="/"],
+  html.dark header a[href="/"] > span:first-of-type {
+    color: #fffbeb !important;
+  }
+  html.dark header a[href="/"] > span:last-of-type {
+    color: #f59e0b !important;
   }
 
-  html.dark :is(.bg-stone-200, .bg-amber-100, .bg-orange-50):not([class*="bg-gradient"]) {
-    background-color: var(--mm-surface-elevated) !important;
+  /* Fix dark-on-dark top-right navigation links */
+  html.dark header nav a:not(.mm-nav-ig),
+  html.dark header ul a:not(.mm-nav-ig),
+  html.dark header div a:not([href="/"]):not(.mm-nav-ig) {
+    color: #ebe3d7 !important;
   }
-
-  /* Remap dark charcoal ink to warm parchment (preserving bright saffron/yellow CTA buttons) */
-  html.dark :is(
-    .text-stone-950,
-    .text-stone-900,
-    .text-stone-800,
-    .text-neutral-900,
-    .text-gray-900,
-    .text-zinc-900,
-    h1,
-    h2,
-    h3,
-    h4
-  ):not(:is([class*="bg-amber-3"], [class*="bg-amber-4"], [class*="bg-yellow-"], .text-white)) {
-    color: var(--mm-text) !important;
-  }
-
-  html.dark :is(
-    .text-stone-700,
-    .text-stone-600,
-    .text-stone-500,
-    .text-neutral-700,
-    .text-neutral-600,
-    .text-gray-700,
-    .text-gray-600
-  ):not(:is([class*="bg-amber-3"], [class*="bg-amber-4"], [class*="bg-yellow-"], .text-white)) {
-    color: var(--mm-text-muted) !important;
-  }
-
-  /* Warm terracotta & amber highlights tuned for dark contrast */
-  html.dark .text-amber-700,
-  html.dark .text-amber-800,
-  html.dark .text-orange-700,
-  html.dark .text-orange-800 {
+  html.dark header nav a:not(.mm-nav-ig):hover,
+  html.dark header ul a:not(.mm-nav-ig):hover,
+  html.dark header div a:not([href="/"]):not(.mm-nav-ig):hover {
     color: #fbbf24 !important;
   }
 
-  /* Borders & dividers */
+  /* Cards, panels, sections & footer (excluding gradient hero banners) */
   html.dark :is(
-    .border-stone-100,
-    .border-stone-200,
-    .border-stone-300,
-    .border-amber-100,
-    .border-amber-200,
-    .border-gray-200,
-    hr
-  ) {
+    article,
+    aside,
+    footer,
+    [class*="card"],
+    [class*="panel"],
+    [class*="filter"],
+    [class*="search"],
+    [class*="box"],
+    .bg-white,
+    .bg-stone-50,
+    .bg-stone-100,
+    .bg-amber-50
+  ):not([class*="gradient"]):not([style*="gradient"]):not([class*="hero"]) {
+    background-color: var(--mm-surface) !important;
     border-color: var(--mm-border) !important;
+    color: var(--mm-text) !important;
   }
 
-  /* Search inputs, dropdowns & interactive pills */
+  /* Headings & body copy */
+  html.dark :is(h1, h2, h3, h4, h5, h6, strong, b):not([class*="hero"] *) {
+    color: var(--mm-text) !important;
+  }
+  html.dark :is(p, li, label, td, th, dd, dt):not([class*="hero"] *) {
+    color: var(--mm-text-muted) !important;
+  }
+
+  /* Dietary pills, tag chips & Recipe Box button */
+  html.dark :is(
+    button,
+    [class*="pill"],
+    [class*="chip"],
+    [class*="tag"],
+    [class*="badge"]
+  ):not(.mm-theme-switch):not([class*="hero"] *):not([aria-pressed="true"]):not(.active) {
+    background-color: var(--mm-surface-elevated) !important;
+    color: var(--mm-text) !important;
+    border-color: var(--mm-border) !important;
+  }
+  html.dark :is(button[aria-pressed="true"], button.active, [class*="pill"].active) {
+    background-color: #fbbf24 !important;
+    color: #14110f !important;
+    border-color: #fbbf24 !important;
+  }
+
+  /* Inputs & dropdown selects */
   html.dark input,
   html.dark select,
   html.dark textarea {
@@ -101,27 +204,8 @@ html.dark {
     color: var(--mm-text) !important;
     border-color: var(--mm-border) !important;
   }
-
   html.dark input::placeholder,
   html.dark textarea::placeholder {
     color: #9c8f82 !important;
   }
-
-  /* Prose / Markdown pages (About, Privacy, Recipe notes) */
-  html.dark .prose {
-    --tw-prose-body: var(--mm-text-muted);
-    --tw-prose-headings: var(--mm-text);
-    --tw-prose-bold: var(--mm-text);
-    --tw-prose-links: var(--mm-accent);
-    --tw-prose-bullets: var(--mm-accent);
-    --tw-prose-hr: var(--mm-border);
-    --tw-prose-quotes: var(--mm-text);
-    --tw-prose-quote-borders: var(--mm-accent);
-  }
 }
-
-/* Toggle button icon state */
-.mm-theme-btn .mm-icon-sun { display: none; }
-.mm-theme-btn .mm-icon-moon { display: block; }
-html.dark .mm-theme-btn .mm-icon-sun { display: block; }
-html.dark .mm-theme-btn .mm-icon-moon { display: none; }

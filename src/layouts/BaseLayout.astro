@@ -73,16 +73,24 @@ const categoryLinks = [
         crossorigin="anonymous"
       ></script>
     )}
+      
       <link rel="stylesheet" href="/dark-mode.css" />
     <script is:inline>
       (function () {
+        const syncButtons = (isDark) => {
+          document.querySelectorAll("[data-theme-toggle]").forEach((el) => {
+            el.setAttribute("aria-checked", String(isDark));
+          });
+        };
         const applyTheme = () => {
           const saved = localStorage.getItem("mm-theme");
           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           const isDark = saved ? saved === "dark" : prefersDark;
           document.documentElement.classList.toggle("dark", isDark);
+          syncButtons(isDark);
         };
         applyTheme();
+        document.addEventListener("DOMContentLoaded", () => syncButtons(document.documentElement.classList.contains("dark")));
         document.addEventListener("astro:after-swap", applyTheme);
         document.addEventListener("click", (e) => {
           const btn = e.target.closest("[data-theme-toggle]");
@@ -90,6 +98,7 @@ const categoryLinks = [
           const nextDark = !document.documentElement.classList.contains("dark");
           document.documentElement.classList.toggle("dark", nextDark);
           localStorage.setItem("mm-theme", nextDark ? "dark" : "light");
+          syncButtons(nextDark);
         });
       })();
     </script>
@@ -156,7 +165,9 @@ const categoryLinks = [
             <li><a href="/pantry-101" class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">Indian Pantry 101</a></li>
             <li><a href="/cheat-sheet" class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">7-Spice Printable Cheat Sheet</a></li>
             <li><a href="/about" class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">About This Project</a></li>
-            <li><a href="/privacy-policy" class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">Privacy &amp; Affiliate Disclosure</a></li>
+            <li><a href="/privacy-policy" class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">Privacy &amp; Affiliate Disclosure</a>
+        <a href="https://www.instagram.com/itsmasalamood/" target="_blank" rel="noopener noreferrer" aria-label="Masala Mood on Instagram" class="mm-nav-ig"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg><span>Instagram</span></a>
+        <button type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle dark mode" class="mm-theme-switch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="mm-switch-thumb"></span></button></li>
             <li><a href="/sitemap.xml" class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">XML Sitemap</a></li>
           </ul>
         </div>
