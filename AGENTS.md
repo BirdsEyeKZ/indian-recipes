@@ -9,3 +9,7 @@
 1. **Valid `pantryIds` Only:** Only use IDs defined in `src/data/pantry.ts` (`garam-masala`, `cumin-seeds`, `kasuri-methi`, `kashmiri-chili`, `turmeric-powder`, `basmati-rice`, `skillet-12`).
 2. **Valid Local Images:** Any `image` path starting with `/` must correspond to an existing file in `public/`.
 3. **Run Tests Before Finishing:** Always run `npm test` (which builds Astro and runs `node --test tests/site.test.mjs`) and fix any failures before finalizing a task.
+
+## Visuals & Audit Gate
+- Every recipe in `src/content/recipes/<slug>.md` must define `image: "/images/recipes/<slug>.svg"` (or a real `.jpg`/`.png`/`.webp` file in `public/images/recipes/`).
+- Running `npm test` automatically runs `scripts/ensure-recipe-visuals.mjs`, builds the Astro site, and executes all 6 audit test suites in `tests/site.test.mjs`.

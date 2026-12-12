@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "npm run build && node --test tests/site.test.mjs",
+    "test": "node scripts/ensure-recipe-visuals.mjs && npm run build && node --test tests/site.test.mjs",
     "new:recipe": "node scripts/new-recipe.mjs"
   },
   "dependencies": {

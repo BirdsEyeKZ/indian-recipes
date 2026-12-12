@@ -8,7 +8,7 @@ cookTime: "20 mins"
 totalTime: "25 mins"
 prepTimeISO: "PT5M"
 cookTimeISO: "PT20M"
-totalTimeISO: "25M"
+totalTimeISO: "PT25M"
 servings: 4
 chiliHeat: "Mild-Medium"
 aromaticDepth: "Rich & Warm"
