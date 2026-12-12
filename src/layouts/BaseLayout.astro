@@ -40,7 +40,7 @@ const categoryLinks = [
 ];
 ---
 
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -61,14 +61,14 @@ const categoryLinks = [
         <a href="/" class="text-lg font-extrabold tracking-tight text-stone-900">
           Approachable <span class="text-amber-700">Indian</span>
         </a>
-        <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-5 text-sm font-semibold">
+        <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold">
           {navLinks.map((link) => (
             <a
               href={link.href}
               class={
                 currentPath === link.href
-                  ? "text-amber-800 underline underline-offset-4"
-                  : "text-stone-700 hover:text-amber-800"
+                  ? "inline-flex min-h-[44px] items-center px-1 text-amber-800 underline underline-offset-4"
+                  : "inline-flex min-h-[44px] items-center px-1 text-stone-700 hover:text-amber-800"
               }
             >
               {link.label}
@@ -98,7 +98,7 @@ const categoryLinks = [
           <ul class="mt-2 space-y-1.5 text-xs">
             {categoryLinks.map((cat) => (
               <li>
-                <a href={cat.href} class="hover:text-amber-800 hover:underline">
+                <a href={cat.href} class="inline-block py-1 hover:text-amber-800 hover:underline">
                   {cat.label}
                 </a>
               </li>
@@ -109,11 +109,11 @@ const categoryLinks = [
         <div>
           <h2 class="text-xs font-bold uppercase tracking-wider text-stone-900">Guides &amp; Info</h2>
           <ul class="mt-2 space-y-1.5 text-xs">
-            <li><a href="/pantry-101" class="hover:text-amber-800 hover:underline">Indian Pantry 101</a></li>
-            <li><a href="/cheat-sheet" class="hover:text-amber-800 hover:underline">7-Spice Printable Cheat Sheet</a></li>
-            <li><a href="/about" class="hover:text-amber-800 hover:underline">About This Project</a></li>
-            <li><a href="/privacy-policy" class="hover:text-amber-800 hover:underline">Privacy &amp; Affiliate Disclosure</a></li>
-            <li><a href="/sitemap.xml" class="hover:text-amber-800 hover:underline">XML Sitemap</a></li>
+            <li><a href="/pantry-101" class="inline-block py-1 hover:text-amber-800 hover:underline">Indian Pantry 101</a></li>
+            <li><a href="/cheat-sheet" class="inline-block py-1 hover:text-amber-800 hover:underline">7-Spice Printable Cheat Sheet</a></li>
+            <li><a href="/about" class="inline-block py-1 hover:text-amber-800 hover:underline">About This Project</a></li>
+            <li><a href="/privacy-policy" class="inline-block py-1 hover:text-amber-800 hover:underline">Privacy &amp; Affiliate Disclosure</a></li>
+            <li><a href="/sitemap.xml" class="inline-block py-1 hover:text-amber-800 hover:underline">XML Sitemap</a></li>
           </ul>
         </div>
       </div>

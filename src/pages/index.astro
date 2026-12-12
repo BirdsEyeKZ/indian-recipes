@@ -46,7 +46,7 @@ const heatLevels = ["All", "Mild", "Mild-Medium", "Medium", "Fiery"];
             id="recipe-search"
             type="search"
             placeholder="e.g., chickpeas, paneer, 30 mins..."
-            class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-amber-600 focus:outline-none"
+            class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-base sm:text-sm focus:border-amber-600 focus:outline-none"
           />
         </div>
 
@@ -56,7 +56,7 @@ const heatLevels = ["All", "Mild", "Mild-Medium", "Medium", "Fiery"];
           </label>
           <select
             id="category-filter"
-            class="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-amber-600 focus:outline-none"
+            class="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-amber-600 focus:outline-none"
           >
             {categories.map((cat) => (
               <option value={cat}>{cat}</option>
@@ -70,7 +70,7 @@ const heatLevels = ["All", "Mild", "Mild-Medium", "Medium", "Fiery"];
           </label>
           <select
             id="heat-filter"
-            class="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-amber-600 focus:outline-none"
+            class="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-amber-600 focus:outline-none"
           >
             {heatLevels.map((level) => (
               <option value={level}>{level}</option>
