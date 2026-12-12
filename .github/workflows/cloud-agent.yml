@@ -1,0 +1,66 @@
+name: Cloud Coding & Recipe Agent
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Prompt for the agent (leave default to generate 1 new recipe)"
+        required: false
+        default: "Read AGENTS.md and list existing filenames in src/content/recipes/. Create 1 new, non-overlapping beginner-friendly Indian recipe markdown file in src/content/recipes/ following src/content.config.ts and valid pantryIds from src/data/pantry.ts. Run npm test to verify all checks pass."
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Gemini CLI Agent (Flash)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TASK_PROMPT: ${{ github.event.inputs.task || 'Read AGENTS.md and list existing filenames in src/content/recipes/. Create 1 new, non-overlapping beginner-friendly Indian recipe markdown file in src/content/recipes/ following src/content.config.ts and valid pantryIds from src/data/pantry.ts. Run npm test to verify all checks pass.' }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "Error: GEMINI_API_KEY secret is not configured in GitHub repository secrets."
+            exit 1
+          fi
+          npx -y @google/gemini-cli -m gemini-2.5-flash --yolo -p "$TASK_PROMPT"
+
+      - name: Verify build, links & schema
+        run: npm test
+
+      - name: Create Pull Request with changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "No file changes produced."
+            exit 0
+          fi
+          BRANCH="agent/run-${{ github.run_number }}"
+          git config user.name "gemini-cloud-agent[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add .
+          git commit -m "feat(agent): automated site update #${{ github.run_number }}"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --title "Agent Update #${{ github.run_number }}" \
+            --body "Automated changes verified by \`npm test\`. Review the diff and merge to deploy live." \
+            --base main
