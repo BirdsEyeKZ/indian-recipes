@@ -1,0 +1,9 @@
+{
+  "name": "indian-recipes",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  }
+}
