@@ -20,6 +20,21 @@ function walkHtmlFiles(dir) {
   return results;
 }
 
+function extractPantryIds(content, filename) {
+  const inlineMatch = content.match(/^pantryIds:\s*(\[[^\]]*\])/m);
+  if (inlineMatch) {
+    return JSON.parse(inlineMatch[1]);
+  }
+  const blockMatch = content.match(/^pantryIds:\s*\n((?:\s+-\s+.*\n?)+)/m);
+  if (blockMatch) {
+    return blockMatch[1]
+      .trim()
+      .split("\n")
+      .map((line) => line.replace(/^\s*-\s+/, "").replace(/^["']|["']$/g, "").trim());
+  }
+  assert.fail(`${filename} is missing pantryIds frontmatter`);
+}
+
 test("All recipe markdown files reference valid pantryIds", () => {
   const pantrySource = fs.readFileSync(PANTRY_FILE, "utf8");
   const validIds = new Set(
@@ -32,9 +47,7 @@ test("All recipe markdown files reference valid pantryIds", () => {
 
   for (const file of recipeFiles) {
     const content = fs.readFileSync(path.join(RECIPES_DIR, file), "utf8");
-    const match = content.match(/pantryIds:\s*(\[[^\]]*\])/);
-    assert.ok(match, `${file} is missing pantryIds frontmatter`);
-    const ids = JSON.parse(match[1]);
+    const ids = extractPantryIds(content, file);
     for (const id of ids) {
       assert.ok(validIds.has(id), `${file} references unknown pantryId "${id}"`);
     }
@@ -63,14 +76,12 @@ test("Zero broken internal links and complete navigation across all built HTML p
     const html = fs.readFileSync(filePath, "utf8");
     const relPage = path.relative(DIST_DIR, filePath);
 
-    // Every page must render shared header and footer navigation
     assert.ok(html.includes("<header"), `${relPage} is missing <header> navigation`);
     assert.ok(html.includes("<footer"), `${relPage} is missing <footer> navigation`);
     assert.ok(html.includes('href="/pantry-101"'), `${relPage} is missing /pantry-101 link`);
     assert.ok(html.includes('href="/about"'), `${relPage} is missing /about link`);
     assert.ok(html.includes('href="/privacy-policy"'), `${relPage} is missing /privacy-policy link`);
 
-    // Extract and validate all href attributes
     const hrefMatches = [...html.matchAll(/href="([^"]*)"/g)];
     for (const [, rawHref] of hrefMatches) {
       assert.notEqual(rawHref.trim(), "", `${relPage} contains an empty href=""`);
