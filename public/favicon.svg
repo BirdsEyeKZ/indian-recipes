@@ -1,6 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#92400e"/>
-  <path d="M14 34c0 10 8 18 18 18s18-8 18-18H14z" fill="#fef3c7"/>
-  <rect x="22" y="52" width="20" height="4" rx="2" fill="#fde68a"/>
-  <path d="M24 26c0-4 3-5 3-9M32 26c0-4 3-5 3-9M40 26c0-4 3-5 3-9" stroke="#fde68a" stroke-width="3" stroke-linecap="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="mm-terracotta" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C2D19" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+    <linearGradient id="mm-saffron" x1="16" y1="18" x2="48" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#mm-terracotta)" />
+  <path d="M17 24C21 17 25 17 28.5 22.5C30.5 25.5 33.5 25.5 35.5 22.5C39 17 43 17 47 24" stroke="url(#mm-saffron)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M14 32.5C14 31.4 14.9 30.5 16 30.5H48C49.1 30.5 50 31.4 50 32.5C50 42.5 42.5 49 32 49C21.5 49 14 42.5 14 32.5Z" fill="#FFFBEB" />
+  <path d="M21 37.5Q26.5 40.5 32 37.5T43 37.5" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" />
+  <path d="M24 51.5H40" stroke="#FCD34D" stroke-width="3" stroke-linecap="round" />
 </svg>
