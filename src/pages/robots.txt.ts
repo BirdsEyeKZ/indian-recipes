@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 
 export const GET: APIRoute = ({ site }) => {
-  const origin = site ? site.origin : "https://indian-recipes.kratos36zeus.workers.dev";
+  const origin = site ? site.origin : "https://masalamood.com";
   const body = [
     "User-agent: *",
     "Allow: /",

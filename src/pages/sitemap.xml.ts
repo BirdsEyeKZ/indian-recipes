@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 
 export const GET: APIRoute = async ({ site }) => {
-  const origin = site ? site.origin : "https://indian-recipes.kratos36zeus.workers.dev";
+  const origin = site ? site.origin : "https://masalamood.com";
   const recipes = await getCollection("recipes");
   const staticPaths = ["/", "/pantry-101", "/cheat-sheet", "/about", "/privacy-policy"];
 
