@@ -43,6 +43,8 @@ instructions:
   - stepTitle: "Simmer Tomato Base & Chicken"
     text: "Add crushed tomatoes, 0.5 cup water, brown sugar, and remaining 0.75 tsp salt; simmer 5 minutes. Add marinated chicken and juices, cover, and simmer 15 minutes."
     sensoryCue: "Sauce turns glossy brick-red with a bright, savory-tangy aroma."
+image: "/images/recipes/chicken-vindaloo.svg"
+imageAlt: "Goan Chicken Vindaloo (Tangy Garlic & Chili Curry)"
 pantryIds: ["kashmiri-chili","cumin-seeds","skillet-12"]
 ---
 

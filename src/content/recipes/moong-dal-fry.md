@@ -36,6 +36,8 @@ instructions:
     text: "In a small skillet, cook diced onion in 1.5 tbsp ghee or oil for 4 minutes. Add garlic, ginger, ground cumin, and diced tomato; cook 3 minutes until jammy."
   - stepTitle: "Combine & Finish"
     text: "Stir the tomato-garlic mixture into the creamy dal along with 1 tbsp lemon juice and chopped cilantro."
+image: "/images/recipes/moong-dal-fry.svg"
+imageAlt: "Comforting Yellow Moong Dal Fry"
 pantryIds: ["turmeric-powder","cumin-seeds"]
 ---
 

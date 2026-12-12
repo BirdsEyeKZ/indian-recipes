@@ -30,6 +30,8 @@ instructions:
     sensoryCue: "Keep cabbage slightly crisp—avoid cooking until soggy."
   - stepTitle: "Finish With Coconut & Lemon"
     text: "Fold in shredded coconut for 1 minute, turn off heat, and toss with 1 tbsp fresh lemon juice."
+image: "/images/recipes/cabbage-poriyal.svg"
+imageAlt: "15-Minute Coconut & Turmeric Cabbage Stir-Fry (Poriyal)"
 pantryIds: ["turmeric-powder","cumin-seeds","skillet-12"]
 ---
 

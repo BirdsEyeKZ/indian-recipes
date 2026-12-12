@@ -30,6 +30,8 @@ instructions:
   - stepTitle: "Blend Until Silky Green"
     text: "Combine cilantro, mint, garlic, ginger, chili, lime juice, cumin, salt, peanuts, and 3 tbsp cold water in a blender. Blend 30 seconds until smooth, adding 1 more tbsp water if needed."
     sensoryCue: "Blending in a few peanuts or cashews gives a creamy body without dairy."
+image: "/images/recipes/mint-cilantro-chutney.svg"
+imageAlt: "5-Minute Bright Cilantro & Mint Chutney"
 pantryIds: ["cumin-seeds"]
 ---
 

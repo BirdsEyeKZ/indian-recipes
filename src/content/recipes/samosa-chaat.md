@@ -32,6 +32,8 @@ instructions:
   - stepTitle: "Layer & Serve Immediately"
     text: "Break warm samosas into bite-sized pieces in shallow bowls. Spoon spiced chickpeas over top, drizzle generously with whisked yogurt and mango chutney, and scatter with red onion, tomato, and cilantro."
     sensoryCue: "Serve right away so crisp samosa pastry contrasts with warm chickpeas and cool yogurt."
+image: "/images/recipes/samosa-chaat.svg"
+imageAlt: "15-Minute Crispy Samosa Chaat (Loaded Street-Food Bowl)"
 pantryIds: ["garam-masala","cumin-seeds"]
 ---
 

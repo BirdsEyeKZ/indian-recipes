@@ -40,6 +40,8 @@ instructions:
     text: "Stir in garlic and ginger for 45 seconds, then toast cumin, coriander, turmeric, and cayenne for 30 seconds. Add diced tomatoes and 0.5 cup broth; simmer 5 minutes."
   - stepTitle: "Add Peas & Finish"
     text: "Stir in 1 cup frozen peas and cook 3 minutes until bright green and tender. Off heat, fold in 1.5 tsp garam masala, lemon juice, and cilantro."
+image: "/images/recipes/keema-matar.svg"
+imageAlt: "Keema Matar (Spiced Ground Lamb or Beef with Peas)"
 pantryIds: ["garam-masala","cumin-seeds","skillet-12"]
 ---
 

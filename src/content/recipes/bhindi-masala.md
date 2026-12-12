@@ -35,6 +35,8 @@ instructions:
     sensoryCue: "High heat and lemon juice sear the okra crisp without any stringiness."
   - stepTitle: "Add Spices & Tomatoes"
     text: "Lower heat to medium. Add garlic, coriander, cumin, turmeric, cayenne, salt, and diced tomato; cook uncovered 4 minutes until tender-crisp. Top with cilantro."
+image: "/images/recipes/bhindi-masala.svg"
+imageAlt: "Non-Slimy Bhindi Masala (Pan-Roasted Okra)"
 pantryIds: ["garam-masala","turmeric-powder","skillet-12"]
 ---
 

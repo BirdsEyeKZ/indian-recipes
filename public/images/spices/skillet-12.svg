@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="g-skillet-12" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <radialGradient id="glow-skillet-12" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#g-skillet-12)"/>
+  <rect width="320" height="200" fill="url(#glow-skillet-12)"/>
+  <circle cx="275" cy="35" r="52" fill="#C7D2FE" fill-opacity="0.12"/>
+  <circle cx="42" cy="172" r="44" fill="#FFFFFF" fill-opacity="0.08"/>
+  <!-- Spice mound -->
+  <path d="M98 112 Q160 54 222 112 Z" fill="#374151"/>
+  <circle cx="145" cy="96" r="3" fill="#C7D2FE" fill-opacity="0.7"/>
+  <circle cx="164" cy="86" r="2.5" fill="#C7D2FE" fill-opacity="0.8"/>
+  <circle cx="178" cy="100" r="3" fill="#C7D2FE" fill-opacity="0.7"/>
+  <!-- Hammered brass/ceramic bowl -->
+  <path d="M88 110 C88 152 120 168 160 168 C200 168 232 152 232 110 Z" fill="#EEF2FF"/>
+  <rect x="128" y="167" width="64" height="7" rx="3.5" fill="#C7D2FE"/>
+  <ellipse cx="160" cy="110" rx="72" ry="8" fill="#FFFFFF" fill-opacity="0.45"/>
+</svg>

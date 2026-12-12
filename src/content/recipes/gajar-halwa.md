@@ -30,6 +30,8 @@ instructions:
   - stepTitle: "Simmer in Milk & Sweeten"
     text: "Pour in 1.5 cups milk and simmer uncovered for 15 minutes until almost all liquid is absorbed. Stir in sugar, cardamom, and nuts; cook 4 minutes until glossy and jammy."
     sensoryCue: "Carrots turn deep ruby-orange with a rich, fudgy texture."
+image: "/images/recipes/gajar-halwa.svg"
+imageAlt: "Warm Spiced Carrot & Cardamom Pudding (Gajar Halwa)"
 pantryIds: ["skillet-12"]
 ---
 

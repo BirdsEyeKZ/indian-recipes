@@ -5,58 +5,91 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 const recipes = await getCollection("recipes");
 const categories = ["All", ...new Set(recipes.map((r) => r.data.category))];
 const heatLevels = ["All", "Mild", "Mild-Medium", "Medium", "Fiery"];
+const dietaryFilters = ["Vegan", "Vegetarian", "Gluten-Free", "High-Protein", "One-Pot"];
+
+const pantryStaples = [
+  { id: "cumin", label: "Cumin", icon: "/images/spices/cumin-seeds.svg" },
+  { id: "coriander", label: "Coriander", icon: "/images/spices/garam-masala.svg" },
+  { id: "turmeric", label: "Turmeric", icon: "/images/spices/turmeric-powder.svg" },
+  { id: "garam masala", label: "Garam Masala", icon: "/images/spices/garam-masala.svg" },
+  { id: "chickpeas", label: "Chickpeas", icon: "/images/spices/cumin-seeds.svg" },
+  { id: "lentils", label: "Lentils / Dal", icon: "/images/spices/turmeric-powder.svg" },
+  { id: "paneer", label: "Paneer", icon: "/images/spices/kasuri-methi.svg" },
+  { id: "chicken", label: "Chicken", icon: "/images/spices/kashmiri-chili.svg" },
+  { id: "coconut milk", label: "Coconut Milk", icon: "/images/spices/basmati-rice.svg" },
+  { id: "spinach", label: "Spinach", icon: "/images/spices/kasuri-methi.svg" },
+  { id: "potato", label: "Potatoes", icon: "/images/spices/turmeric-powder.svg" },
+  { id: "basmati rice", label: "Basmati Rice", icon: "/images/spices/basmati-rice.svg" },
+];
+
+const categoryBadgeColors: Record<string, string> = {
+  "Starter Classics": "bg-orange-100 text-orange-900 border-orange-200",
+  "Weeknight 30-Minute Meals": "bg-teal-100 text-teal-900 border-teal-200",
+  "Comforting Dals & Lentils": "bg-amber-100 text-amber-900 border-amber-200",
+  "Vegetable Mains": "bg-emerald-100 text-emerald-900 border-emerald-200",
+  "Street Food & Snacks": "bg-rose-100 text-rose-900 border-rose-200",
+  "Beyond the Takeaway Menu": "bg-purple-100 text-purple-900 border-purple-200",
+  "Sides & Breads": "bg-yellow-100 text-yellow-900 border-yellow-200",
+};
 ---
 
 <BaseLayout title="Approachable Indian Cooking | Everyday Pantry Recipes">
-  <main class="mx-auto max-w-4xl px-4 py-10">
-    <header class="mb-8 border-b border-stone-200 pb-8">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-700">
-        Indian Cooking Without Intimidation
-      </span>
-      <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
-        Real Indian Food, Made With Your Everyday Pantry
-      </h1>
-      <p class="mt-4 max-w-2xl text-base text-stone-600 sm:text-lg">
-        Every recipe separates chili heat from warm spices, splits supermarket essentials from optional authentic upgrades, and tells you what to look and smell for at every step.
-      </p>
-      <div class="mt-5 flex flex-wrap gap-3">
-        <a
-          href="/pantry-101"
-          class="rounded-lg bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800"
-        >
-          Start Here: The 7-Spice Pantry Guide →
-        </a>
-        <a
-          href="/recipes/weeknight-chana-masala"
-          class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-100"
-        >
-          Cook Recipe #1: Weeknight Chana Masala
-        </a>
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:py-10">
+    <!-- Vibrant Festival Hero Banner -->
+    <header class="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#7C2D12] via-[#BE123C] to-[#D97706] p-6 text-white shadow-xl shadow-amber-950/15 sm:p-10">
+      <div class="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-amber-300/20 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-teal-400/20 blur-2xl"></div>
+
+      <div class="relative z-10 max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-amber-200 backdrop-blur-sm">
+          ✦ Indian Cooking Without Intimidation
+        </span>
+        <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">
+          Vibrant Indian Food, Made With Your Everyday Pantry
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-amber-50/95 sm:text-lg">
+          Every recipe separates chili heat from warm aromatic spices, splits supermarket essentials from optional upgrades, and guides you with sensory cooking cues.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href="/pantry-101"
+            class="inline-flex min-h-[46px] items-center rounded-xl bg-amber-300 px-5 py-2.5 text-sm font-extrabold text-[#23150E] shadow-md transition hover:bg-amber-200"
+          >
+            Explore the 7-Spice Visual Guide →
+          </a>
+          <button
+            id="surprise-me-btn"
+            type="button"
+            class="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-white/35 bg-white/15 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/25"
+          >
+            <span>🎲 Surprise Me With a Dish</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- Search & Filter Controls -->
-    <section class="mb-8 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-      <div class="grid gap-3 sm:grid-cols-3">
+    <!-- Interactive Filter & Visual Pantry Matcher Studio -->
+    <section class="mb-8 space-y-5 rounded-3xl border-2 border-amber-200/90 bg-white p-5 shadow-lg shadow-amber-900/5 sm:p-6">
+      <div class="grid gap-3.5 sm:grid-cols-3">
         <div>
-          <label for="recipe-search" class="block text-xs font-semibold text-stone-500">
+          <label for="recipe-search" class="block text-xs font-extrabold uppercase tracking-wider text-[#9A3412]">
             Search Dish or Ingredient
           </label>
           <input
             id="recipe-search"
             type="search"
-            placeholder="e.g., chickpeas, paneer, 30 mins..."
-            class="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-base sm:text-sm focus:border-amber-600 focus:outline-none"
+            placeholder="e.g., paneer, biryani, mango..."
+            class="mt-1.5 w-full rounded-xl border-2 border-amber-200 bg-[#FFFBF2] px-3.5 py-2.5 text-base sm:text-sm font-medium text-[#23150E] transition focus:border-[#BE123C] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
-          <label for="category-filter" class="block text-xs font-semibold text-stone-500">
+          <label for="category-filter" class="block text-xs font-extrabold uppercase tracking-wider text-[#9A3412]">
             Category
           </label>
           <select
             id="category-filter"
-            class="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-amber-600 focus:outline-none"
+            class="mt-1.5 w-full rounded-xl border-2 border-amber-200 bg-[#FFFBF2] px-3.5 py-2.5 text-base sm:text-sm font-medium text-[#23150E] transition focus:border-[#BE123C] focus:bg-white focus:outline-none"
           >
             {categories.map((cat) => (
               <option value={cat}>{cat}</option>
@@ -65,12 +98,12 @@ const heatLevels = ["All", "Mild", "Mild-Medium", "Medium", "Fiery"];
         </div>
 
         <div>
-          <label for="heat-filter" class="block text-xs font-semibold text-stone-500">
+          <label for="heat-filter" class="block text-xs font-extrabold uppercase tracking-wider text-[#9A3412]">
             Chili Heat Level
           </label>
           <select
             id="heat-filter"
-            class="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-amber-600 focus:outline-none"
+            class="mt-1.5 w-full rounded-xl border-2 border-amber-200 bg-[#FFFBF2] px-3.5 py-2.5 text-base sm:text-sm font-medium text-[#23150E] transition focus:border-[#BE123C] focus:bg-white focus:outline-none"
           >
             {heatLevels.map((level) => (
               <option value={level}>{level}</option>
@@ -78,63 +111,136 @@ const heatLevels = ["All", "Mild", "Mild-Medium", "Medium", "Fiery"];
           </select>
         </div>
       </div>
+
+      <!-- Dietary Quick Pills -->
+      <div class="flex flex-wrap items-center gap-2 border-t border-amber-100 pt-4">
+        <span class="mr-1 text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">
+          Dietary:
+        </span>
+        {dietaryFilters.map((diet) => (
+          <button
+            type="button"
+            data-diet-chip={diet.toLowerCase()}
+            aria-pressed="false"
+            class="min-h-[38px] rounded-full border border-teal-200 bg-teal-50/70 px-3.5 py-1.5 text-xs font-bold text-teal-900 transition hover:border-[#0F766E]"
+          >
+            {diet}
+          </button>
+        ))}
+      </div>
+
+      <!-- Visual "Cook With What You Have" Pantry Chips -->
+      <div class="border-t border-amber-100 pt-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#BE123C]">
+            Tap Spices &amp; Staples in Your Kitchen:
+          </span>
+          <label class="inline-flex min-h-[36px] cursor-pointer items-center gap-2 rounded-lg bg-amber-50 px-3 py-1 text-xs font-bold text-[#4A2E1B]">
+            <input id="pantry-only-toggle" type="checkbox" class="h-4 w-4 rounded accent-[#0F766E]" />
+            <span>Only show matching dishes</span>
+          </label>
+        </div>
+        <div id="pantry-chips" class="mt-3 flex flex-wrap gap-2">
+          {pantryStaples.map((item) => (
+            <button
+              type="button"
+              data-pantry-chip={item.id}
+              aria-pressed="false"
+              class="inline-flex min-h-[42px] items-center gap-2 rounded-full border-2 border-amber-200 bg-[#FFFBF2] pl-1.5 pr-3.5 py-1 text-xs font-bold text-[#23150E] transition hover:border-[#0F766E]"
+            >
+              <img src={item.icon} alt="" class="h-7 w-7 rounded-full object-cover shadow-xs" />
+              <span data-chip-label>+ {item.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
     </section>
 
     <!-- Recipe Grid -->
     <section>
-      <div class="mb-6 flex items-center justify-between">
-        <h2 class="text-xl font-bold">Recipes</h2>
-        <span id="recipe-count" class="text-xs font-medium text-stone-500">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-2xl font-extrabold text-[#23150E]">Explore Recipes</h2>
+        <span
+          id="recipe-count"
+          class="rounded-full bg-amber-100 px-3.5 py-1 text-xs font-extrabold text-[#9A3412]"
+        >
           Showing {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
         </span>
       </div>
 
-      <div id="recipe-grid" class="grid gap-6 sm:grid-cols-2">
-        {recipes.map((recipe) => (
-          <a
-            href={`/recipes/${recipe.id}`}
-            data-recipe-card
-            data-title={recipe.data.title.toLowerCase()}
-            data-subtitle={recipe.data.subtitle.toLowerCase()}
-            data-ingredients={recipe.data.tier1Ingredients.join(" ").toLowerCase()}
-            data-category={recipe.data.category}
-            data-heat={recipe.data.chiliHeat}
-            class="group flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:border-amber-600"
-          >
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">
-                {recipe.data.category}
-              </span>
-              <h3 class="mt-1 text-xl font-bold group-hover:text-amber-800">
-                {recipe.data.title}
-              </h3>
-              <p class="mt-2 text-sm text-stone-600">{recipe.data.subtitle}</p>
-            </div>
+      <div id="recipe-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {recipes.map((recipe) => {
+          const badgeClass =
+            categoryBadgeColors[recipe.data.category] ||
+            "bg-amber-100 text-amber-900 border-amber-200";
+          return (
+            <a
+              href={`/recipes/${recipe.id}`}
+              data-recipe-card
+              data-title={recipe.data.title.toLowerCase()}
+              data-subtitle={recipe.data.subtitle.toLowerCase()}
+              data-ingredients={recipe.data.tier1Ingredients.join(" ").toLowerCase()}
+              data-dietary={recipe.data.dietary.join("|").toLowerCase()}
+              data-category={recipe.data.category}
+              data-heat={recipe.data.chiliHeat}
+              class="group flex flex-col overflow-hidden rounded-3xl border-2 border-amber-200/80 bg-white shadow-md shadow-amber-950/5 transition duration-300 hover:-translate-y-1 hover:border-[#D97706] hover:shadow-xl hover:shadow-amber-950/10"
+            >
+              <!-- Visual Dish Artwork Header -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden bg-amber-100">
+                <img
+                  src={recipe.data.image || `/images/recipes/${recipe.id}.svg`}
+                  alt={recipe.data.imageAlt || recipe.data.title}
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/65 via-black/25 to-transparent px-4 pb-3 pt-8">
+                  <span class="rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-extrabold text-[#23150E] shadow-xs">
+                    ⏱ {recipe.data.totalTime}
+                  </span>
+                  <span class="rounded-full bg-[#BE123C] px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-xs">
+                    🌶 {recipe.data.chiliHeat}
+                  </span>
+                </div>
+                <span
+                  data-match-badge
+                  class="absolute left-3 top-3 hidden rounded-full bg-[#0F766E] px-3 py-1 text-[11px] font-extrabold text-white shadow-md"
+                ></span>
+              </div>
 
-            <div class="mt-5 flex flex-wrap gap-2 border-t border-stone-100 pt-4 text-xs font-medium text-stone-600">
-              <span class="rounded bg-stone-100 px-2 py-1">{recipe.data.totalTime}</span>
-              <span class="rounded bg-red-50 px-2 py-1 text-red-800">
-                Heat: {recipe.data.chiliHeat}
-              </span>
-              <span class="rounded bg-amber-50 px-2 py-1 text-amber-900">
-                {recipe.data.aromaticDepth}
-              </span>
-            </div>
-          </a>
-        ))}
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <span class={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold ${badgeClass}`}>
+                    {recipe.data.category}
+                  </span>
+                  <h3 class="mt-2.5 text-lg font-extrabold leading-snug text-[#23150E] group-hover:text-[#BE123C]">
+                    {recipe.data.title}
+                  </h3>
+                  <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5C3A24]">
+                    {recipe.data.subtitle}
+                  </p>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between border-t border-amber-100 pt-3 text-xs font-bold text-[#9A3412]">
+                  <span>✨ {recipe.data.aromaticDepth}</span>
+                  <span class="transition group-hover:translate-x-1">Cook →</span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
       </div>
 
       <div
         id="no-results"
-        class="hidden rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-600"
+        class="hidden rounded-3xl border-2 border-amber-200 bg-white p-10 text-center text-sm text-[#4A2E1B]"
       >
-        <p>No recipes match your current filters.</p>
+        <p class="text-base font-bold">No recipes match your current combination of filters.</p>
         <button
           id="reset-filters-btn"
           type="button"
-          class="mt-3 rounded-lg bg-amber-700 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-800"
+          class="mt-4 min-h-[44px] rounded-xl bg-[#BE123C] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#9F1239]"
         >
-          Reset Filters
+          Reset All Filters
         </button>
       </div>
     </section>
@@ -144,27 +250,82 @@ const heatLevels = ["All", "Mild", "Mild-Medium", "Medium", "Fiery"];
     const searchInput = document.getElementById("recipe-search") as HTMLInputElement;
     const categorySelect = document.getElementById("category-filter") as HTMLSelectElement;
     const heatSelect = document.getElementById("heat-filter") as HTMLSelectElement;
+    const pantryOnlyToggle = document.getElementById("pantry-only-toggle") as HTMLInputElement;
     const resetBtn = document.getElementById("reset-filters-btn");
-    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-recipe-card]"));
+    const surpriseBtn = document.getElementById("surprise-me-btn");
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-pantry-chip]"));
+    const dietChips = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-diet-chip]"));
+    const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-recipe-card]"));
     const countEl = document.getElementById("recipe-count");
     const emptyEl = document.getElementById("no-results");
+
+    const selectedPantry = new Set<string>(
+      JSON.parse(localStorage.getItem("my_pantry_items") || "[]")
+    );
+    const selectedDiets = new Set<string>();
+
+    function syncChips() {
+      chips.forEach((chip) => {
+        const id = chip.dataset.pantryChip || "";
+        const active = selectedPantry.has(id);
+        chip.setAttribute("aria-pressed", String(active));
+        chip.classList.toggle("bg-[#0F766E]", active);
+        chip.classList.toggle("text-white", active);
+        chip.classList.toggle("border-[#0F766E]", active);
+        chip.classList.toggle("bg-[#FFFBF2]", !active);
+        chip.classList.toggle("text-[#23150E]", !active);
+        const labelEl = chip.querySelector("[data-chip-label]");
+        if (labelEl) {
+          labelEl.textContent = `${active ? "✓" : "+"} ${labelEl.textContent?.replace(/^[+✓]\s*/, "")}`;
+        }
+      });
+
+      dietChips.forEach((chip) => {
+        const id = chip.dataset.dietChip || "";
+        const active = selectedDiets.has(id);
+        chip.setAttribute("aria-pressed", String(active));
+        chip.classList.toggle("bg-[#0F766E]", active);
+        chip.classList.toggle("text-white", active);
+        chip.classList.toggle("border-[#0F766E]", active);
+        chip.classList.toggle("bg-teal-50/70", !active);
+        chip.classList.toggle("text-teal-900", !active);
+      });
+    }
 
     function filterRecipes() {
       const query = (searchInput?.value || "").trim().toLowerCase();
       const category = categorySelect?.value || "All";
       const heat = heatSelect?.value || "All";
+      const pantryOnly = pantryOnlyToggle?.checked || false;
+      const pantryList = Array.from(selectedPantry);
+      const dietList = Array.from(selectedDiets);
       let visible = 0;
 
       cards.forEach((card) => {
+        const ingredients = card.dataset.ingredients || "";
+        const cardDiets = (card.dataset.dietary || "").split("|");
         const matchesQuery =
           !query ||
           (card.dataset.title || "").includes(query) ||
           (card.dataset.subtitle || "").includes(query) ||
-          (card.dataset.ingredients || "").includes(query);
+          ingredients.includes(query);
         const matchesCategory = category === "All" || card.dataset.category === category;
         const matchesHeat = heat === "All" || card.dataset.heat === heat;
+        const matchesDiet = dietList.every((d) => cardDiets.includes(d));
 
-        const show = matchesQuery && matchesCategory && matchesHeat;
+        const matchedCount = pantryList.filter((item) => ingredients.includes(item)).length;
+        const badge = card.querySelector<HTMLElement>("[data-match-badge]");
+        if (badge) {
+          if (pantryList.length > 0 && matchedCount > 0) {
+            badge.textContent = `✓ Uses ${matchedCount} pantry item${matchedCount > 1 ? "s" : ""}`;
+            badge.classList.remove("hidden");
+          } else {
+            badge.classList.add("hidden");
+          }
+        }
+
+        const matchesPantry = !pantryOnly || pantryList.length === 0 || matchedCount > 0;
+        const show = matchesQuery && matchesCategory && matchesHeat && matchesDiet && matchesPantry;
         card.classList.toggle("hidden", !show);
         if (show) visible++;
       });
@@ -177,7 +338,36 @@ const heatLevels = ["All", "Mild", "Mild-Medium", "Medium", "Fiery"];
       }
     }
 
-    // Apply URL query parameters if linked from footer or category badges
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const id = chip.dataset.pantryChip || "";
+        if (selectedPantry.has(id)) selectedPantry.delete(id);
+        else selectedPantry.add(id);
+        localStorage.setItem("my_pantry_items", JSON.stringify(Array.from(selectedPantry)));
+        syncChips();
+        filterRecipes();
+      });
+    });
+
+    dietChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const id = chip.dataset.dietChip || "";
+        if (selectedDiets.has(id)) selectedDiets.delete(id);
+        else selectedDiets.add(id);
+        syncChips();
+        filterRecipes();
+      });
+    });
+
+    surpriseBtn?.addEventListener("click", () => {
+      const visibleCards = cards.filter((c) => !c.classList.contains("hidden"));
+      const pool = visibleCards.length > 0 ? visibleCards : cards;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick?.href) {
+        window.location.href = pick.href;
+      }
+    });
+
     const params = new URLSearchParams(window.location.search);
     const paramCategory = params.get("category");
     const paramQuery = params.get("q");
@@ -188,15 +378,21 @@ const heatLevels = ["All", "Mild", "Mild-Medium", "Medium", "Fiery"];
     if (paramQuery && searchInput) {
       searchInput.value = paramQuery;
     }
+
+    syncChips();
     filterRecipes();
 
     searchInput?.addEventListener("input", filterRecipes);
     categorySelect?.addEventListener("change", filterRecipes);
     heatSelect?.addEventListener("change", filterRecipes);
+    pantryOnlyToggle?.addEventListener("change", filterRecipes);
     resetBtn?.addEventListener("click", () => {
       if (searchInput) searchInput.value = "";
       if (categorySelect) categorySelect.value = "All";
       if (heatSelect) heatSelect.value = "All";
+      if (pantryOnlyToggle) pantryOnlyToggle.checked = false;
+      selectedDiets.clear();
+      syncChips();
       filterRecipes();
     });
   </script>

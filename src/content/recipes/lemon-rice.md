@@ -36,6 +36,8 @@ instructions:
   - stepTitle: "Finish with Lemon Juice"
     text: "Remove from heat and stir in fresh lemon juice, salt, and cilantro."
     sensoryCue: "A bright, tangy citrus aroma rises immediately as lemon hits the warm rice."
+image: "/images/recipes/lemon-rice.svg"
+imageAlt: "15-Minute South Indian Lemon Rice (Nimbu Chawal)"
 pantryIds: ["basmati-rice", "cumin-seeds", "turmeric-powder", "skillet-12"]
 ---
 

@@ -38,6 +38,8 @@ instructions:
     text: "Stir in garlic and ginger for 45 seconds, then toast coriander, cumin, turmeric, and cayenne for 30 seconds."
   - stepTitle: "Simmer Broth & Finish"
     text: "Add diced tomatoes, 1 cup broth, and salt. Cover and simmer 15 minutes until chicken is tender and broth turns glossy. Finish with 1.5 tsp garam masala and cilantro."
+image: "/images/recipes/homestyle-chicken-curry.svg"
+imageAlt: "One-Pot Homestyle Indian Chicken Curry"
 pantryIds: ["garam-masala","turmeric-powder","skillet-12"]
 ---
 

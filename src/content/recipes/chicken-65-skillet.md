@@ -32,6 +32,8 @@ instructions:
   - stepTitle: "Pan-Fry Until Crisp & Juicy"
     text: "Heat 3 tbsp oil in a wide skillet over medium-high heat. Sear chicken pieces in a single layer for 3.5 minutes per side until crisp, golden-red, and cooked through. Finish with fresh lime juice and cilantro."
     sensoryCue: "Crust turns deeply crisp and brick-red while thighs stay tender inside."
+image: "/images/recipes/chicken-65-skillet.svg"
+imageAlt: "Crispy Pan-Seared Chicken 65 (Garlic & Ginger Bites)"
 pantryIds: ["kashmiri-chili","turmeric-powder","garam-masala","skillet-12"]
 ---
 

@@ -39,6 +39,8 @@ instructions:
     sensoryCue: "Sauce thickens and coats the back of a spoon like heavy cream."
   - stepTitle: "Warm Paneer & Finish"
     text: "Fold in paneer cubes for 4 minutes until tender. Finish off heat with 1 tsp garam masala."
+image: "/images/recipes/shahi-paneer.svg"
+imageAlt: "Shahi Paneer (Velvety Cashew & Cardamom Paneer)"
 pantryIds: ["garam-masala","kashmiri-chili","skillet-12"]
 ---
 

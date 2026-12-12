@@ -33,6 +33,8 @@ instructions:
     sensoryCue: "Dust lightly with flour and use gentle pressure so the filling stays sealed inside."
   - stepTitle: "Griddle Until Golden"
     text: "Cook on a medium-hot skillet for 90 seconds per side, brushing with melted butter or ghee until golden brown spots appear."
+image: "/images/recipes/aloo-paratha.svg"
+imageAlt: "Stuffed Spiced Potato Flatbread (Aloo Paratha)"
 pantryIds: ["garam-masala","cumin-seeds","skillet-12"]
 ---
 

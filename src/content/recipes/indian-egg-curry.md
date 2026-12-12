@@ -38,6 +38,8 @@ instructions:
     text: "Add garlic, ginger, coriander, cumin, turmeric, and cayenne for 1 minute. Pour in crushed tomatoes, 0.75 cup water, and salt; simmer 6 minutes."
   - stepTitle: "Simmer Eggs in Gravy"
     text: "Nestle whole or halved boiled eggs into the sauce for 4 minutes so the masala clings to the scored whites. Finish with 1 tsp garam masala and cilantro."
+image: "/images/recipes/indian-egg-curry.svg"
+imageAlt: "Homestyle Boiled Egg Curry (Anda Masala)"
 pantryIds: ["garam-masala","turmeric-powder","skillet-12"]
 ---
 

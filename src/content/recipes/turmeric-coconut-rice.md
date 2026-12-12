@@ -33,6 +33,8 @@ instructions:
     sensoryCue: "Watch coconut closely so it turns light golden rather than dark brown."
   - stepTitle: "Toss With Turmeric & Rice"
     text: "Stir in cumin and turmeric for 15 seconds, then fold in cooked basmati rice and salt for 3 minutes until heated through and bright yellow. Off heat, toss with lime juice and cilantro."
+image: "/images/recipes/turmeric-coconut-rice.svg"
+imageAlt: "15-Minute South Indian Turmeric & Coconut Rice"
 pantryIds: ["basmati-rice","turmeric-powder","cumin-seeds"]
 ---
 

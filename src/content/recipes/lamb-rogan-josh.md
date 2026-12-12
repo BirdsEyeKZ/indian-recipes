@@ -43,6 +43,8 @@ instructions:
   - stepTitle: "Slow-Simmer Until Tender"
     text: "Return lamb and salt to the pot, cover tightly, and simmer on low heat for 45 minutes until lamb pulls apart easily with a fork. Finish with 1 tsp garam masala and cilantro."
     sensoryCue: "Sauce turns glossy crimson-red and clings richly to the lamb."
+image: "/images/recipes/lamb-rogan-josh.svg"
+imageAlt: "Kashmiri Lamb Rogan Josh"
 pantryIds: ["kashmiri-chili","garam-masala","skillet-12"]
 ---
 

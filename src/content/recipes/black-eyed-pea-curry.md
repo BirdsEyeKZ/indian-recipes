@@ -33,6 +33,8 @@ instructions:
     text: "Cook diced onion in 2 tbsp oil over medium-high heat for 7 minutes until golden brown. Stir in garlic and ginger for 45 seconds, then toast coriander, cumin, turmeric, and cayenne for 30 seconds."
   - stepTitle: "Simmer Peas & Finish"
     text: "Add crushed tomatoes, 0.75 cup water, salt, and black-eyed peas. Simmer 12 minutes, mashing a small scoop of peas to thicken the sauce. Finish with garam masala, lemon juice, and cilantro."
+image: "/images/recipes/black-eyed-pea-curry.svg"
+imageAlt: "Homestyle Black-Eyed Pea Curry (Lobia Masala)"
 pantryIds: ["garam-masala","turmeric-powder","skillet-12"]
 ---
 

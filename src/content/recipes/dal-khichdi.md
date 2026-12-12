@@ -33,6 +33,8 @@ instructions:
     sensoryCue: "Add 0.5 cup warm water if you prefer a looser, soupier porridge."
   - stepTitle: "Top with Garlic-Cumin Ghee"
     text: "Warm 2 tbsp ghee or butter in a small pan, fry sliced garlic and ginger for 90 seconds until golden, swirl in cumin off heat, and spoon over the bowls."
+image: "/images/recipes/dal-khichdi.svg"
+imageAlt: "One-Pot Dal Khichdi (Soothing Lentil & Rice Porridge)"
 pantryIds: ["turmeric-powder","cumin-seeds","basmati-rice"]
 ---
 

@@ -38,6 +38,8 @@ instructions:
     text: "Pour in blended cashew milk, 0.5 cup water, salt, and mixed diced vegetables (add peas during the last 4 minutes). Cover and simmer 12 minutes until tender."
   - stepTitle: "Add Paneer & Cream"
     text: "Fold in cubed paneer, heavy cream, and 1 tsp garam masala; warm through for 2 minutes."
+image: "/images/recipes/navratan-korma.svg"
+imageAlt: "Navratan Korma (Nine-Gem Vegetable & Cashew Curry)"
 pantryIds: ["garam-masala","turmeric-powder","skillet-12"]
 ---
 

@@ -38,6 +38,8 @@ instructions:
     sensoryCue: "Paneer stays moist, soft, and golden-yellow from the turmeric."
   - stepTitle: "Finish"
     text: "Turn off heat and stir in garam masala, 1 tbsp lemon juice, and chopped cilantro."
+image: "/images/recipes/paneer-bhurji.svg"
+imageAlt: "15-Minute Paneer Bhurji (Spiced Scrambled Paneer)"
 pantryIds: ["garam-masala","turmeric-powder","skillet-12"]
 ---
 

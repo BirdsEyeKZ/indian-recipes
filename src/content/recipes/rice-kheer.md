@@ -30,6 +30,8 @@ instructions:
     sensoryCue: "Milk reduces by about a third into a creamy custard coating the tender rice grains."
   - stepTitle: "Sweeten & Chill or Serve Warm"
     text: "Stir in sugar, ground cardamom, and raisins for 3 minutes until dissolved. Serve warm or chilled, topped with chopped pistachios."
+image: "/images/recipes/rice-kheer.svg"
+imageAlt: "Creamy Cardamom & Pistachio Rice Pudding (Kheer)"
 pantryIds: ["basmati-rice"]
 ---
 

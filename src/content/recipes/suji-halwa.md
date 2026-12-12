@@ -30,6 +30,8 @@ instructions:
     sensoryCue: "Semolina smells like toasted shortbread cookies—do not let it burn dark brown."
   - stepTitle: "Simmer With Warm Milk & Cardamom"
     text: "Carefully pour in 1.5 cups warm milk or water (it will bubble), stir in sugar and cardamom, and cook 3 minutes until thick, glossy, and pulling cleanly from the pan sides."
+image: "/images/recipes/suji-halwa.svg"
+imageAlt: "15-Minute Warm Cardamom & Cashew Semolina Pudding (Suji Halwa)"
 pantryIds: ["skillet-12"]
 ---
 

@@ -36,6 +36,8 @@ instructions:
     text: "Cook finely diced onion in 2 tbsp oil for 7 minutes until golden. Add garlic, ginger, coriander, cumin, and turmeric for 1 minute."
   - stepTitle: "Simmer Potatoes & Peas"
     text: "Add crushed tomatoes, 1 cup water, salt, and cubed potatoes; cover and simmer 10 minutes. Stir in 1.5 cups peas and simmer 4 minutes until potatoes are tender. Finish with 1 tsp garam masala and cilantro."
+image: "/images/recipes/aloo-matar.svg"
+imageAlt: "Homestyle Aloo Matar (Potatoes & Peas in Tomato Broth)"
 pantryIds: ["garam-masala","turmeric-powder","skillet-12"]
 ---
 

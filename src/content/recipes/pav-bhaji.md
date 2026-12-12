@@ -41,6 +41,8 @@ instructions:
   - stepTitle: "Simmer & Mash Together"
     text: "Add crushed tomatoes; simmer 4 minutes. Fold in mashed vegetables and 0.5 cup reserved cooking water, mashing everything together over low heat for 5 minutes. Finish with remaining 1 tbsp butter, garam masala, and lemon juice."
     sensoryCue: "Mash turns glossy, velvety, and thick enough to scoop onto buttered buns."
+image: "/images/recipes/pav-bhaji.svg"
+imageAlt: "Mumbai Pav Bhaji (Spiced Vegetable Mash & Buttered Rolls)"
 pantryIds: ["garam-masala","kashmiri-chili","turmeric-powder","skillet-12"]
 ---
 

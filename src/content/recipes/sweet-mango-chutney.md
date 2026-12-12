@@ -28,6 +28,8 @@ instructions:
   - stepTitle: "Simmer Until Jammy"
     text: "Combine diced mango, brown sugar, apple cider vinegar, ginger, garlic, cumin, garam masala, salt, and red pepper flakes in a small saucepan. Simmer uncovered over medium-low heat for 15 minutes, stirring occasionally, until glossy and jammy."
     sensoryCue: "Chutney thickens further as it cools in the fridge."
+image: "/images/recipes/sweet-mango-chutney.svg"
+imageAlt: "20-Minute Stovetop Sweet & Tangy Mango Chutney"
 pantryIds: ["garam-masala","cumin-seeds"]
 ---
 

@@ -40,6 +40,8 @@ instructions:
     text: "In a small skillet, cook diced onion in 1.5 tbsp oil for 4 minutes. Off heat, stir in coriander, cumin, and cayenne for 10 seconds."
   - stepTitle: "Combine & Serve"
     text: "Pour spiced onions into the simmering stew, cook 2 minutes, and garnish with fresh cilantro."
+image: "/images/recipes/sambar-lentil-stew.svg"
+imageAlt: "South Indian Sambar (Tamarind Lentil & Vegetable Stew)"
 pantryIds: ["turmeric-powder","cumin-seeds"]
 ---
 

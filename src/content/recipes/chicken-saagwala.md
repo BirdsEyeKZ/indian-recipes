@@ -46,6 +46,8 @@ instructions:
   - stepTitle: "Wilt Spinach & Finish"
     text: "Pile chopped baby spinach on top, cover for 2 minutes until wilted, then stir together with garam masala and 1 tbsp lemon juice."
     sensoryCue: "Spinach turns bright emerald and folds into a thick tomato-onion gravy."
+image: "/images/recipes/chicken-saagwala.svg"
+imageAlt: "Chicken Saagwala (Spiced Chicken & Wilted Spinach)"
 pantryIds: ["garam-masala","turmeric-powder","skillet-12"]
 ---
 

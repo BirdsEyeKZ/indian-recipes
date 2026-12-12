@@ -53,6 +53,8 @@ instructions:
     text: "Add drained chickpeas and 1 cup water. Simmer uncovered for 10 minutes. Mash about 15% of the chickpeas against the side of the pan with a fork to naturally thicken the gravy."
   - stepTitle: "Finish with Garam Masala and Lemon"
     text: "Turn off the heat. Stir in garam masala, optional crushed kasuri methi, and lemon juice. Taste and adjust salt."
+image: "/images/recipes/weeknight-chana-masala.svg"
+imageAlt: "Weeknight Chana Masala (Spiced Chickpea Curry)"
 pantryIds:
   - "garam-masala"
   - "cumin-seeds"

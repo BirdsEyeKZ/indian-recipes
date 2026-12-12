@@ -30,6 +30,8 @@ instructions:
     text: "Divide into 8 balls and roll each on a lightly floured surface into a thin 6-inch circle."
   - stepTitle: "Cook on a Hot Dry Skillet"
     text: "Place on a hot dry skillet for 30 seconds until tiny bubbles appear, flip for 30 seconds, then press gently with a folded kitchen towel until the flatbread puffs up. Brush lightly with ghee or oil."
+image: "/images/recipes/whole-wheat-chapati.svg"
+imageAlt: "Soft Stovetop Whole-Wheat Chapati (Roti)"
 pantryIds: ["skillet-12"]
 ---
 

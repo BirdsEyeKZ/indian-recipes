@@ -33,6 +33,8 @@ instructions:
     text: "Drain soaked chana dal and simmer in 4 cups water with turmeric and 0.5 tsp salt for 25 minutes until tender yet holding their shape."
   - stepTitle: "Cook Onion-Tomato Masala & Combine"
     text: "In a skillet, cook diced onion in 2 tbsp oil for 6 minutes until golden. Add garlic, ginger, cumin, coriander, cayenne, and diced tomato; cook 4 minutes. Stir into the simmered dal with remaining salt, garam masala, lemon juice, and cilantro."
+image: "/images/recipes/chana-dal-fry.svg"
+imageAlt: "Savory Split Chickpea Lentils (Chana Dal Tadka)"
 pantryIds: ["turmeric-powder","garam-masala","cumin-seeds"]
 ---
 

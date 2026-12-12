@@ -32,6 +32,8 @@ instructions:
     sensoryCue: "Let potatoes sear undisturbed so a crisp golden crust forms."
   - stepTitle: "Coat with Spices & Steam Tender"
     text: "Toss with cumin, coriander, turmeric, and salt; cover on low heat for 4 minutes until fork-tender. Finish with 1 tbsp lemon juice and cilantro."
+image: "/images/recipes/jeera-aloo.svg"
+imageAlt: "15-Minute Jeera Aloo (Cumin-Crusted Baby Potatoes)"
 pantryIds: ["cumin-seeds","turmeric-powder","skillet-12"]
 ---
 

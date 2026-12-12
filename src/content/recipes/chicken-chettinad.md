@@ -44,6 +44,8 @@ instructions:
     text: "Add diced tomatoes, coconut milk, and salt; simmer 5 minutes. Add chicken pieces, cover, and simmer 15 minutes until tender."
   - stepTitle: "Finish"
     text: "Garnish with fresh cilantro and a squeeze of lime juice."
+image: "/images/recipes/chicken-chettinad.svg"
+imageAlt: "Peppery South Indian Chicken Chettinad"
 pantryIds: ["cumin-seeds","turmeric-powder","skillet-12"]
 ---
 

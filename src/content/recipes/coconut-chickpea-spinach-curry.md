@@ -38,6 +38,8 @@ instructions:
     text: "Pour in coconut milk, drained chickpeas, and salt. Simmer 7 minutes, mashing a spoonful of chickpeas to thicken the broth."
   - stepTitle: "Wilt Spinach & Finish"
     text: "Stir in baby spinach for 2 minutes until bright green and wilted. Off heat, add 1 tsp garam masala and 1 tbsp lime juice."
+image: "/images/recipes/coconut-chickpea-spinach-curry.svg"
+imageAlt: "20-Minute Coconut Chickpea & Spinach Curry"
 pantryIds: ["garam-masala","turmeric-powder","skillet-12"]
 ---
 

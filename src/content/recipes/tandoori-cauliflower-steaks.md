@@ -29,6 +29,8 @@ instructions:
   - stepTitle: "Coat & Roast at High Heat"
     text: "Heat oven to 425°F (220°C). Whisk yogurt, olive oil, lemon juice, garlic, ginger, garam masala, cumin, turmeric, paprika, and salt. Brush thickly over both sides of the cauliflower slabs on a lined sheet pan and roast 22 to 25 minutes until tender and charred at the edges."
     sensoryCue: "Core of the cauliflower pierces easily with a knife while florets turn golden-brown."
+image: "/images/recipes/tandoori-cauliflower-steaks.svg"
+imageAlt: "Roasted Garam Masala & Yogurt Cauliflower Steaks"
 pantryIds: ["garam-masala","turmeric-powder"]
 ---
 

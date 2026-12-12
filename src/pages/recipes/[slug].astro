@@ -1,8 +1,10 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { PANTRY_CATALOG } from "../../data/pantry";
+import { PANTRY_CATALOG, MONETIZATION_CONFIG } from "../../data/pantry";
+import { REGIONAL_AMAZON } from "../../data/regional-pantry";
 import LocalStoreFinder from "../../components/LocalStoreFinder.astro";
+import AdSlot from "../../components/AdSlot.astro";
 
 export async function getStaticPaths() {
   const recipes = await getCollection("recipes");
@@ -16,12 +18,11 @@ const { entry, allRecipes } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 
-const siteOrigin = Astro.site ? Astro.site.origin : "https://indian-recipes.kratos36zeus.workers.dev";
-const fullImageUrl = data.image
-  ? data.image.startsWith("http")
-    ? data.image
-    : `${siteOrigin}${data.image}`
-  : undefined;
+const heroImage = data.image || `/images/recipes/${entry.id}.svg`;
+const siteOrigin = Astro.site ? Astro.site.origin : Astro.url.origin;
+const fullImageUrl = heroImage.startsWith("http")
+  ? heroImage
+  : `${siteOrigin}${heroImage}`;
 
 const recommendedGear = data.pantryIds
   .map((id) => PANTRY_CATALOG[id])
@@ -52,6 +53,7 @@ const jsonLd: Record<string, unknown> = {
   "@type": "Recipe",
   name: data.title,
   description: data.subtitle,
+  image: [fullImageUrl],
   datePublished: data.publishDate,
   prepTime: data.prepTimeISO,
   cookTime: data.cookTimeISO,
@@ -66,169 +68,206 @@ const jsonLd: Record<string, unknown> = {
     text: step.text,
   })),
 };
-
-if (fullImageUrl) {
-  jsonLd.image = [fullImageUrl];
-}
 ---
 
 <BaseLayout
   title={`${data.title} | Approachable Indian Cooking`}
   description={data.subtitle}
-  image={data.image}
+  image={heroImage}
   jsonLd={jsonLd}
 >
-  <main class="mx-auto max-w-3xl px-4 py-10">
-    <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-stone-500 print:hidden">
-      <a href="/" class="text-amber-800 hover:underline">All Recipes</a>
+  <main class="mx-auto max-w-3xl px-4 py-8 sm:py-10">
+    <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-xs font-bold text-[#6E4730] print:hidden">
+      <a href="/" class="text-[#BE123C] hover:underline">All Recipes</a>
       <span>/</span>
       <a
         href={`/?category=${encodeURIComponent(data.category)}`}
-        class="text-amber-800 hover:underline"
+        class="text-[#BE123C] hover:underline"
       >
         {data.category}
       </a>
       <span>/</span>
-      <span class="text-stone-700">{data.title}</span>
+      <span class="text-[#23150E]">{data.title}</span>
     </nav>
 
-    <!-- FTC / EU Required Affiliate Disclosure -->
-    <p class="mb-6 rounded bg-stone-200/70 px-3 py-2 text-xs text-stone-600 print:hidden">
+    <p class="mb-6 rounded-xl border border-amber-200 bg-amber-100/70 px-4 py-2.5 text-xs font-medium text-[#4A2E1B] print:hidden">
       Disclosure: This recipe contains affiliate links. If you buy through them,
       I may earn a small commission at no extra cost to you.
     </p>
 
-    <!-- Header -->
     <header class="mb-8">
       <a
         href={`/?category=${encodeURIComponent(data.category)}`}
-        class="text-xs font-bold uppercase tracking-wider text-amber-700 hover:underline"
+        class="inline-block rounded-full bg-rose-100 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#BE123C] hover:bg-rose-200"
       >
         {data.category}
       </a>
-      <h1 class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+      <h1 class="mt-2.5 text-3xl font-extrabold tracking-tight text-[#23150E] sm:text-4xl">
         {data.title}
       </h1>
-      <p class="mt-3 text-lg text-stone-600">{data.subtitle}</p>
+      <p class="mt-3 text-lg text-[#5C3A24]">{data.subtitle}</p>
 
       {data.dietary.length > 0 && (
         <div class="mt-4 flex flex-wrap gap-2">
           {data.dietary.map((tag) => (
-            <span class="rounded-full bg-stone-200/80 px-3 py-0.5 text-xs font-medium text-stone-700">
-              {tag}
+            <span class="rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-bold text-[#0F766E]">
+              ✓ {tag}
             </span>
           ))}
         </div>
       )}
 
-      {data.image && (
-        <figure class="mt-6 overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
-          <img
-            src={data.image}
-            alt={data.imageAlt || data.title}
-            class="aspect-[16/10] w-full object-cover"
-            loading="eager"
-          />
-        </figure>
-      )}
+      <figure class="mt-6 overflow-hidden rounded-3xl border-2 border-amber-200 bg-amber-100 shadow-lg shadow-amber-950/10">
+        <img
+          src={heroImage}
+          alt={data.imageAlt || data.title}
+          class="aspect-[16/9] w-full object-cover"
+          loading="eager"
+        />
+      </figure>
 
-      <div class="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-stone-200 bg-white p-4 sm:grid-cols-4">
-        <div>
-          <span class="block text-xs text-stone-500">Chili Heat</span>
-          <strong class="text-sm font-semibold text-red-700">{data.chiliHeat}</strong>
+      <!-- Vibrant Flavor & Timing Metrics -->
+      <div class="mt-6 grid grid-cols-2 gap-3 rounded-2xl border-2 border-amber-200 bg-white p-4 shadow-sm sm:grid-cols-4">
+        <div class="rounded-xl bg-rose-50/80 p-3">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-rose-700">Chili Heat</span>
+          <strong class="mt-0.5 block text-sm font-extrabold text-[#BE123C]">🌶 {data.chiliHeat}</strong>
         </div>
-        <div>
-          <span class="block text-xs text-stone-500">Spice Aroma</span>
-          <strong class="text-sm font-semibold text-amber-800">{data.aromaticDepth}</strong>
+        <div class="rounded-xl bg-amber-50/90 p-3">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-800">Spice Aroma</span>
+          <strong class="mt-0.5 block text-sm font-extrabold text-[#9A3412]">✨ {data.aromaticDepth}</strong>
         </div>
-        <div>
-          <span class="block text-xs text-stone-500">Total Time</span>
-          <strong class="text-sm font-semibold">{data.totalTime}</strong>
+        <div class="rounded-xl bg-teal-50/80 p-3">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-teal-800">Total Time</span>
+          <strong class="mt-0.5 block text-sm font-extrabold text-[#0F766E]">⏱ {data.totalTime}</strong>
         </div>
-        <div>
-          <span class="block text-xs text-stone-500">Yield</span>
-          <strong class="text-sm font-semibold">{data.servings} servings</strong>
+        <div class="rounded-xl bg-purple-50/80 p-3">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-purple-800">Yield</span>
+          <strong id="yield-display" data-base-servings={data.servings} class="mt-0.5 block text-sm font-extrabold text-purple-900">
+            🍽 {data.servings} servings
+          </strong>
         </div>
       </div>
 
-      <div class="mt-4 flex flex-wrap gap-2 print:hidden">
+      <!-- Kitchen Action Bar -->
+      <div class="mt-4 flex flex-wrap gap-2.5 print:hidden">
         <a
           href="#recipe-card"
-          class="rounded-lg bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800"
+          class="inline-flex min-h-[44px] items-center rounded-xl bg-gradient-to-r from-[#BE123C] to-[#D97706] px-5 py-2.5 text-sm font-extrabold text-white shadow-md transition hover:opacity-95"
         >
           Jump to Recipe ↓
         </a>
         <button
           id="copy-list-btn"
           type="button"
-          class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-100"
+          class="inline-flex min-h-[44px] items-center rounded-xl border-2 border-amber-200 bg-white px-4 py-2 text-sm font-bold text-[#23150E] transition hover:border-[#D97706]"
         >
           Copy Grocery List
         </button>
         <button
+          id="wake-lock-btn"
+          type="button"
+          aria-pressed="false"
+          class="inline-flex min-h-[44px] items-center rounded-xl border-2 border-amber-200 bg-white px-4 py-2 text-sm font-bold text-[#23150E] transition hover:border-[#0F766E]"
+        >
+          Keep Screen Awake
+        </button>
+        <button
+          id="large-text-btn"
+          type="button"
+          aria-pressed="false"
+          class="inline-flex min-h-[44px] items-center rounded-xl border-2 border-amber-200 bg-white px-4 py-2 text-sm font-bold text-[#23150E] transition hover:border-[#0F766E]"
+        >
+          Kitchen Large Text
+        </button>
+        <button
           id="print-recipe-btn"
           type="button"
-          class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-100"
+          class="inline-flex min-h-[44px] items-center rounded-xl border-2 border-amber-200 bg-white px-4 py-2 text-sm font-bold text-[#23150E] transition hover:border-[#D97706]"
         >
-          Print Recipe
+          Print
         </button>
       </div>
     </header>
 
-    <!-- Story / Cultural & Technique Context -->
-    <article class="mb-10 space-y-4 leading-relaxed text-stone-700 [&>h3]:mt-6 [&>h3]:text-xl [&>h3]:font-bold [&>h3]:text-stone-900">
+    <article class="mb-10 space-y-4 leading-relaxed text-[#3D2415] [&>h3]:mt-6 [&>h3]:text-xl [&>h3]:font-extrabold [&>h3]:text-[#23150E]">
       <Content />
     </article>
 
-    <!-- Main Recipe Card -->
     <section
       id="recipe-card"
       data-recipe-title={data.title}
-      class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8"
+      class="rounded-3xl border-2 border-amber-200 bg-white p-6 shadow-lg shadow-amber-950/5 sm:p-8"
     >
       <div class="print:hidden">
         <LocalStoreFinder ingredients={allIngredients} />
       </div>
 
-      <h2 class="text-2xl font-bold">Ingredients</h2>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-[#23150E]">Ingredients</h2>
+          <p id="prep-progress" class="text-xs font-bold text-[#0F766E] print:hidden">
+            Tap items as you prep them
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5 print:hidden" role="group" aria-label="Scale recipe servings">
+          <span class="mr-1 text-xs font-extrabold uppercase text-[#6E4730]">Scale:</span>
+          {[1, 2, 3].map((mult) => (
+            <button
+              type="button"
+              data-scale-btn={mult}
+              class={
+                mult === 1
+                  ? "min-h-[42px] min-w-[46px] rounded-xl bg-[#BE123C] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs"
+                  : "min-h-[42px] min-w-[46px] rounded-xl border-2 border-amber-200 bg-[#FFFBF2] px-3.5 py-2 text-xs font-extrabold text-[#23150E] hover:border-[#BE123C]"
+              }
+            >
+              {mult}x
+            </button>
+          ))}
+        </div>
+      </div>
 
-      <div class="mt-4 rounded-xl bg-emerald-50/70 p-5">
-        <h3 class="text-sm font-bold uppercase tracking-wide text-emerald-900">
+      <div class="mt-5 rounded-2xl border border-teal-200 bg-teal-50/60 p-5">
+        <h3 class="text-xs font-extrabold uppercase tracking-widest text-[#0F766E]">
           Tier 1: Standard Supermarket Essentials
         </h3>
-        <ul class="mt-3 space-y-2 text-sm">
+        <ul class="mt-3 space-y-1.5 text-sm">
           {data.tier1Ingredients.map((item) => (
             <li>
-              <label class="flex min-h-[44px] cursor-pointer items-start gap-3 py-1.5 select-none">
+              <label class="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-xl px-2 py-1.5 transition hover:bg-white/70 select-none">
                 <input
                   type="checkbox"
-                  class="mt-0.5 h-5 w-5 shrink-0 rounded border-stone-300 accent-amber-700"
+                  data-prep-checkbox
+                  class="mt-0.5 h-5 w-5 shrink-0 rounded border-teal-400 accent-[#0F766E]"
                 />
-                <span data-ingredient-text data-grocery-item>{item}</span>
+                <span data-ingredient-text data-grocery-item class="transition">
+                  {item}
+                </span>
               </label>
             </li>
           ))}
         </ul>
       </div>
 
-      <div class="mt-4 rounded-xl bg-amber-50/70 p-5">
-        <h3 class="text-sm font-bold uppercase tracking-wide text-amber-900">
+      <div class="mt-4 rounded-2xl border border-amber-200 bg-amber-50/75 p-5">
+        <h3 class="text-xs font-extrabold uppercase tracking-widest text-[#9A3412]">
           Tier 2: Optional Authentic Upgrades
         </h3>
-        <ul class="mt-3 space-y-3 text-sm">
+        <ul class="mt-3 space-y-2 text-sm">
           {data.tier2Ingredients.map((upg) => (
             <li>
-              <label class="flex min-h-[44px] cursor-pointer items-start gap-3 py-1.5 select-none">
+              <label class="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-xl px-2 py-1.5 transition hover:bg-white/70 select-none">
                 <input
                   type="checkbox"
-                  class="mt-0.5 h-5 w-5 shrink-0 rounded border-stone-300 accent-amber-700"
+                  data-prep-checkbox
+                  class="mt-0.5 h-5 w-5 shrink-0 rounded border-amber-400 accent-[#D97706]"
                 />
-                <div>
-                  <strong class="font-semibold" data-ingredient-text data-grocery-optional>
+                <div class="transition">
+                  <strong class="font-bold text-[#23150E]" data-ingredient-text data-grocery-optional>
                     {upg.item}
                   </strong>
                   <span>: {upg.role} </span>
-                  <span class="italic text-stone-600">(Substitute: {upg.substitute})</span>
+                  <span class="italic text-[#6E4730]">(Substitute: {upg.substitute})</span>
                 </div>
               </label>
             </li>
@@ -236,17 +275,48 @@ if (fullImageUrl) {
         </ul>
       </div>
 
-      <h2 class="mt-8 text-2xl font-bold">Instructions</h2>
-      <ol class="mt-4 space-y-6">
+      <!-- Interactive Step-by-Step Instructions -->
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-2xl font-extrabold text-[#23150E]">Instructions</h2>
+        <span
+          id="step-progress-label"
+          class="rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-[#9A3412] print:hidden"
+        >
+          Tap any step to mark complete
+        </span>
+      </div>
+      <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-amber-100 print:hidden">
+        <div
+          id="step-progress-bar"
+          class="h-full w-0 bg-gradient-to-r from-[#0F766E] to-[#D97706] transition-all duration-300"
+        ></div>
+      </div>
+
+      <ol id="instruction-steps" class="mt-5 space-y-4">
         {data.instructions.map((step, idx) => (
-          <li class="border-l-2 border-amber-600 pl-4">
-            <h3 class="font-bold text-stone-900">
-              {idx + 1}. {step.stepTitle}
-            </h3>
-            <p class="mt-1 text-sm leading-relaxed text-stone-700">{step.text}</p>
+          <li
+            data-step-card
+            data-step-done="false"
+            class="cursor-pointer rounded-2xl border-2 border-amber-200/80 bg-[#FFFBF2] p-4 transition hover:border-[#D97706] sm:p-5"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-base font-extrabold text-[#23150E]">
+                <span class="mr-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#BE123C] text-xs font-extrabold text-white">
+                  {idx + 1}
+                </span>
+                {step.stepTitle}
+              </h3>
+              <span
+                data-step-status
+                class="shrink-0 rounded-full border border-amber-300 bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#6E4730] print:hidden"
+              >
+                Mark Done
+              </span>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#3D2415]">{step.text}</p>
             {step.sensoryCue && (
-              <p class="mt-2 rounded bg-stone-100 p-2.5 text-xs text-stone-700">
-                <strong>Sensory Cue:</strong> {step.sensoryCue}
+              <p class="mt-3 rounded-xl border border-amber-200 bg-amber-100/70 p-3 text-xs font-medium text-[#4A2E1B]">
+                <strong class="font-extrabold text-[#9A3412]">👃 Sensory Cue:</strong> {step.sensoryCue}
               </p>
             )}
           </li>
@@ -254,99 +324,150 @@ if (fullImageUrl) {
       </ol>
     </section>
 
-    <!-- Suggested Companion Recipes -->
     {pairingRecipes.length > 0 && (
-      <section class="mt-8 rounded-2xl border border-stone-200 bg-white p-6 print:hidden">
-        <h2 class="text-lg font-bold">Complete the Meal: Suggested Pairings</h2>
-        <p class="text-xs text-stone-500">Build a balanced Indian plate with these quick sides.</p>
-        <div class="mt-4 grid gap-3 sm:grid-cols-3">
+      <section class="mt-8 rounded-3xl border-2 border-amber-200 bg-white p-6 shadow-sm print:hidden">
+        <h2 class="text-lg font-extrabold text-[#23150E]">Complete the Meal: Suggested Pairings</h2>
+        <p class="text-xs font-medium text-[#6E4730]">Build a balanced Indian plate with these quick sides.</p>
+        <div class="mt-4 grid gap-3.5 sm:grid-cols-3">
           {pairingRecipes.map((pair) => (
             <a
               href={`/recipes/${pair.id}`}
-              class="rounded-xl border border-stone-200 p-4 transition hover:border-amber-600"
+              class="group overflow-hidden rounded-2xl border border-amber-200 bg-[#FFFBF2] transition hover:-translate-y-0.5 hover:border-[#D97706]"
             >
-              <span class="text-[11px] font-semibold uppercase text-amber-700">
-                {pair.data.totalTime}
-              </span>
-              <h3 class="mt-1 text-sm font-bold text-stone-900">{pair.data.title}</h3>
+              <img
+                src={pair.data.image || `/images/recipes/${pair.id}.svg`}
+                alt={pair.data.title}
+                class="aspect-[16/9] w-full object-cover"
+                loading="lazy"
+              />
+              <div class="p-3.5">
+                <span class="text-[11px] font-extrabold uppercase text-[#0F766E]">
+                  ⏱ {pair.data.totalTime}
+                </span>
+                <h3 class="mt-1 text-sm font-extrabold text-[#23150E] group-hover:text-[#BE123C]">
+                  {pair.data.title}
+                </h3>
+              </div>
             </a>
           ))}
         </div>
       </section>
     )}
 
-    <!-- Affiliate Monetization Box -->
     {recommendedGear.length > 0 && (
-      <section class="mt-8 rounded-2xl border border-stone-200 bg-white p-6 print:hidden">
-        <h2 class="text-lg font-bold">Pantry &amp; Gear Used in This Recipe</h2>
-        <p class="text-xs text-stone-500">
-          Curated staples that make beginner Indian cooking easier.
-        </p>
-        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      <section class="mt-8 rounded-3xl border-2 border-amber-200 bg-white p-6 shadow-sm print:hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#23150E]">Spices &amp; Gear Used in This Recipe</h2>
+            <p class="text-xs font-medium text-[#6E4730]">
+              Visual pantry staples that make beginner Indian cooking effortless.
+            </p>
+          </div>
+          <span id="affiliate-region-badge" class="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-extrabold text-[#9A3412]">
+            Store: Amazon US
+          </span>
+        </div>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
           {recommendedGear.map((product) => (
             <a
               href={product.affiliateUrl}
+              data-affiliate-link
+              data-search-query={product.searchQuery}
               target="_blank"
               rel="nofollow sponsored noopener"
-              class="flex flex-col justify-between rounded-xl border border-stone-200 p-4 transition hover:border-amber-600"
+              class="group flex items-center gap-3.5 rounded-2xl border-2 border-amber-100 bg-[#FFFBF2] p-3.5 transition hover:border-[#D97706] hover:bg-white"
             >
-              <div>
-                <span class="text-[11px] font-semibold uppercase text-amber-700">
+              <img
+                src={product.image}
+                alt={product.imageAlt}
+                class="h-20 w-24 shrink-0 rounded-xl object-cover shadow-xs"
+                loading="lazy"
+              />
+              <div class="min-w-0 flex-1">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0F766E]">
                   {product.tier}
                 </span>
-                <h3 class="font-bold text-stone-900">{product.name}</h3>
-                <p class="mt-1 text-xs text-stone-600">{product.beginnerNote}</p>
+                <h3 class="text-sm font-extrabold text-[#23150E] group-hover:text-[#BE123C]">
+                  {product.name}
+                </h3>
+                <p class="mt-1 line-clamp-2 text-xs text-[#5C3A24]">{product.beginnerNote}</p>
+                <span class="mt-2 inline-block text-xs font-extrabold text-[#BE123C]">
+                  Check Price →
+                </span>
               </div>
-              <span class="mt-3 text-xs font-semibold text-amber-800">
-                Check Price →
-              </span>
             </a>
           ))}
         </div>
       </section>
     )}
 
-    <!-- Related Recipes in Same Category -->
     {relatedRecipes.length > 0 && (
       <section class="mt-8 print:hidden">
-        <h2 class="text-lg font-bold">More in {data.category}</h2>
-        <div class="mt-3 grid gap-3 sm:grid-cols-3">
+        <h2 class="text-lg font-extrabold text-[#23150E]">More in {data.category}</h2>
+        <div class="mt-3 grid gap-3.5 sm:grid-cols-3">
           {relatedRecipes.map((rel) => (
             <a
               href={`/recipes/${rel.id}`}
-              class="rounded-xl border border-stone-200 bg-white p-4 transition hover:border-amber-600"
+              class="group overflow-hidden rounded-2xl border border-amber-200 bg-white transition hover:-translate-y-0.5 hover:border-[#D97706]"
             >
-              <span class="text-[11px] font-semibold text-red-700">
-                Heat: {rel.data.chiliHeat}
-              </span>
-              <h3 class="mt-1 text-sm font-bold text-stone-900">{rel.data.title}</h3>
+              <img
+                src={rel.data.image || `/images/recipes/${rel.id}.svg`}
+                alt={rel.data.title}
+                class="aspect-[16/9] w-full object-cover"
+                loading="lazy"
+              />
+              <div class="p-3.5">
+                <span class="text-[11px] font-extrabold text-[#BE123C]">
+                  🌶 {rel.data.chiliHeat}
+                </span>
+                <h3 class="mt-1 text-sm font-extrabold text-[#23150E] group-hover:text-[#BE123C]">
+                  {rel.data.title}
+                </h3>
+              </div>
             </a>
           ))}
         </div>
       </section>
     )}
 
-    <!-- Lead Magnet Email Capture -->
-    <section class="mt-8 rounded-2xl bg-stone-900 p-6 text-white sm:p-8 print:hidden">
-      <h2 class="text-xl font-bold">Free Download: The 7-Spice Indian Cheat Sheet</h2>
-      <p class="mt-1 text-sm text-stone-300">
+    <AdSlot />
+
+    <section class="mt-8 flex flex-col justify-between gap-4 rounded-3xl border-2 border-amber-300 bg-gradient-to-r from-amber-100 via-orange-50 to-rose-50 p-6 sm:flex-row sm:items-center print:hidden">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#BE123C]">Reader Support</span>
+        <h2 class="mt-0.5 text-lg font-extrabold text-[#23150E]">{MONETIZATION_CONFIG.supportLabel}</h2>
+        <p class="mt-1 text-xs leading-relaxed text-[#4A2E1B]">{MONETIZATION_CONFIG.supportDescription}</p>
+      </div>
+      <a
+        href={MONETIZATION_CONFIG.supportUrl}
+        target={MONETIZATION_CONFIG.supportUrl.startsWith("http") ? "_blank" : undefined}
+        rel={MONETIZATION_CONFIG.supportUrl.startsWith("http") ? "noopener" : undefined}
+        class="inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-xl bg-[#BE123C] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#9F1239]"
+      >
+        Explore →
+      </a>
+    </section>
+
+    <section class="mt-8 rounded-3xl bg-gradient-to-br from-[#23150E] to-[#4A2E1B] p-6 text-white shadow-xl sm:p-8 print:hidden">
+      <h2 class="text-xl font-extrabold text-amber-300">Free Download: The 7-Spice Indian Cheat Sheet</h2>
+      <p class="mt-1.5 text-sm text-amber-50/90">
         Get our 1-page printable fridge guide showing what each foundational spice tastes like and emergency supermarket swaps.
       </p>
       <form
         action="/api/subscribe"
         method="post"
-        class="mt-4 flex flex-col gap-2 sm:flex-row"
+        class="mt-4 flex flex-col gap-2.5 sm:flex-row"
       >
         <input
           type="email"
           name="email"
           required
           placeholder="you@example.com"
-          class="flex-1 rounded-lg bg-white px-4 py-2.5 text-base sm:text-sm text-stone-900"
+          class="flex-1 rounded-xl bg-white px-4 py-3 text-base sm:text-sm font-medium text-[#23150E]"
         />
         <button
           type="submit"
-          class="rounded-lg bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-500"
+          class="min-h-[46px] rounded-xl bg-gradient-to-r from-[#D97706] to-[#F59E0B] px-6 py-2.5 text-sm font-extrabold text-[#23150E] transition hover:opacity-95"
         >
           Send My Cheat Sheet
         </button>
@@ -357,7 +478,158 @@ if (fullImageUrl) {
   <script>
     const copyBtn = document.getElementById("copy-list-btn");
     const printBtn = document.getElementById("print-recipe-btn");
+    const wakeBtn = document.getElementById("wake-lock-btn");
+    const largeTextBtn = document.getElementById("large-text-btn");
     const recipeCard = document.getElementById("recipe-card");
+    const yieldDisplay = document.getElementById("yield-display");
+    const scaleBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-scale-btn]"));
+    const ingredientEls = Array.from(document.querySelectorAll<HTMLElement>("[data-ingredient-text]"));
+    const prepCheckboxes = Array.from(document.querySelectorAll<HTMLInputElement>("[data-prep-checkbox]"));
+    const prepProgress = document.getElementById("prep-progress");
+    const stepCards = Array.from(document.querySelectorAll<HTMLElement>("[data-step-card]"));
+    const stepProgressBar = document.getElementById("step-progress-bar");
+    const stepProgressLabel = document.getElementById("step-progress-label");
+
+    ingredientEls.forEach((el) => {
+      el.dataset.baseText = el.textContent || "";
+    });
+
+    function formatQuantity(num: number): string {
+      const rounded = Math.round(num * 100) / 100;
+      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/\.?0+$/, "");
+    }
+
+    function scaleText(raw: string, multiplier: number): string {
+      if (multiplier === 1) return raw;
+      return raw.replace(/^(\d+(?:\.\d+)?)(?:\s*to\s*(\d+(?:\.\d+)?))?/, (_match, n1, n2) => {
+        const s1 = formatQuantity(parseFloat(n1) * multiplier);
+        if (n2) {
+          const s2 = formatQuantity(parseFloat(n2) * multiplier);
+          return `${s1} to ${s2}`;
+        }
+        return s1;
+      });
+    }
+
+    scaleBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mult = Number(btn.dataset.scaleBtn || "1");
+        scaleBtns.forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? "min-h-[42px] min-w-[46px] rounded-xl bg-[#BE123C] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs"
+            : "min-h-[42px] min-w-[46px] rounded-xl border-2 border-amber-200 bg-[#FFFBF2] px-3.5 py-2 text-xs font-extrabold text-[#23150E] hover:border-[#BE123C]";
+        });
+
+        ingredientEls.forEach((el) => {
+          const base = el.dataset.baseText || el.textContent || "";
+          const scaled = scaleText(base, mult);
+          el.textContent = scaled;
+          el.setAttribute("data-raw-text", scaled);
+        });
+
+        if (yieldDisplay) {
+          const baseServings = Number(yieldDisplay.dataset.baseServings || "4");
+          yieldDisplay.textContent = `🍽 ${baseServings * mult} servings`;
+        }
+      });
+    });
+
+    // Ingredient strike-through & prep progress counter
+    function updatePrepCounter() {
+      const total = prepCheckboxes.length;
+      const checked = prepCheckboxes.filter((cb) => cb.checked).length;
+      prepCheckboxes.forEach((cb) => {
+        const textBlock = cb.nextElementSibling as HTMLElement | null;
+        if (textBlock) {
+          textBlock.classList.toggle("line-through", cb.checked);
+          textBlock.classList.toggle("opacity-55", cb.checked);
+        }
+      });
+      if (prepProgress) {
+        prepProgress.textContent =
+          checked === 0
+            ? "Tap items as you prep them"
+            : `${checked} of ${total} ingredients prepped`;
+      }
+    }
+    prepCheckboxes.forEach((cb) => cb.addEventListener("change", updatePrepCounter));
+
+    // Interactive cooking step completion & progress bar
+    function updateStepProgress() {
+      const total = stepCards.length;
+      const doneCount = stepCards.filter((c) => c.dataset.stepDone === "true").length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      if (stepProgressBar) stepProgressBar.style.width = `${pct}%`;
+      if (stepProgressLabel) {
+        stepProgressLabel.textContent =
+          doneCount === 0
+            ? "Tap any step to mark complete"
+            : doneCount === total
+            ? "🎉 All steps complete! Enjoy your meal"
+            : `${doneCount} of ${total} steps completed (${pct}%)`;
+      }
+    }
+
+    stepCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const isDone = card.dataset.stepDone === "true";
+        const next = !isDone;
+        card.dataset.stepDone = String(next);
+        card.classList.toggle("border-[#0F766E]", next);
+        card.classList.toggle("bg-teal-50/70", next);
+        card.classList.toggle("border-amber-200/80", !next);
+        card.classList.toggle("bg-[#FFFBF2]", !next);
+        const badge = card.querySelector<HTMLElement>("[data-step-status]");
+        if (badge) {
+          badge.textContent = next ? "✓ Done" : "Mark Done";
+          badge.classList.toggle("bg-[#0F766E]", next);
+          badge.classList.toggle("text-white", next);
+          badge.classList.toggle("border-[#0F766E]", next);
+          badge.classList.toggle("bg-white", !next);
+          badge.classList.toggle("text-[#6E4730]", !next);
+        }
+        updateStepProgress();
+      });
+    });
+
+    // Kitchen large-text toggle
+    let largeTextOn = false;
+    largeTextBtn?.addEventListener("click", () => {
+      largeTextOn = !largeTextOn;
+      largeTextBtn.setAttribute("aria-pressed", String(largeTextOn));
+      largeTextBtn.classList.toggle("bg-amber-200", largeTextOn);
+      largeTextBtn.textContent = largeTextOn ? "Large Text: ON" : "Kitchen Large Text";
+      recipeCard?.classList.toggle("text-lg", largeTextOn);
+      stepCards.forEach((c) => {
+        c.querySelector("p")?.classList.toggle("text-base", largeTextOn);
+        c.querySelector("p")?.classList.toggle("text-sm", !largeTextOn);
+      });
+    });
+
+    let wakeLockSentinel: any = null;
+    wakeBtn?.addEventListener("click", async () => {
+      if (!("wakeLock" in navigator)) {
+        wakeBtn.textContent = "Screen Awake Not Supported";
+        return;
+      }
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+          wakeBtn.textContent = "Keep Screen Awake";
+          wakeBtn.setAttribute("aria-pressed", "false");
+          wakeBtn.classList.remove("bg-teal-100", "border-[#0F766E]");
+        } else {
+          wakeLockSentinel = await (navigator as any).wakeLock.request("screen");
+          wakeBtn.textContent = "Screen Awake: ON";
+          wakeBtn.setAttribute("aria-pressed", "true");
+          wakeBtn.classList.add("bg-teal-100", "border-[#0F766E]");
+        }
+      } catch {
+        wakeBtn.textContent = "Keep Screen Awake";
+      }
+    });
 
     copyBtn?.addEventListener("click", async () => {
       const title = recipeCard?.dataset.recipeTitle || "Indian Recipe";
@@ -385,5 +657,33 @@ if (fullImageUrl) {
     printBtn?.addEventListener("click", () => {
       window.print();
     });
+  </script>
+
+  <script is:inline define:vars={{ regionalAmazon: REGIONAL_AMAZON, defaultTag: MONETIZATION_CONFIG.defaultAmazonTag }}>
+    (async () => {
+      try {
+        let country = localStorage.getItem("preferred_country");
+        if (!country) {
+          const res = await fetch("/api/geo");
+          if (res.ok) {
+            const data = await res.json();
+            country = data.country;
+          }
+        }
+        const cfg = country && regionalAmazon[country.toUpperCase()];
+        if (!cfg || cfg.tag.startsWith("YOUR-")) return;
+
+        const badge = document.getElementById("affiliate-region-badge");
+        if (badge) badge.textContent = "Store: Amazon " + cfg.countryCode;
+
+        document.querySelectorAll("[data-affiliate-link]").forEach((el) => {
+          const q = el.getAttribute("data-search-query") || "";
+          el.setAttribute(
+            "href",
+            "https://" + cfg.domain + "/s?k=" + encodeURIComponent(q) + "&tag=" + encodeURIComponent(cfg.tag)
+          );
+        });
+      } catch {}
+    })();
   </script>
 </BaseLayout>

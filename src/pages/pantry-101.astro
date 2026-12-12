@@ -2,117 +2,70 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { PANTRY_CATALOG } from "../data/pantry";
 
-const coreSpices = [
-  {
-    name: "Ground Cumin (Jeera)",
-    flavor: "Earthy, warm, nutty",
-    whereToBuy: "Any supermarket spice aisle",
-    swap: "Ground coriander (lighter, more citrusy)",
-    searchQuery: "cumin",
-    pantryId: "cumin-seeds",
-  },
-  {
-    name: "Ground Coriander (Dhania)",
-    flavor: "Mild, citrusy, slightly sweet",
-    whereToBuy: "Any supermarket spice aisle",
-    swap: "Equal parts extra cumin + a squeeze of lemon at the end",
-    searchQuery: "coriander",
-    pantryId: "garam-masala",
-  },
-  {
-    name: "Ground Turmeric (Haldi)",
-    flavor: "Golden color, earthy, slightly bitter",
-    whereToBuy: "Any supermarket spice aisle",
-    swap: "Omit for color, or use a pinch of curry powder",
-    searchQuery: "turmeric",
-    pantryId: "turmeric-powder",
-  },
-  {
-    name: "Garam Masala",
-    flavor: "Sweet-savory warmth (cinnamon, cardamom, cloves, pepper) — NOT spicy-hot",
-    whereToBuy: "Standard supermarket spice aisle",
-    swap: "3 parts cumin + 1 part allspice or cinnamon + pinch of black pepper",
-    searchQuery: "garam masala",
-    pantryId: "garam-masala",
-  },
-  {
-    name: "Kashmiri Chili Powder or Cayenne",
-    flavor: "Vibrant red color and clean chili heat (Kashmiri is milder than cayenne)",
-    whereToBuy: "Supermarket (cayenne/paprika) or South Asian grocer (Kashmiri)",
-    swap: "3 parts sweet paprika + 1 part cayenne pepper",
-    searchQuery: "kashmiri",
-    pantryId: "kashmiri-chili",
-  },
-  {
-    name: "Whole Cumin Seeds",
-    flavor: "Toasted, crunchy, nutty aroma when fried in hot oil",
-    whereToBuy: "International aisle ('comino entero') or South Asian grocer",
-    swap: "Use 3/4 the amount of ground cumin added with the other ground spices",
-    searchQuery: "cumin seeds",
-    pantryId: "cumin-seeds",
-  },
-  {
-    name: "Kasuri Methi (Dried Fenugreek Leaves)",
-    flavor: "Maple-like, savory 'Indian restaurant' finish",
-    whereToBuy: "South Asian grocer or online",
-    swap: "Omit, or use a tiny pinch of dried celery leaves",
-    searchQuery: "kasuri methi",
-    pantryId: "kasuri-methi",
-  },
-];
+const items = Object.values(PANTRY_CATALOG);
+const searchKeywords: Record<string, string> = {
+  "garam-masala": "garam masala",
+  "cumin-seeds": "cumin",
+  "kasuri-methi": "kasuri",
+  "kashmiri-chili": "paprika",
+  "turmeric-powder": "turmeric",
+  "basmati-rice": "basmati",
+  "skillet-12": "",
+};
 ---
 
 <BaseLayout
-  title="Indian Pantry 101: The 7 Foundational Spices | Approachable Indian Cooking"
-  description="A beginner's guide to the 7 core Indian spices, what they taste like, and emergency supermarket swaps."
+  title="Indian Pantry 101: The 7 Essential Spices & Tools | Approachable Indian Cooking"
+  description="Meet the 7 foundational Indian spices and pantry staples with visual guides, flavor notes, and supermarket substitutes."
 >
-  <main class="mx-auto max-w-3xl px-4 py-10">
-    <span class="text-xs font-bold uppercase tracking-widest text-amber-700">
-      Beginner Reference Guide
-    </span>
-    <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-      Indian Pantry 101: The 7 Foundational Spices
-    </h1>
-    <p class="mt-3 text-base text-stone-600">
-      You do not need 25 jars to cook great Indian food at home. Start with the first five supermarket spices below, then add the last two when you visit a South Asian grocer.
-    </p>
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <header class="mb-10 rounded-3xl bg-gradient-to-r from-[#7C2D12] via-[#D97706] to-[#0F766E] p-7 text-white shadow-lg sm:p-10">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-amber-200">
+        Visual Starter Guide
+      </span>
+      <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">
+        Indian Pantry 101: Meet Your 7 Foundational Flavors
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-amber-50 sm:text-base">
+        You do not need 30 jars to cook authentic Indian food at home. Learn what each core spice looks like, how it smells when bloomed in oil, and which recipes use it.
+      </p>
+    </header>
 
-    <div class="mt-8 space-y-4">
-      {coreSpices.map((spice, i) => {
-        const product = PANTRY_CATALOG[spice.pantryId];
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item) => {
+        const kw = searchKeywords[item.id] ?? "";
+        const filterHref = kw ? `/?q=${encodeURIComponent(kw)}` : "/";
         return (
-          <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <h2 class="text-lg font-bold text-stone-900">
-              {i + 1}. {spice.name}
-            </h2>
-            <p class="mt-1 text-sm text-stone-700">
-              <strong>Flavor Profile:</strong> {spice.flavor}
-            </p>
-            <p class="mt-1 text-sm text-stone-700">
-              <strong>Where to Buy:</strong> {spice.whereToBuy}
-            </p>
-            <p class="mt-1 text-sm text-stone-600">
-              <strong>Emergency Swap:</strong> {spice.swap}
-            </p>
-            <div class="mt-3 flex flex-wrap gap-4 border-t border-stone-100 pt-3 text-xs font-semibold">
-              <a
-                href={`/?q=${encodeURIComponent(spice.searchQuery)}`}
-                class="text-amber-800 hover:underline"
-              >
-                Browse recipes using this spice →
-              </a>
-              {product && (
+          <article class="flex flex-col overflow-hidden rounded-3xl border-2 border-amber-200 bg-white shadow-md shadow-amber-950/5 transition hover:-translate-y-1 hover:border-[#D97706]">
+            <img
+              src={item.image}
+              alt={item.imageAlt}
+              class="aspect-[16/10] w-full object-cover"
+              loading="lazy"
+            />
+            <div class="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <span class="inline-block rounded-full bg-teal-50 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#0F766E]">
+                  {item.tier}
+                </span>
+                <h2 class="mt-2 text-lg font-extrabold text-[#23150E]">{item.name}</h2>
+                <p class="mt-2 text-xs leading-relaxed text-[#5C3A24]">{item.beginnerNote}</p>
+              </div>
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-amber-100 pt-3.5 text-xs font-extrabold">
+                <a href={filterHref} class="text-[#0F766E] hover:underline">
+                  See Matching Recipes →
+                </a>
                 <a
-                  href={product.affiliateUrl}
+                  href={item.affiliateUrl}
                   target="_blank"
                   rel="nofollow sponsored noopener"
-                  class="text-stone-700 hover:underline"
+                  class="rounded-lg bg-amber-100 px-3 py-1.5 text-[#9A3412] hover:bg-amber-200"
                 >
-                  Find online ({product.name}) →
+                  Check Price
                 </a>
-              )}
+              </div>
             </div>
-          </div>
+          </article>
         );
       })}
     </div>

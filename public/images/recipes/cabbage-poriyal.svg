@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+  <defs>
+    <linearGradient id="bg-cabbage-poriyal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#115E59"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <radialGradient id="spot-cabbage-poriyal" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="270" fill="url(#bg-cabbage-poriyal)"/>
+  <rect width="480" height="270" fill="url(#spot-cabbage-poriyal)"/>
+  <!-- Decorative spice mandala rings -->
+  <circle cx="240" cy="135" r="122" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="420" cy="46" r="48" fill="#FBBF24" fill-opacity="0.16"/>
+  <circle cx="58" cy="224" r="56" fill="#FFFFFF" fill-opacity="0.1"/>
+  <!-- Rising aroma steam -->
+  <path d="M204 78 C196 62 212 52 204 36" stroke="#FFFBEB" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <path d="M240 72 C232 56 248 46 240 30" stroke="#FFFBEB" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <path d="M276 78 C268 62 284 52 276 36" stroke="#FFFBEB" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <!-- Cast-iron / copper skillet -->
+       <rect x="330" y="132" width="84" height="16" rx="8" fill="#1F2937"/>
+       <circle cx="235" cy="142" r="96" fill="#1F2937"/>
+       <circle cx="235" cy="142" r="84" fill="#EAB308"/>
+       <circle cx="205" cy="124" r="18" fill="#FFFBEB" fill-opacity="0.88"/>
+       <circle cx="255" cy="126" r="16" fill="#FFFBEB" fill-opacity="0.88"/>
+       <circle cx="228" cy="162" r="19" fill="#FFFBEB" fill-opacity="0.88"/>
+       <circle cx="265" cy="158" r="14" fill="#DC2626"/>
+       <circle cx="198" cy="155" r="10" fill="#DC2626"/>
+</svg>

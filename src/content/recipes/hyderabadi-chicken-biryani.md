@@ -37,6 +37,8 @@ instructions:
   - stepTitle: "Steam Covered Until Fluffy"
     text: "Pour 2.25 cups broth and remaining 0.5 tsp salt gently down the side of the pot. Bring to a boil, cover tightly, and simmer on lowest heat for 15 minutes. Rest covered 10 minutes before gently fluffing."
     sensoryCue: "Top rice grains stand tall and separate while bottom grains absorb savory chicken juices."
+image: "/images/recipes/hyderabadi-chicken-biryani.svg"
+imageAlt: "One-Pot Aromatic Chicken Biryani"
 pantryIds: ["basmati-rice","garam-masala","turmeric-powder"]
 ---
 

@@ -33,6 +33,8 @@ instructions:
   - stepTitle: "Blister in a Hot Skillet"
     text: "Heat remaining 0.5 tbsp oil in a heavy skillet over high heat. Sear paneer and vegetables in a single layer for 3 minutes per side until dark charred spots appear on the yogurt marinade."
     sensoryCue: "Do not overcrowd the pan—searing in two quick batches creates real tandoori-style char."
+image: "/images/recipes/paneer-tikka-skillet.svg"
+imageAlt: "Stovetop Charred Paneer Tikka & Peppers"
 pantryIds: ["garam-masala","kashmiri-chili","turmeric-powder","skillet-12"]
 ---
 

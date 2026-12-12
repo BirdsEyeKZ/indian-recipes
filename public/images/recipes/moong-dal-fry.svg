@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+  <defs>
+    <linearGradient id="bg-moong-dal-fry" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#92400E"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="spot-moong-dal-fry" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="270" fill="url(#bg-moong-dal-fry)"/>
+  <rect width="480" height="270" fill="url(#spot-moong-dal-fry)"/>
+  <!-- Decorative spice mandala rings -->
+  <circle cx="240" cy="135" r="122" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="420" cy="46" r="48" fill="#FBBF24" fill-opacity="0.16"/>
+  <circle cx="58" cy="224" r="56" fill="#FFFFFF" fill-opacity="0.1"/>
+  <!-- Rising aroma steam -->
+  <path d="M204 78 C196 62 212 52 204 36" stroke="#FFFBEB" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <path d="M240 72 C232 56 248 46 240 30" stroke="#FFFBEB" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <path d="M276 78 C268 62 284 52 276 36" stroke="#FFFBEB" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <!-- Brass kadhai / curry bowl + rice side -->
+       <ellipse cx="240" cy="196" rx="140" ry="22" fill="#000000" fill-opacity="0.22"/>
+       <path d="M126 124 C126 184 176 206 240 206 C304 206 354 184 354 124 Z" fill="#FDE68A"/>
+       <ellipse cx="240" cy="124" rx="114" ry="30" fill="#FFFBEB"/>
+       <ellipse cx="240" cy="126" rx="102" ry="24" fill="#FBBF24"/>
+       <!-- Cream swirl & herbs -->
+       <path d="M195 125 Q240 112 285 126 Q240 138 205 128" stroke="#FFFBEB" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85"/>
+       <circle cx="232" cy="122" r="6" fill="#15803D"/>
+       <circle cx="252" cy="127" r="5" fill="#15803D"/>
+       <circle cx="220" cy="130" r="4" fill="#15803D"/>
+</svg>

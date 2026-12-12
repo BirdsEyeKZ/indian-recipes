@@ -31,6 +31,8 @@ instructions:
   - stepTitle: "Sear & Cover Until Flaky"
     text: "Heat 1 tbsp oil in a nonstick or well-seasoned skillet over medium heat. Place salmon yogurt-side down for 2 minutes until lightly browned, flip, cover, and cook 5 to 7 minutes until flaky and opaque."
     sensoryCue: "Yogurt marinade caramelizes into a savory golden crust."
+image: "/images/recipes/tandoori-salmon-skillet.svg"
+imageAlt: "20-Minute Spiced Yogurt-Glazed Skillet Salmon"
 pantryIds: ["garam-masala","turmeric-powder","skillet-12"]
 ---
 

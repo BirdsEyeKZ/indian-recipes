@@ -121,3 +121,20 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     },
   },
 };
+
+export interface RegionalAmazonConfig {
+  countryCode: string;
+  countryName: string;
+  domain: string;
+  tag: string;
+}
+
+export const REGIONAL_AMAZON: Record<string, RegionalAmazonConfig> = {
+  US: { countryCode: "US", countryName: "United States", domain: "www.amazon.com", tag: "YOUR-US-TAG-20" },
+  UK: { countryCode: "UK", countryName: "United Kingdom", domain: "www.amazon.co.uk", tag: "YOUR-UK-TAG-21" },
+  GB: { countryCode: "GB", countryName: "United Kingdom", domain: "www.amazon.co.uk", tag: "YOUR-UK-TAG-21" },
+  NL: { countryCode: "NL", countryName: "Netherlands", domain: "www.amazon.nl", tag: "YOUR-NL-TAG-21" },
+  DE: { countryCode: "DE", countryName: "Germany", domain: "www.amazon.de", tag: "YOUR-DE-TAG-21" },
+  CA: { countryCode: "CA", countryName: "Canada", domain: "www.amazon.ca", tag: "YOUR-CA-TAG-20" },
+  IN: { countryCode: "IN", countryName: "India", domain: "www.amazon.in", tag: "YOUR-IN-TAG-21" },
+};

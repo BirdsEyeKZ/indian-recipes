@@ -39,6 +39,8 @@ instructions:
     text: "Stir in garlic, ginger, coriander, cumin, and paprika for 1 minute. Add tomato puree, 0.25 cup water, sugar, and salt; simmer 6 minutes."
   - stepTitle: "Fold in Paneer & Cream"
     text: "Drain paneer and simmer in the gravy for 4 minutes. Off heat, stir in heavy cream, remaining 1 tbsp butter, and 1.5 tsp garam masala."
+image: "/images/recipes/paneer-butter-masala.svg"
+imageAlt: "Restaurant-Style Paneer Butter Masala"
 pantryIds: ["garam-masala","kasuri-methi","skillet-12"]
 ---
 

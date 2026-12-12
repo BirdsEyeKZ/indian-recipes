@@ -32,6 +32,8 @@ instructions:
     text: "Add black tea leaves, sugar, and 1 cup milk. Bring to a gentle foamy simmer for 3 minutes until rich caramel-tan in color."
   - stepTitle: "Strain & Serve Hot"
     text: "Pour through a fine-mesh strainer into warm mugs and serve immediately."
+image: "/images/recipes/masala-chai.svg"
+imageAlt: "Authentic Stovetop Ginger & Cardamom Masala Chai"
 pantryIds: []
 ---
 

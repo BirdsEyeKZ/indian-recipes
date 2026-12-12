@@ -33,6 +33,8 @@ instructions:
     text: "Sear quartered mushrooms in 2 tbsp oil over high heat for 5 minutes until browned; push to the side, add diced onion, and cook 6 minutes until golden."
   - stepTitle: "Simmer Spiced Tomato Gravy & Peas"
     text: "Stir in garlic, ginger, coriander, cumin, turmeric, and cayenne for 45 seconds. Add crushed tomatoes, 0.5 cup water, and salt; simmer 6 minutes. Fold in frozen peas for 3 minutes, then finish with garam masala and cilantro."
+image: "/images/recipes/mushroom-matar-masala.svg"
+imageAlt: "Garlic Mushroom & Sweet Pea Curry (Mushroom Matar)"
 pantryIds: ["garam-masala","cumin-seeds","skillet-12"]
 ---
 

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { MONETIZATION_CONFIG } from "../data/pantry";
 
 interface Props {
   title: string;
@@ -15,7 +16,8 @@ const {
   jsonLd,
 } = Astro.props;
 
-const siteOrigin = Astro.site ? Astro.site.origin : "https://indian-recipes.kratos36zeus.workers.dev";
+const siteOrigin = Astro.site ? Astro.site.origin : Astro.url.origin;
+const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
 const fullImageUrl = image
   ? image.startsWith("http")
     ? image
@@ -36,6 +38,8 @@ const categoryLinks = [
   { href: "/?category=Weeknight+30-Minute+Meals", label: "30-Minute Meals" },
   { href: "/?category=Comforting+Dals+%26+Lentils", label: "Dals & Lentils" },
   { href: "/?category=Vegetable+Mains", label: "Vegetable Mains" },
+  { href: "/?category=Street+Food+%26+Snacks", label: "Street Food & Snacks" },
+  { href: "/?category=Beyond+the+Takeaway+Menu", label: "Beyond the Takeaway" },
   { href: "/?category=Sides+%26+Breads", label: "Sides & Breads" },
 ];
 ---
@@ -46,29 +50,48 @@ const categoryLinks = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="article" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content={currentPath.startsWith("/recipes/") ? "article" : "website"} />
     {fullImageUrl && <meta property="og:image" content={fullImageUrl} />}
     {fullImageUrl && <meta name="twitter:card" content="summary_large_image" />}
     {fullImageUrl && <meta name="twitter:image" content={fullImageUrl} />}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {MONETIZATION_CONFIG.adsenseClientId && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${MONETIZATION_CONFIG.adsenseClientId}`}
+        crossorigin="anonymous"
+      ></script>
+    )}
   </head>
-  <body class="flex min-h-screen flex-col bg-stone-50 text-stone-900 antialiased">
-    <header class="border-b border-stone-200 bg-white print:hidden">
-      <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-        <a href="/" class="text-lg font-extrabold tracking-tight text-stone-900">
-          Approachable <span class="text-amber-700">Indian</span>
+  <body class="flex min-h-screen flex-col bg-[#FFFBF2] text-[#23150E] antialiased selection:bg-amber-300 selection:text-[#23150E]">
+    <div class="h-1.5 w-full bg-gradient-to-r from-[#BE123C] via-[#D97706] to-[#0F766E] print:hidden"></div>
+    <header class="sticky top-0 z-30 border-b border-amber-200/80 bg-[#FFFBF2]/95 backdrop-blur-md print:hidden">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-3.5">
+        <a href="/" class="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-[#23150E]">
+          <img src="/favicon.svg" alt="" class="h-8 w-8 rounded-lg shadow-sm" />
+          <span>
+            Approachable <span class="bg-gradient-to-r from-[#BE123C] to-[#D97706] bg-clip-text text-transparent">Indian</span>
+          </span>
         </a>
-        <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold">
+        <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold">
           {navLinks.map((link) => (
             <a
               href={link.href}
               class={
                 currentPath === link.href
-                  ? "inline-flex min-h-[44px] items-center px-1 text-amber-800 underline underline-offset-4"
-                  : "inline-flex min-h-[44px] items-center px-1 text-stone-700 hover:text-amber-800"
+                  ? "inline-flex min-h-[44px] items-center px-1 text-[#BE123C] underline decoration-2 underline-offset-4"
+                  : "inline-flex min-h-[44px] items-center px-1 text-[#4A2E1B] transition hover:text-[#BE123C]"
               }
             >
               {link.label}
@@ -82,23 +105,24 @@ const categoryLinks = [
       <slot />
     </div>
 
-    <footer class="mt-16 border-t border-stone-200 bg-white print:hidden">
-      <div class="mx-auto grid max-w-4xl gap-8 px-4 py-10 text-sm text-stone-600 sm:grid-cols-3">
+    <footer class="mt-20 border-t border-amber-200 bg-gradient-to-b from-[#FFF7E6] to-[#FDECC8] print:hidden">
+      <div class="mx-auto grid max-w-5xl gap-8 px-4 py-12 text-sm text-[#4A2E1B] sm:grid-cols-3">
         <div>
-          <a href="/" class="font-extrabold text-stone-900">
-            Approachable <span class="text-amber-700">Indian</span>
+          <a href="/" class="flex items-center gap-2 text-lg font-extrabold text-[#23150E]">
+            <img src="/favicon.svg" alt="" class="h-7 w-7 rounded-md" />
+            <span>Approachable <span class="text-[#BE123C]">Indian</span></span>
           </a>
-          <p class="mt-2 text-xs leading-relaxed text-stone-500">
-            Everyday Indian cooking explained for non-Indian pantries—separating chili heat from warm aromatics.
+          <p class="mt-3 text-xs leading-relaxed text-[#5C3A24]">
+            Everyday Indian cooking explained for non-Indian pantries—separating chili heat from warm aromatics with vibrant, step-by-step clarity.
           </p>
         </div>
 
         <div>
-          <h2 class="text-xs font-bold uppercase tracking-wider text-stone-900">Categories</h2>
-          <ul class="mt-2 space-y-1.5 text-xs">
+          <h2 class="text-xs font-extrabold uppercase tracking-widest text-[#9A3412]">Categories</h2>
+          <ul class="mt-2.5 space-y-1 text-xs font-medium">
             {categoryLinks.map((cat) => (
               <li>
-                <a href={cat.href} class="inline-block py-1 hover:text-amber-800 hover:underline">
+                <a href={cat.href} class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">
                   {cat.label}
                 </a>
               </li>
@@ -107,13 +131,13 @@ const categoryLinks = [
         </div>
 
         <div>
-          <h2 class="text-xs font-bold uppercase tracking-wider text-stone-900">Guides &amp; Info</h2>
-          <ul class="mt-2 space-y-1.5 text-xs">
-            <li><a href="/pantry-101" class="inline-block py-1 hover:text-amber-800 hover:underline">Indian Pantry 101</a></li>
-            <li><a href="/cheat-sheet" class="inline-block py-1 hover:text-amber-800 hover:underline">7-Spice Printable Cheat Sheet</a></li>
-            <li><a href="/about" class="inline-block py-1 hover:text-amber-800 hover:underline">About This Project</a></li>
-            <li><a href="/privacy-policy" class="inline-block py-1 hover:text-amber-800 hover:underline">Privacy &amp; Affiliate Disclosure</a></li>
-            <li><a href="/sitemap.xml" class="inline-block py-1 hover:text-amber-800 hover:underline">XML Sitemap</a></li>
+          <h2 class="text-xs font-extrabold uppercase tracking-widest text-[#9A3412]">Guides &amp; Info</h2>
+          <ul class="mt-2.5 space-y-1 text-xs font-medium">
+            <li><a href="/pantry-101" class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">Indian Pantry 101</a></li>
+            <li><a href="/cheat-sheet" class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">7-Spice Printable Cheat Sheet</a></li>
+            <li><a href="/about" class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">About This Project</a></li>
+            <li><a href="/privacy-policy" class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">Privacy &amp; Affiliate Disclosure</a></li>
+            <li><a href="/sitemap.xml" class="inline-block py-1 transition hover:text-[#BE123C] hover:underline">XML Sitemap</a></li>
           </ul>
         </div>
       </div>

@@ -33,6 +33,8 @@ instructions:
     sensoryCue: "Using cooled potatoes and 2 tbsp cornstarch keeps patties from falling apart in the skillet."
   - stepTitle: "Pan-Sear Until Deep Golden"
     text: "Heat 3 tbsp oil in a wide skillet over medium heat. Sear patties 4 to 5 minutes per side without moving them until a crisp golden-brown crust forms."
+image: "/images/recipes/aloo-tikki.svg"
+imageAlt: "Crispy Pan-Seared Potato Patties (Aloo Tikki)"
 pantryIds: ["garam-masala","cumin-seeds","skillet-12"]
 ---
 

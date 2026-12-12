@@ -34,6 +34,8 @@ instructions:
     text: "In the same skillet, melt 1 tbsp butter and cook diced onion 7 minutes until golden. Add garlic, ginger, and coriander for 45 seconds, then simmer tomato puree, 0.25 cup water, almond flour, sugar, and salt for 6 minutes."
   - stepTitle: "Finish & Nestle Koftas"
     text: "Off heat, stir in heavy cream, remaining 1 tbsp butter, and garam masala. Pour gravy into a serving dish and nestle crisp koftas on top just before serving so they stay tender-crisp."
+image: "/images/recipes/malai-kofta-skillet.svg"
+imageAlt: "Skillet Potato & Paneer Dumplings in Creamy Gravy (Malai Kofta)"
 pantryIds: ["garam-masala","kasuri-methi","skillet-12"]
 ---
 
