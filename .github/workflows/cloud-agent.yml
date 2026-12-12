@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   run-agent:
@@ -46,22 +45,15 @@ jobs:
       - name: Verify build, links & schema
         run: npm test
 
-      - name: Create Pull Request with changes
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit & Push to main
         run: |
           if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
             echo "No file changes produced."
             exit 0
           fi
-          BRANCH="agent/run-${{ github.run_number }}"
           git config user.name "gemini-cloud-agent[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
           git add .
           git commit -m "feat(agent): automated site update #${{ github.run_number }}"
-          git push -u origin "$BRANCH"
-          gh pr create \
-            --title "Agent Update #${{ github.run_number }}" \
-            --body "Automated changes verified by \`npm test\`. Review the diff and merge to deploy live." \
-            --base main
+          git pull --rebase origin main
+          git push origin HEAD:main
