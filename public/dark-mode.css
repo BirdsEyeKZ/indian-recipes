@@ -1,0 +1,127 @@
+/* Masala Mood — Roasted Clove & Saffron Dark Mode */
+html.dark {
+  color-scheme: dark;
+  --mm-bg: #14110f;
+  --mm-surface: #1e1916;
+  --mm-surface-elevated: #27201c;
+  --mm-border: #362d26;
+  --mm-text: #f5efe6;
+  --mm-text-muted: #c9bfb3;
+  --mm-accent: #fbbf24;
+}
+
+@media screen {
+  html.dark,
+  html.dark body {
+    background-color: var(--mm-bg) !important;
+    color: var(--mm-text) !important;
+  }
+
+  /* Header & sticky bars */
+  html.dark header,
+  html.dark nav {
+    background-color: rgba(20, 17, 15, 0.92);
+    border-color: var(--mm-border) !important;
+  }
+
+  /* Remap light cream, white & stone surfaces to warm espresso cards */
+  html.dark :is(
+    .bg-white,
+    .bg-stone-50,
+    .bg-stone-100,
+    .bg-amber-50,
+    [class*="bg-[#FFF"],
+    [class*="bg-[#fff"],
+    [class*="bg-[#FDF"],
+    [class*="bg-[#fdf"],
+    [class*="bg-[#FAF"],
+    [class*="bg-[#faf"]
+  ):not([class*="bg-gradient"]) {
+    background-color: var(--mm-surface) !important;
+  }
+
+  html.dark :is(.bg-stone-200, .bg-amber-100, .bg-orange-50):not([class*="bg-gradient"]) {
+    background-color: var(--mm-surface-elevated) !important;
+  }
+
+  /* Remap dark charcoal ink to warm parchment (preserving bright saffron/yellow CTA buttons) */
+  html.dark :is(
+    .text-stone-950,
+    .text-stone-900,
+    .text-stone-800,
+    .text-neutral-900,
+    .text-gray-900,
+    .text-zinc-900,
+    h1,
+    h2,
+    h3,
+    h4
+  ):not(:is([class*="bg-amber-3"], [class*="bg-amber-4"], [class*="bg-yellow-"], .text-white)) {
+    color: var(--mm-text) !important;
+  }
+
+  html.dark :is(
+    .text-stone-700,
+    .text-stone-600,
+    .text-stone-500,
+    .text-neutral-700,
+    .text-neutral-600,
+    .text-gray-700,
+    .text-gray-600
+  ):not(:is([class*="bg-amber-3"], [class*="bg-amber-4"], [class*="bg-yellow-"], .text-white)) {
+    color: var(--mm-text-muted) !important;
+  }
+
+  /* Warm terracotta & amber highlights tuned for dark contrast */
+  html.dark .text-amber-700,
+  html.dark .text-amber-800,
+  html.dark .text-orange-700,
+  html.dark .text-orange-800 {
+    color: #fbbf24 !important;
+  }
+
+  /* Borders & dividers */
+  html.dark :is(
+    .border-stone-100,
+    .border-stone-200,
+    .border-stone-300,
+    .border-amber-100,
+    .border-amber-200,
+    .border-gray-200,
+    hr
+  ) {
+    border-color: var(--mm-border) !important;
+  }
+
+  /* Search inputs, dropdowns & interactive pills */
+  html.dark input,
+  html.dark select,
+  html.dark textarea {
+    background-color: var(--mm-surface-elevated) !important;
+    color: var(--mm-text) !important;
+    border-color: var(--mm-border) !important;
+  }
+
+  html.dark input::placeholder,
+  html.dark textarea::placeholder {
+    color: #9c8f82 !important;
+  }
+
+  /* Prose / Markdown pages (About, Privacy, Recipe notes) */
+  html.dark .prose {
+    --tw-prose-body: var(--mm-text-muted);
+    --tw-prose-headings: var(--mm-text);
+    --tw-prose-bold: var(--mm-text);
+    --tw-prose-links: var(--mm-accent);
+    --tw-prose-bullets: var(--mm-accent);
+    --tw-prose-hr: var(--mm-border);
+    --tw-prose-quotes: var(--mm-text);
+    --tw-prose-quote-borders: var(--mm-accent);
+  }
+}
+
+/* Toggle button icon state */
+.mm-theme-btn .mm-icon-sun { display: none; }
+.mm-theme-btn .mm-icon-moon { display: block; }
+html.dark .mm-theme-btn .mm-icon-sun { display: block; }
+html.dark .mm-theme-btn .mm-icon-moon { display: none; }

@@ -73,6 +73,26 @@ const categoryLinks = [
         crossorigin="anonymous"
       ></script>
     )}
+      <link rel="stylesheet" href="/dark-mode.css" />
+    <script is:inline>
+      (function () {
+        const applyTheme = () => {
+          const saved = localStorage.getItem("mm-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = saved ? saved === "dark" : prefersDark;
+          document.documentElement.classList.toggle("dark", isDark);
+        };
+        applyTheme();
+        document.addEventListener("astro:after-swap", applyTheme);
+        document.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-theme-toggle]");
+          if (!btn) return;
+          const nextDark = !document.documentElement.classList.contains("dark");
+          document.documentElement.classList.toggle("dark", nextDark);
+          localStorage.setItem("mm-theme", nextDark ? "dark" : "light");
+        });
+      })();
+    </script>
   </head>
   <body class="flex min-h-screen flex-col bg-[#FFFBF2] text-[#23150E] antialiased selection:bg-amber-300 selection:text-[#23150E]">
     <div class="h-1.5 w-full bg-gradient-to-r from-[#BE123C] via-[#D97706] to-[#0F766E] print:hidden"></div>
