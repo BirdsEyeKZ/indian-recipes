@@ -1,6 +1,5 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
-import { z } from "astro/zod";
 
 const recipes = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/recipes" }),
@@ -16,17 +15,21 @@ const recipes = defineCollection({
     cookTimeISO: z.string(),
     totalTimeISO: z.string(),
     servings: z.number(),
-    chiliHeat: z.enum(["Mild", "Mild-Medium", "Medium", "Fiery"]),
-    aromaticDepth: z.enum(["Light & Fresh", "Rich & Warm", "Deep & Complex"]),
-    dietary: z.array(z.string()),
+    chiliHeat: z.string(),
+    aromaticDepth: z.string(),
+    dietary: z.array(z.string()).default([]),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
     tier1Ingredients: z.array(z.string()),
-    tier2Ingredients: z.array(
-      z.object({
-        item: z.string(),
-        role: z.string(),
-        substitute: z.string(),
-      })
-    ),
+    tier2Ingredients: z
+      .array(
+        z.object({
+          item: z.string(),
+          role: z.string(),
+          substitute: z.string(),
+        })
+      )
+      .default([]),
     instructions: z.array(
       z.object({
         stepTitle: z.string(),
@@ -34,7 +37,7 @@ const recipes = defineCollection({
         sensoryCue: z.string().optional(),
       })
     ),
-    pantryIds: z.array(z.string()),
+    pantryIds: z.array(z.string()).default([]),
   }),
 });
 

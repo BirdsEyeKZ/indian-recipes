@@ -16,6 +16,13 @@ const { entry, allRecipes } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 
+const siteOrigin = Astro.site ? Astro.site.origin : "https://indian-recipes.kratos36zeus.workers.dev";
+const fullImageUrl = data.image
+  ? data.image.startsWith("http")
+    ? data.image
+    : `${siteOrigin}${data.image}`
+  : undefined;
+
 const recommendedGear = data.pantryIds
   .map((id) => PANTRY_CATALOG[id])
   .filter(Boolean);
@@ -25,7 +32,6 @@ const allIngredients = [
   ...data.tier2Ingredients.map((t) => `${t.item} (optional)`),
 ];
 
-// Verified internal links to companion dishes & same-category recipes
 const pairingSlugs = [
   "jeera-rice",
   "skillet-garlic-naan",
@@ -41,7 +47,7 @@ const relatedRecipes = allRecipes
   .filter((r) => r.data.category === data.category && r.id !== entry.id)
   .slice(0, 3);
 
-const jsonLd = {
+const jsonLd: Record<string, unknown> = {
   "@context": "https://schema.org/",
   "@type": "Recipe",
   name: data.title,
@@ -60,11 +66,16 @@ const jsonLd = {
     text: step.text,
   })),
 };
+
+if (fullImageUrl) {
+  jsonLd.image = [fullImageUrl];
+}
 ---
 
 <BaseLayout
   title={`${data.title} | Approachable Indian Cooking`}
   description={data.subtitle}
+  image={data.image}
   jsonLd={jsonLd}
 >
   <main class="mx-auto max-w-3xl px-4 py-10">
@@ -108,6 +119,17 @@ const jsonLd = {
             </span>
           ))}
         </div>
+      )}
+
+      {data.image && (
+        <figure class="mt-6 overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
+          <img
+            src={data.image}
+            alt={data.imageAlt || data.title}
+            class="aspect-[16/10] w-full object-cover"
+            loading="eager"
+          />
+        </figure>
       )}
 
       <div class="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-stone-200 bg-white p-4 sm:grid-cols-4">

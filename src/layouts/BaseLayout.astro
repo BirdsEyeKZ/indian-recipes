@@ -4,19 +4,29 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description?: string;
+  image?: string;
   jsonLd?: Record<string, unknown>;
 }
 
 const {
   title,
   description = "Authentic Indian recipes explained clearly for non-Indian kitchens—with supermarket substitutions, heat ratings, and sensory cooking cues.",
+  image,
   jsonLd,
 } = Astro.props;
+
+const siteOrigin = Astro.site ? Astro.site.origin : "https://indian-recipes.kratos36zeus.workers.dev";
+const fullImageUrl = image
+  ? image.startsWith("http")
+    ? image
+    : `${siteOrigin}${image}`
+  : undefined;
 
 const currentPath = Astro.url.pathname;
 const navLinks = [
   { href: "/", label: "All Recipes" },
   { href: "/pantry-101", label: "Pantry 101" },
+  { href: "/cheat-sheet", label: "Cheat Sheet" },
   { href: "/about", label: "About" },
   { href: "/privacy-policy", label: "Privacy & Disclosure" },
 ];
@@ -36,6 +46,12 @@ const categoryLinks = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="article" />
+    {fullImageUrl && <meta property="og:image" content={fullImageUrl} />}
+    {fullImageUrl && <meta name="twitter:card" content="summary_large_image" />}
+    {fullImageUrl && <meta name="twitter:image" content={fullImageUrl} />}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="flex min-h-screen flex-col bg-stone-50 text-stone-900 antialiased">
@@ -93,6 +109,7 @@ const categoryLinks = [
           <h2 class="text-xs font-bold uppercase tracking-wider text-stone-900">Guides &amp; Info</h2>
           <ul class="mt-2 space-y-1.5 text-xs">
             <li><a href="/pantry-101" class="hover:text-amber-800 hover:underline">Indian Pantry 101</a></li>
+            <li><a href="/cheat-sheet" class="hover:text-amber-800 hover:underline">7-Spice Printable Cheat Sheet</a></li>
             <li><a href="/about" class="hover:text-amber-800 hover:underline">About This Project</a></li>
             <li><a href="/privacy-policy" class="hover:text-amber-800 hover:underline">Privacy &amp; Affiliate Disclosure</a></li>
             <li><a href="/sitemap.xml" class="hover:text-amber-800 hover:underline">XML Sitemap</a></li>

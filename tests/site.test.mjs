@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DIST_DIR = path.resolve("dist");
+const PUBLIC_DIR = path.resolve("public");
 const RECIPES_DIR = path.resolve("src/content/recipes");
 const PANTRY_FILE = path.resolve("src/data/pantry.ts");
 
@@ -35,7 +36,7 @@ function extractPantryIds(content, filename) {
   assert.fail(`${filename} is missing pantryIds frontmatter`);
 }
 
-test("All recipe markdown files reference valid pantryIds", () => {
+test("All recipe markdown files reference valid pantryIds and existing local images", () => {
   const pantrySource = fs.readFileSync(PANTRY_FILE, "utf8");
   const validIds = new Set(
     [...pantrySource.matchAll(/"([a-z0-9-]+)":\s*\{/g)].map((m) => m[1])
@@ -51,10 +52,19 @@ test("All recipe markdown files reference valid pantryIds", () => {
     for (const id of ids) {
       assert.ok(validIds.has(id), `${file} references unknown pantryId "${id}"`);
     }
+
+    const imageMatch = content.match(/^image:\s*["']?([^"'\n]+)["']?/m);
+    if (imageMatch) {
+      const imgPath = imageMatch[1].trim();
+      if (imgPath.startsWith("/")) {
+        const localFile = path.join(PUBLIC_DIR, imgPath);
+        assert.ok(fs.existsSync(localFile), `${file} references missing image file: public${imgPath}`);
+      }
+    }
   }
 });
 
-test("Built dist/ directory contains required pages and sitemap.xml", () => {
+test("Built dist/ directory contains required pages, sitemap.xml, and robots.txt", () => {
   assert.ok(fs.existsSync(DIST_DIR), "dist/ folder missing — run npm run build first");
   const required = [
     "index.html",
@@ -63,15 +73,19 @@ test("Built dist/ directory contains required pages and sitemap.xml", () => {
     "privacy-policy/index.html",
     "cheat-sheet/index.html",
     "sitemap.xml",
+    "robots.txt",
   ];
   for (const rel of required) {
     assert.ok(fs.existsSync(path.join(DIST_DIR, rel)), `Missing built file: dist/${rel}`);
   }
+
+  const robotsTxt = fs.readFileSync(path.join(DIST_DIR, "robots.txt"), "utf8");
+  assert.ok(robotsTxt.includes("Sitemap:"), "dist/robots.txt is missing Sitemap directive");
 });
 
 test("Zero broken internal links and complete navigation across all built HTML pages", () => {
   const htmlFiles = walkHtmlFiles(DIST_DIR);
-  const allowedRuntimeRoutes = new Set(["/api/geo", "/api/subscribe", "/sitemap.xml"]);
+  const allowedRuntimeRoutes = new Set(["/api/geo", "/api/subscribe", "/sitemap.xml", "/robots.txt"]);
 
   for (const filePath of htmlFiles) {
     const html = fs.readFileSync(filePath, "utf8");
@@ -80,14 +94,15 @@ test("Zero broken internal links and complete navigation across all built HTML p
     assert.ok(html.includes("<header"), `${relPage} is missing <header> navigation`);
     assert.ok(html.includes("<footer"), `${relPage} is missing <footer> navigation`);
     assert.ok(html.includes('href="/pantry-101"'), `${relPage} is missing /pantry-101 link`);
+    assert.ok(html.includes('href="/cheat-sheet"'), `${relPage} is missing /cheat-sheet link`);
     assert.ok(html.includes('href="/about"'), `${relPage} is missing /about link`);
     assert.ok(html.includes('href="/privacy-policy"'), `${relPage} is missing /privacy-policy link`);
+    assert.ok(!html.includes("YOUR_NEWSLETTER_FORM_ACTION_URL"), `${relPage} still has placeholder form action`);
 
     const hrefMatches = [...html.matchAll(/href="([^"]*)"/g)];
     for (const [, rawHref] of hrefMatches) {
       assert.notEqual(rawHref.trim(), "", `${relPage} contains an empty href=""`);
       assert.notEqual(rawHref.trim(), "#", `${relPage} contains a placeholder href="#"`);
-      assert.ok(!html.includes("YOUR_NEWSLETTER_FORM_ACTION_URL"), `${relPage} still has placeholder form action`);
 
       if (rawHref.startsWith("/")) {
         const cleanPath = rawHref.split("#")[0].split("?")[0];
