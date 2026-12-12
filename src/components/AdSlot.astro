@@ -1,0 +1,36 @@
+---
+import { MONETIZATION_CONFIG } from "../data/pantry";
+
+interface Props {
+  slotId?: string;
+  label?: string;
+}
+
+const { slotId, label } = Astro.props;
+
+const clientId = MONETIZATION_CONFIG.adsenseClientId;
+const slot = slotId || MONETIZATION_CONFIG.adsenseSlotId;
+const isEnabled = Boolean(clientId && slot);
+---
+
+{isEnabled && (
+  <aside
+    aria-label={label || "Advertisement"}
+    class="my-8 min-h-[100px] rounded-xl border border-amber-200 bg-amber-50/60 p-3 text-center print:hidden"
+  >
+    <span class="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-stone-400">
+      Advertisement
+    </span>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={clientId}
+      data-ad-slot={slot}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}
