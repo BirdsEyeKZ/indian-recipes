@@ -34,13 +34,14 @@ jobs:
       - name: Run Gemini CLI Agent (Flash)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
           TASK_PROMPT: ${{ github.event.inputs.task || 'Read AGENTS.md and list existing filenames in src/content/recipes/. Create 1 new, non-overlapping beginner-friendly Indian recipe markdown file in src/content/recipes/ following src/content.config.ts and valid pantryIds from src/data/pantry.ts. Run npm test to verify all checks pass.' }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "Error: GEMINI_API_KEY secret is not configured in GitHub repository secrets."
             exit 1
           fi
-          npx -y @google/gemini-cli -m gemini-2.5-flash --yolo -p "$TASK_PROMPT"
+          npx -y @google/gemini-cli --skip-trust -m gemini-2.5-flash --yolo -p "$TASK_PROMPT"
 
       - name: Verify build, links & schema
         run: npm test
