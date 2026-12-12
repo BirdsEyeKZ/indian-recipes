@@ -130,7 +130,13 @@ const jsonLd: Record<string, unknown> = {
       <div class="mt-6 grid grid-cols-2 gap-3 rounded-2xl border-2 border-amber-200 bg-white p-4 shadow-sm sm:grid-cols-4">
         <div class="rounded-xl bg-rose-50/80 p-3">
           <span class="block text-[11px] font-bold uppercase tracking-wider text-rose-700">Chili Heat</span>
-          <strong class="mt-0.5 block text-sm font-extrabold text-[#BE123C]">🌶 {data.chiliHeat}</strong>
+          <strong
+            id="heat-metric-display"
+            data-base-heat={data.chiliHeat}
+            class="mt-0.5 block text-sm font-extrabold text-[#BE123C]"
+          >
+            🌶 {data.chiliHeat}
+          </strong>
         </div>
         <div class="rounded-xl bg-amber-50/90 p-3">
           <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-800">Spice Aroma</span>
@@ -156,6 +162,31 @@ const jsonLd: Record<string, unknown> = {
         >
           Jump to Recipe ↓
         </a>
+        <button
+          id="save-recipe-btn"
+          type="button"
+          data-recipe-slug={entry.id}
+          aria-pressed="false"
+          class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border-2 border-rose-200 bg-rose-50 px-4 py-2 text-sm font-extrabold text-[#BE123C] transition hover:border-[#BE123C]"
+        >
+          ♡ Save to Recipe Box
+        </button>
+        <button
+          id="share-card-btn"
+          type="button"
+          data-card-slug={entry.id}
+          data-card-title={data.title}
+          data-card-subtitle={data.subtitle}
+          data-card-category={data.category}
+          data-card-time={data.totalTime}
+          data-card-heat={data.chiliHeat}
+          data-card-aroma={data.aromaticDepth}
+          data-card-image={heroImage}
+          data-card-dietary={data.dietary.slice(0, 3).join(" • ")}
+          class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border-2 border-amber-300 bg-amber-100/80 px-4 py-2 text-sm font-extrabold text-[#9A3412] transition hover:bg-amber-200"
+        >
+          📸 Share Dish Card
+        </button>
         <button
           id="copy-list-btn"
           type="button"
@@ -209,22 +240,61 @@ const jsonLd: Record<string, unknown> = {
             Tap items as you prep them
           </p>
         </div>
-        <div class="flex items-center gap-1.5 print:hidden" role="group" aria-label="Scale recipe servings">
-          <span class="mr-1 text-xs font-extrabold uppercase text-[#6E4730]">Scale:</span>
-          {[1, 2, 3].map((mult) => (
+
+        <div class="flex flex-wrap items-center gap-3 print:hidden">
+          <!-- Serving Scaler -->
+          <div class="flex items-center gap-1.5" role="group" aria-label="Scale recipe servings">
+            <span class="mr-0.5 text-xs font-extrabold uppercase text-[#6E4730]">Scale:</span>
+            {[1, 2, 3].map((mult) => (
+              <button
+                type="button"
+                data-scale-btn={mult}
+                class={
+                  mult === 1
+                    ? "min-h-[42px] min-w-[44px] rounded-xl bg-[#BE123C] px-3 py-2 text-xs font-extrabold text-white shadow-xs"
+                    : "min-h-[42px] min-w-[44px] rounded-xl border-2 border-amber-200 bg-[#FFFBF2] px-3 py-2 text-xs font-extrabold text-[#23150E] hover:border-[#BE123C]"
+                }
+              >
+                {mult}x
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Chili Heat Adjuster -->
+      <div class="mt-4 rounded-2xl border-2 border-rose-200/80 bg-rose-50/60 p-4 print:hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#BE123C]">
+            🌶 Live Chili Heat Adjuster (Keeps Warm Spices Intact):
+          </span>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Adjust chili heat level">
             <button
               type="button"
-              data-scale-btn={mult}
-              class={
-                mult === 1
-                  ? "min-h-[42px] min-w-[46px] rounded-xl bg-[#BE123C] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs"
-                  : "min-h-[42px] min-w-[46px] rounded-xl border-2 border-amber-200 bg-[#FFFBF2] px-3.5 py-2 text-xs font-extrabold text-[#23150E] hover:border-[#BE123C]"
-              }
+              data-heat-btn="mild"
+              class="min-h-[38px] rounded-xl border-2 border-amber-200 bg-white px-3 py-1.5 text-xs font-extrabold text-[#23150E] transition hover:border-[#0F766E]"
             >
-              {mult}x
+              🌿 Mild
             </button>
-          ))}
+            <button
+              type="button"
+              data-heat-btn="standard"
+              class="min-h-[38px] rounded-xl bg-[#BE123C] px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition"
+            >
+              🌶 Standard
+            </button>
+            <button
+              type="button"
+              data-heat-btn="fiery"
+              class="min-h-[38px] rounded-xl border-2 border-amber-200 bg-white px-3 py-1.5 text-xs font-extrabold text-[#23150E] transition hover:border-[#BE123C]"
+            >
+              🔥 Fiery
+            </button>
+          </div>
         </div>
+        <p id="heat-adjuster-note" class="mt-2 text-xs font-medium text-[#4A2E1B]">
+          Balanced everyday heat as written—warm aromatic spices lead without overpowering the dish.
+        </p>
       </div>
 
       <div class="mt-5 rounded-2xl border border-teal-200 bg-teal-50/60 p-5">
@@ -475,14 +545,77 @@ const jsonLd: Record<string, unknown> = {
     </section>
   </main>
 
+  <!-- Pinterest / Instagram Dish Card Preview Modal -->
+  <div
+    id="dish-card-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dish-card-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs print:hidden"
+  >
+    <div class="w-full max-w-md rounded-3xl border-2 border-amber-300 bg-[#FFFBF2] p-5 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="dish-card-modal-title" class="text-lg font-extrabold text-[#23150E]">
+          Pinterest &amp; Instagram Dish Card
+        </h2>
+        <button
+          id="close-card-modal-btn"
+          type="button"
+          class="flex h-9 w-9 items-center justify-center rounded-full bg-amber-100 text-sm font-extrabold text-[#23150E] hover:bg-amber-200"
+        >
+          ✕
+        </button>
+      </div>
+      <p class="mt-1 text-xs text-[#5C3A24]">
+        Ready-to-post 1080×1350 (4:5) social card with dish visual, cook time, and heat rating.
+      </p>
+
+      <div class="mt-4 overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-inner">
+        <img
+          id="dish-card-preview"
+          alt="Generated Pinterest and Instagram dish card preview"
+          class="mx-auto max-h-[52vh] w-auto object-contain"
+        />
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <a
+          id="download-dish-card-link"
+          download={`${entry.id}-dish-card.png`}
+          class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-[#BE123C] to-[#D97706] px-4 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:opacity-95"
+        >
+          ⬇ Download PNG
+        </a>
+        <button
+          id="native-share-card-btn"
+          type="button"
+          class="hidden min-h-[44px] items-center justify-center rounded-xl border-2 border-[#0F766E] bg-teal-50 px-4 py-2.5 text-sm font-extrabold text-[#0F766E] hover:bg-teal-100"
+        >
+          Share →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const copyBtn = document.getElementById("copy-list-btn");
     const printBtn = document.getElementById("print-recipe-btn");
     const wakeBtn = document.getElementById("wake-lock-btn");
     const largeTextBtn = document.getElementById("large-text-btn");
+    const saveRecipeBtn = document.getElementById("save-recipe-btn") as HTMLButtonElement | null;
+    const shareCardBtn = document.getElementById("share-card-btn") as HTMLButtonElement | null;
+    const dishCardModal = document.getElementById("dish-card-modal");
+    const closeCardModalBtn = document.getElementById("close-card-modal-btn");
+    const dishCardPreview = document.getElementById("dish-card-preview") as HTMLImageElement | null;
+    const downloadDishCardLink = document.getElementById("download-dish-card-link") as HTMLAnchorElement | null;
+    const nativeShareCardBtn = document.getElementById("native-share-card-btn") as HTMLButtonElement | null;
+
     const recipeCard = document.getElementById("recipe-card");
     const yieldDisplay = document.getElementById("yield-display");
+    const heatMetricDisplay = document.getElementById("heat-metric-display");
+    const heatAdjusterNote = document.getElementById("heat-adjuster-note");
     const scaleBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-scale-btn]"));
+    const heatBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-heat-btn]"));
     const ingredientEls = Array.from(document.querySelectorAll<HTMLElement>("[data-ingredient-text]"));
     const prepCheckboxes = Array.from(document.querySelectorAll<HTMLInputElement>("[data-prep-checkbox]"));
     const prepProgress = document.getElementById("prep-progress");
@@ -494,12 +627,15 @@ const jsonLd: Record<string, unknown> = {
       el.dataset.baseText = el.textContent || "";
     });
 
+    let currentScale = 1;
+    let currentHeat: "mild" | "standard" | "fiery" = "standard";
+
     function formatQuantity(num: number): string {
       const rounded = Math.round(num * 100) / 100;
       return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/\.?0+$/, "");
     }
 
-    function scaleText(raw: string, multiplier: number): string {
+    function scaleLeadingNumber(raw: string, multiplier: number): string {
       if (multiplier === 1) return raw;
       return raw.replace(/^(\d+(?:\.\d+)?)(?:\s*to\s*(\d+(?:\.\d+)?))?/, (_match, n1, n2) => {
         const s1 = formatQuantity(parseFloat(n1) * multiplier);
@@ -511,28 +647,358 @@ const jsonLd: Record<string, unknown> = {
       });
     }
 
+    function transformIngredient(raw: string, scaleMult: number, heatMode: "mild" | "standard" | "fiery"): string {
+      let text = scaleLeadingNumber(raw, scaleMult);
+
+      // Pattern A: inline "+ 0.25 tsp cayenne pepper" or "+ pinch of red pepper flakes"
+      const inlineChiliRegex = /\s*\+\s*(?:(\d+(?:\.\d+)?)\s*(tsp|tbsp|pinch)\s+)?(cayenne pepper|red pepper flakes|chili powder|serrano chili|jalapeno)/i;
+      if (inlineChiliRegex.test(text)) {
+        if (heatMode === "mild") {
+          text = text.replace(inlineChiliRegex, " (cayenne/chili omitted for Mild heat)");
+        } else if (heatMode === "fiery") {
+          text = text.replace(inlineChiliRegex, (_m, qty, unit, spice) => {
+            if (qty && unit) {
+              return ` + ${formatQuantity(parseFloat(qty) * 2)} ${unit} ${spice} (doubled for Fiery)`;
+            }
+            return ` + 0.5 tsp ${spice} (Fiery boost)`;
+          });
+        }
+        return text;
+      }
+
+      // Pattern B: standalone chili ingredient line
+      const standaloneChiliRegex = /\b(cayenne|red pepper flakes|jalapeno|jalapeño|serrano|green chili|thai chili|bird's eye|habanero|chili powder)\b/i;
+      const isKashmiriOnly = /kashmiri/i.test(text) && !/cayenne/i.test(text);
+
+      if (standaloneChiliRegex.test(text) && !isKashmiriOnly) {
+        if (heatMode === "mild") {
+          return `Omit for Mild heat: ${text}`;
+        }
+        if (heatMode === "fiery") {
+          const doubled = scaleLeadingNumber(text, 2);
+          return doubled !== text ? `${doubled} (doubled for Fiery heat)` : `${text} + 0.5 tsp cayenne pepper (Fiery boost)`;
+        }
+      } else if (isKashmiriOnly) {
+        if (heatMode === "mild") {
+          return `${scaleLeadingNumber(text, 0.5)} (gentle color only)`;
+        }
+        if (heatMode === "fiery") {
+          return `${scaleLeadingNumber(text, 2)} + 0.5 tsp cayenne pepper (Fiery boost)`;
+        }
+      }
+
+      return text;
+    }
+
+    function renderIngredientsAndMeta() {
+      ingredientEls.forEach((el) => {
+        const base = el.dataset.baseText || el.textContent || "";
+        const transformed = transformIngredient(base, currentScale, currentHeat);
+        el.textContent = transformed;
+        el.setAttribute("data-raw-text", transformed);
+      });
+
+      if (yieldDisplay) {
+        const baseServings = Number(yieldDisplay.dataset.baseServings || "4");
+        yieldDisplay.textContent = `🍽 ${baseServings * currentScale} servings`;
+      }
+
+      const baseHeat = heatMetricDisplay?.dataset.baseHeat || "Mild-Medium";
+      if (heatMetricDisplay) {
+        heatMetricDisplay.textContent =
+          currentHeat === "mild"
+            ? "🌿 Mild (Custom)"
+            : currentHeat === "fiery"
+            ? "🔥 Fiery (Custom)"
+            : `🌶 ${baseHeat}`;
+      }
+
+      if (heatAdjusterNote) {
+        heatAdjusterNote.textContent =
+          currentHeat === "mild"
+            ? "Chili heat removed while keeping 100% of the warm aromatic spices (cumin, coriander, turmeric, garam masala)."
+            : currentHeat === "fiery"
+            ? "Chili heat doubled! Bloom the extra chili in hot oil for 15 seconds with the aromatics for deep warmth."
+            : "Balanced everyday heat as written—warm aromatic spices lead without overpowering the dish.";
+      }
+    }
+
     scaleBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const mult = Number(btn.dataset.scaleBtn || "1");
+        currentScale = Number(btn.dataset.scaleBtn || "1");
         scaleBtns.forEach((b) => {
           const active = b === btn;
           b.className = active
-            ? "min-h-[42px] min-w-[46px] rounded-xl bg-[#BE123C] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs"
-            : "min-h-[42px] min-w-[46px] rounded-xl border-2 border-amber-200 bg-[#FFFBF2] px-3.5 py-2 text-xs font-extrabold text-[#23150E] hover:border-[#BE123C]";
+            ? "min-h-[42px] min-w-[44px] rounded-xl bg-[#BE123C] px-3 py-2 text-xs font-extrabold text-white shadow-xs"
+            : "min-h-[42px] min-w-[44px] rounded-xl border-2 border-amber-200 bg-[#FFFBF2] px-3 py-2 text-xs font-extrabold text-[#23150E] hover:border-[#BE123C]";
         });
-
-        ingredientEls.forEach((el) => {
-          const base = el.dataset.baseText || el.textContent || "";
-          const scaled = scaleText(base, mult);
-          el.textContent = scaled;
-          el.setAttribute("data-raw-text", scaled);
-        });
-
-        if (yieldDisplay) {
-          const baseServings = Number(yieldDisplay.dataset.baseServings || "4");
-          yieldDisplay.textContent = `🍽 ${baseServings * mult} servings`;
-        }
+        renderIngredientsAndMeta();
       });
+    });
+
+    heatBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = (btn.dataset.heatBtn || "standard") as "mild" | "standard" | "fiery";
+        currentHeat = mode;
+        heatBtns.forEach((b) => {
+          const active = b === btn;
+          const activeColor = mode === "mild" ? "bg-[#0F766E]" : "bg-[#BE123C]";
+          b.className = active
+            ? `min-h-[38px] rounded-xl ${activeColor} px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition`
+            : "min-h-[38px] rounded-xl border-2 border-amber-200 bg-white px-3 py-1.5 text-xs font-extrabold text-[#23150E] transition hover:border-[#BE123C]";
+        });
+        renderIngredientsAndMeta();
+      });
+    });
+
+    // "My Recipe Box" Favorites persistence
+    const currentSlug = saveRecipeBtn?.dataset.recipeSlug || "";
+    function syncSaveButton() {
+      if (!saveRecipeBtn || !currentSlug) return;
+      const savedList: string[] = JSON.parse(localStorage.getItem("saved_recipes") || "[]");
+      const isSaved = savedList.includes(currentSlug);
+      saveRecipeBtn.setAttribute("aria-pressed", String(isSaved));
+      saveRecipeBtn.textContent = isSaved ? "❤️ Saved in Recipe Box" : "♡ Save to Recipe Box";
+      saveRecipeBtn.classList.toggle("bg-[#BE123C]", isSaved);
+      saveRecipeBtn.classList.toggle("text-white", isSaved);
+      saveRecipeBtn.classList.toggle("border-[#BE123C]", isSaved);
+      saveRecipeBtn.classList.toggle("bg-rose-50", !isSaved);
+      saveRecipeBtn.classList.toggle("text-[#BE123C]", !isSaved);
+    }
+    syncSaveButton();
+
+    saveRecipeBtn?.addEventListener("click", () => {
+      if (!currentSlug) return;
+      const savedSet = new Set<string>(JSON.parse(localStorage.getItem("saved_recipes") || "[]"));
+      if (savedSet.has(currentSlug)) savedSet.delete(currentSlug);
+      else savedSet.add(currentSlug);
+      localStorage.setItem("saved_recipes", JSON.stringify(Array.from(savedSet)));
+      syncSaveButton();
+    });
+
+    // One-Click Pinterest / Instagram Dish Card Generator (1080x1350 PNG)
+    let latestCardBlob: Blob | null = null;
+    let latestCardUrl: string | null = null;
+
+    function wrapCanvasLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number): string[] {
+      const words = text.split(/\s+/);
+      const lines: string[] = [];
+      let line = "";
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width <= maxWidth) {
+          line = test;
+        } else {
+          if (line) lines.push(line);
+          line = word;
+          if (lines.length === maxLines) break;
+        }
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      return lines;
+    }
+
+    function drawRoundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    async function generateDishCardPNG(): Promise<void> {
+      if (!shareCardBtn) return;
+      const title = shareCardBtn.dataset.cardTitle || "Indian Recipe";
+      const subtitle = shareCardBtn.dataset.cardSubtitle || "";
+      const category = (shareCardBtn.dataset.cardCategory || "Indian Cooking").toUpperCase();
+      const totalTime = shareCardBtn.dataset.cardTime || "30 mins";
+      const heat = heatMetricDisplay?.textContent?.trim() || `🌶 ${shareCardBtn.dataset.cardHeat || "Mild"}`;
+      const aroma = shareCardBtn.dataset.cardAroma || "Rich & Warm";
+      const imgSrc = shareCardBtn.dataset.cardImage || "";
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      // 1. Saffron parchment background
+      ctx.fillStyle = "#FFFBF2";
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Top tricolor gradient ribbon
+      const ribbonGrad = ctx.createLinearGradient(0, 0, 1080, 0);
+      ribbonGrad.addColorStop(0, "#BE123C");
+      ribbonGrad.addColorStop(0.5, "#D97706");
+      ribbonGrad.addColorStop(1, "#0F766E");
+      ctx.fillStyle = ribbonGrad;
+      ctx.fillRect(0, 0, 1080, 22);
+
+      // Outer decorative frame
+      ctx.strokeStyle = "#FDE68A";
+      ctx.lineWidth = 4;
+      drawRoundRect(ctx, 36, 48, 1008, 1254, 42);
+      ctx.stroke();
+
+      // 2. Dish Hero Artwork Frame (960 x 540)
+      const imgX = 60, imgY = 76, imgW = 960, imgH = 540;
+      ctx.save();
+      drawRoundRect(ctx, imgX, imgY, imgW, imgH, 32);
+      ctx.clip();
+      ctx.fillStyle = "#FDE68A";
+      ctx.fillRect(imgX, imgY, imgW, imgH);
+
+      if (imgSrc) {
+        try {
+          const heroImg = new Image();
+          heroImg.crossOrigin = "anonymous";
+          await new Promise<void>((resolve, reject) => {
+            heroImg.onload = () => resolve();
+            heroImg.onerror = () => reject();
+            heroImg.src = imgSrc;
+          });
+          ctx.drawImage(heroImg, imgX, imgY, imgW, imgH);
+        } catch {}
+      }
+      ctx.restore();
+
+      // 3. Category Pill
+      ctx.font = "800 24px Futura, Jost, sans-serif";
+      const catW = ctx.measureText(category).width + 52;
+      ctx.fillStyle = "#FFE4E6";
+      drawRoundRect(ctx, 64, 654, catW, 50, 25);
+      ctx.fill();
+      ctx.fillStyle = "#BE123C";
+      ctx.fillText(category, 90, 687);
+
+      // 4. Recipe Title
+      ctx.fillStyle = "#23150E";
+      ctx.font = "800 54px Futura, Jost, sans-serif";
+      const titleLines = wrapCanvasLines(ctx, title, 952, 3);
+      let cursorY = 770;
+      for (const line of titleLines) {
+        ctx.fillText(line, 64, cursorY);
+        cursorY += 66;
+      }
+
+      // 5. Subtitle
+      ctx.fillStyle = "#5C3A24";
+      ctx.font = "500 30px Futura, Jost, sans-serif";
+      const subLines = wrapCanvasLines(ctx, subtitle, 952, 2);
+      cursorY += 10;
+      for (const line of subLines) {
+        ctx.fillText(line, 64, cursorY);
+        cursorY += 42;
+      }
+
+      // 6. Three Metric Pills
+      const pills = [
+        { label: "TIME", value: `⏱ ${totalTime}`, bg: "#CCFBF1", fg: "#0F766E" },
+        { label: "CHILI HEAT", value: heat, bg: "#FFE4E6", fg: "#BE123C" },
+        { label: "AROMA", value: `✨ ${aroma}`, bg: "#FEF3C7", fg: "#9A3412" },
+      ];
+      const pillY = 1070;
+      const pillW = 304;
+      pills.forEach((p, idx) => {
+        const px = 64 + idx * 324;
+        ctx.fillStyle = p.bg;
+        drawRoundRect(ctx, px, pillY, pillW, 108, 22);
+        ctx.fill();
+        ctx.fillStyle = p.fg;
+        ctx.font = "800 20px Futura, Jost, sans-serif";
+        ctx.fillText(p.label, px + 22, pillY + 38);
+        ctx.font = "800 26px Futura, Jost, sans-serif";
+        ctx.fillText(p.value.slice(0, 18), px + 22, pillY + 78);
+      });
+
+      // 7. Brand Footer Bar
+      ctx.strokeStyle = "#FDE68A";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(64, 1212);
+      ctx.lineTo(1016, 1212);
+      ctx.stroke();
+
+      // Spice bowl mini badge
+      ctx.fillStyle = "#92400E";
+      drawRoundRect(ctx, 64, 1230, 48, 48, 12);
+      ctx.fill();
+      ctx.fillStyle = "#FEF3C7";
+      ctx.beginPath();
+      ctx.arc(88, 1255, 14, 0, Math.PI);
+      ctx.fill();
+
+      ctx.fillStyle = "#23150E";
+      ctx.font = "800 28px Futura, Jost, sans-serif";
+      ctx.fillText("Approachable Indian Cooking", 126, 1263);
+
+      ctx.fillStyle = "#9A3412";
+      ctx.font = "700 24px Futura, Jost, sans-serif";
+      const domainLabel = window.location.host || "indian-recipes";
+      const dWidth = ctx.measureText(domainLabel).width;
+      ctx.fillText(domainLabel, 1016 - dWidth, 1263);
+
+      await new Promise<void>((resolve) => {
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            resolve();
+            return;
+          }
+          if (latestCardUrl) URL.revokeObjectURL(latestCardUrl);
+          latestCardBlob = blob;
+          latestCardUrl = URL.createObjectURL(blob);
+          if (dishCardPreview) dishCardPreview.src = latestCardUrl;
+          if (downloadDishCardLink) downloadDishCardLink.href = latestCardUrl;
+
+          const file = new File([blob], `${shareCardBtn.dataset.cardSlug || "recipe"}-dish-card.png`, {
+            type: "image/png",
+          });
+          if (nativeShareCardBtn && navigator.canShare && navigator.canShare({ files: [file] })) {
+            nativeShareCardBtn.classList.remove("hidden");
+            nativeShareCardBtn.classList.add("inline-flex");
+          }
+          resolve();
+        }, "image/png");
+      });
+    }
+
+    shareCardBtn?.addEventListener("click", async () => {
+      const orig = shareCardBtn.textContent;
+      shareCardBtn.textContent = "Creating Card...";
+      await generateDishCardPNG();
+      shareCardBtn.textContent = orig;
+      if (dishCardModal) {
+        dishCardModal.classList.remove("hidden");
+        dishCardModal.classList.add("flex");
+      }
+    });
+
+    closeCardModalBtn?.addEventListener("click", () => {
+      dishCardModal?.classList.add("hidden");
+      dishCardModal?.classList.remove("flex");
+    });
+
+    dishCardModal?.addEventListener("click", (e) => {
+      if (e.target === dishCardModal) {
+        dishCardModal.classList.add("hidden");
+        dishCardModal.classList.remove("flex");
+      }
+    });
+
+    nativeShareCardBtn?.addEventListener("click", async () => {
+      if (!latestCardBlob || !shareCardBtn) return;
+      const file = new File([latestCardBlob], `${shareCardBtn.dataset.cardSlug || "recipe"}-dish-card.png`, {
+        type: "image/png",
+      });
+      try {
+        await navigator.share({
+          title: shareCardBtn.dataset.cardTitle || "Indian Recipe",
+          text: shareCardBtn.dataset.cardSubtitle || "",
+          files: [file],
+        });
+      } catch {}
     });
 
     // Ingredient strike-through & prep progress counter
@@ -633,6 +1099,7 @@ const jsonLd: Record<string, unknown> = {
 
     copyBtn?.addEventListener("click", async () => {
       const title = recipeCard?.dataset.recipeTitle || "Indian Recipe";
+      const heatLabel = currentHeat === "mild" ? "Mild" : currentHeat === "fiery" ? "Fiery" : "Standard";
       const essentials = Array.from(document.querySelectorAll("[data-grocery-item]"))
         .map((el) => `- ${el.textContent?.trim()}`)
         .join("\n");
@@ -640,7 +1107,7 @@ const jsonLd: Record<string, unknown> = {
         .map((el) => `- ${el.textContent?.trim()} (optional)`)
         .join("\n");
 
-      const text = `${title} — Grocery List\n\nSupermarket Essentials:\n${essentials}\n\nOptional Authentic Upgrades:\n${upgrades}`;
+      const text = `${title} (${currentScale}x Servings, ${heatLabel} Heat) — Grocery List\n\nSupermarket Essentials:\n${essentials}\n\nOptional Authentic Upgrades:\n${upgrades}`;
 
       try {
         await navigator.clipboard.writeText(text);
