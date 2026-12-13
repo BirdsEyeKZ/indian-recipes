@@ -12,6 +12,11 @@ interface CfRequest extends Request {
 
 export default {
   async fetch(request: CfRequest, env: Env): Promise<Response> {
+    const reqUrl = new URL(request.url);
+    if (reqUrl.hostname === "www.masalamood.com") {
+      reqUrl.hostname = "masalamood.com";
+      return Response.redirect(reqUrl.toString(), 301);
+    }
     const url = new URL(request.url);
 
     if (url.pathname === "/api/geo") {
