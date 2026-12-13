@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Masala Mood — Adaptive Hero, 5-Star Ratings, Visitor Counter & Dark Mode
+   Masala Mood — Complete Roasted Clove Dark Mode, Adaptive Hero & Mobile UX (v4)
    ========================================================================== */
 
 :root {
@@ -46,10 +46,10 @@ html {
 
 body {
   overflow-x: hidden;
-  transition: background-color 0.22s ease, color 0.22s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Fix: Never pin the hero banner while scrolling */
+/* Keep hero banner scrollable */
 header,
 [class*="hero"] {
   position: static !important;
@@ -67,7 +67,8 @@ header nav {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-left: 12px;
+  margin-left: auto;
+  padding-left: 12px;
   flex-shrink: 0;
 }
 
@@ -218,7 +219,7 @@ header nav {
 }
 
 /* --------------------------------------------------------------------------
-   Smart 2-Column Hero Layout (First-Time Mood Launcher + Repeat-User Resume)
+   Smart 2-Column Hero Layout + Visitor Pill
    -------------------------------------------------------------------------- */
 .mm-hero-split {
   display: grid !important;
@@ -258,13 +259,12 @@ header nav {
 }
 
 .mm-hero-sidecard {
-  background: rgba(20, 14, 11, 0.26);
-  border: 1px solid rgba(255, 251, 235, 0.22);
+  background: rgba(20, 14, 11, 0.26) !important;
+  border: 1px solid rgba(255, 251, 235, 0.22) !important;
   border-radius: 18px;
   padding: 18px;
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: #fffbeb;
+  color: #fffbeb !important;
 }
 
 .mm-sidecard-head {
@@ -291,16 +291,12 @@ header nav {
   padding: 3px 9px;
   cursor: pointer;
 }
-.mm-sidecard-switch:hover {
-  background: rgba(255, 255, 255, 0.2) !important;
-}
 
 .mm-mood-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
-
 .mm-mood-tile {
   display: flex;
   flex-direction: column;
@@ -313,7 +309,7 @@ header nav {
   border: 1px solid rgba(255, 251, 235, 0.2) !important;
   color: #fffbeb !important;
   cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 .mm-mood-tile:hover {
   background: rgba(251, 191, 36, 0.24) !important;
@@ -346,11 +342,6 @@ header nav {
   background: rgba(255, 251, 235, 0.14);
   border: 1px solid rgba(251, 191, 36, 0.38);
   color: #fffbeb !important;
-  transition: background-color 0.15s ease, transform 0.15s ease;
-}
-.mm-repeat-resume:hover {
-  background: rgba(251, 191, 36, 0.24);
-  transform: translateY(-1px);
 }
 .mm-repeat-resume small {
   display: block;
@@ -379,7 +370,7 @@ header nav {
 }
 
 /* --------------------------------------------------------------------------
-   5-Star Recipe Card Badge & Interactive Recipe Page Rating Widget
+   5-Star Ratings
    -------------------------------------------------------------------------- */
 .mm-card-stars {
   display: inline-flex;
@@ -394,13 +385,12 @@ header nav {
   border-radius: 9999px;
 }
 :root.dark:root .mm-card-stars {
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.12);
-  border-color: rgba(251, 191, 36, 0.3);
+  color: #fbbf24 !important;
+  background: rgba(251, 191, 36, 0.12) !important;
+  border-color: rgba(251, 191, 36, 0.3) !important;
 }
 .mm-card-stars .mm-star-glyph {
-  color: #f59e0b;
-  letter-spacing: 0.5px;
+  color: #f59e0b !important;
 }
 
 .mm-rating-bar {
@@ -428,35 +418,28 @@ header nav {
   line-height: 1;
   color: #d6c7b2 !important;
   cursor: pointer;
-  transition: transform 0.12s ease, color 0.12s ease;
 }
 .mm-star-btn.is-active,
 .mm-star-btn:hover {
   color: #f59e0b !important;
   transform: scale(1.15);
 }
-.mm-rating-summary {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--mm-text);
-}
-.mm-rating-note {
-  font-size: 0.8rem;
-  color: var(--mm-text-muted);
-}
 
 /* --------------------------------------------------------------------------
-   High-Specificity Dark Mode Surfaces
+   Comprehensive Dark Mode Overrides (Overrides background shorthand & scoped CSS)
    -------------------------------------------------------------------------- */
 @media screen {
   :root.dark:root,
-  :root.dark:root body {
+  :root.dark:root body,
+  :root.dark:root main {
+    background: var(--mm-bg) !important;
     background-color: var(--mm-bg) !important;
     color: var(--mm-text) !important;
   }
 
+  /* Top Header */
   :root.dark:root header {
-    background-color: rgba(19, 16, 14, 0.92) !important;
+    background: rgba(19, 16, 14, 0.94) !important;
     border-bottom: 1px solid var(--mm-border) !important;
   }
   :root.dark:root header a[href="/"],
@@ -466,16 +449,18 @@ header nav {
   :root.dark:root header a[href="/"] span:last-of-type {
     color: #f59e0b !important;
   }
-  :root.dark:root header nav a:not(.mm-nav-ig) {
+  :root.dark:root header a:not([href="/"]):not(.mm-nav-ig) {
     color: #ebe3d7 !important;
   }
-  :root.dark:root header nav a:not(.mm-nav-ig):hover {
+  :root.dark:root header a:not([href="/"]):not(.mm-nav-ig):hover {
     color: #fbbf24 !important;
   }
 
+  /* Footer */
   :root.dark:root footer,
-  :root.dark:root footer > div {
-    background-color: #0e0b0a !important;
+  :root.dark:root footer > div,
+  :root.dark:root footer section {
+    background: #0e0b0a !important;
     border-color: var(--mm-border) !important;
     color: var(--mm-text-muted) !important;
   }
@@ -486,6 +471,7 @@ header nav {
   :root.dark:root footer a[href="/"] span:last-of-type {
     color: #f59e0b !important;
   }
+  :root.dark:root footer h1,
   :root.dark:root footer h2,
   :root.dark:root footer h3,
   :root.dark:root footer h4,
@@ -499,58 +485,94 @@ header nav {
     color: #c9bfb3 !important;
   }
 
+  /* All Page Sections, Recipe Cards, Pantry/Cheat-Sheet Boxes & Tables */
   :root.dark:root :is(
+    section,
     article,
     aside,
+    table,
+    thead,
+    tbody,
+    tr,
+    th,
+    td,
+    details,
+    blockquote,
+    pre,
     [class*="card"],
     [class*="panel"],
     [class*="filter"],
     [class*="search"],
     [class*="box"],
+    [class*="step"],
+    [class*="ingredient"],
+    [class*="spice"],
+    [class*="guide"],
+    [class*="banner"],
     .bg-white,
     .bg-stone-50,
     .bg-stone-100,
     .bg-amber-50
-  ):not([class*="gradient"]):not([style*="gradient"]):not([class*="hero"]):not(.mm-hero-sidecard) {
+  ):not([class*="hero"]):not([class*="gradient"]):not([style*="gradient"]):not(.mm-hero-sidecard) {
+    background: var(--mm-surface) !important;
     background-color: var(--mm-surface) !important;
     border-color: var(--mm-border) !important;
     color: var(--mm-text) !important;
   }
 
-  :root.dark:root :is(h1, h2, h3, h4, h5, h6, strong, b):not([class*="hero"] *) {
-    color: var(--mm-text) !important;
-  }
-  :root.dark:root :is(p, li, label, td, th, dd, dt):not([class*="hero"] *) {
-    color: var(--mm-text-muted) !important;
+  /* Preserve recipe card illustrated SVG/image headers */
+  :root.dark:root article > a > div:first-child,
+  :root.dark:root article [class*="art"],
+  :root.dark:root article [class*="thumb"],
+  :root.dark:root article [class*="cover"],
+  :root.dark:root article [class*="visual"] {
+    background: transparent !important;
   }
 
+  /* Universal Text Contrast inside Main & Articles (excluding Hero) */
+  :root.dark:root main :is(h1, h2, h3, h4, h5, h6, strong, b, summary):not([class*="hero"] *) {
+    color: var(--mm-text) !important;
+  }
+  :root.dark:root main :is(p, li, label, td, th, dd, dt, span, small):not([class*="hero"] *):not(.mm-star-glyph):not(.mm-card-stars) {
+    color: var(--mm-text-muted) !important;
+  }
+  :root.dark:root main a:not([class*="hero"] *):not([class*="btn"]):not([class*="button"]) {
+    color: #fbbf24 !important;
+  }
+
+  /* Interactive Buttons & Dietary Filter Pills */
   :root.dark:root :is(
     button,
     [class*="pill"],
     [class*="chip"],
     [class*="tag"]
   ):not(.mm-theme-switch):not(.mm-burger-btn):not(.mm-star-btn):not(.mm-mood-tile):not(.mm-sidecard-switch):not([class*="hero"] *):not([aria-pressed="true"]):not(.active) {
-    background-color: var(--mm-surface-elevated) !important;
+    background: var(--mm-surface-elevated) !important;
     color: var(--mm-text) !important;
     border-color: var(--mm-border) !important;
   }
   :root.dark:root :is(button[aria-pressed="true"], button.active, [class*="pill"].active) {
-    background-color: #fbbf24 !important;
+    background: #fbbf24 !important;
     color: #13100e !important;
     border-color: #fbbf24 !important;
   }
 
+  /* Inputs & Dropdowns */
   :root.dark:root input,
   :root.dark:root select,
   :root.dark:root textarea {
-    background-color: var(--mm-surface-elevated) !important;
+    background: var(--mm-surface-elevated) !important;
     color: var(--mm-text) !important;
     border-color: var(--mm-border) !important;
+  }
+  :root.dark:root input::placeholder,
+  :root.dark:root textarea::placeholder {
+    color: #9c8f82 !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   Responsive Phone Experience (<= 860px)
+   Responsive Phone Experience
    -------------------------------------------------------------------------- */
 @media (max-width: 860px) {
   .mm-hero-split {
@@ -581,14 +603,5 @@ header nav {
   textarea {
     font-size: 16px !important;
     min-height: 44px;
-  }
-
-  [class*="hero"] {
-    padding: 22px 18px !important;
-    border-radius: 20px !important;
-  }
-  [class*="hero"] h1 {
-    font-size: clamp(1.55rem, 6.4vw, 2.1rem) !important;
-    line-height: 1.18 !important;
   }
 }
