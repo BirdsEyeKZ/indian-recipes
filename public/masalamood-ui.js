@@ -692,3 +692,134 @@
     });
   }
 })();
+
+/* === v19 Single-Recipe Micro-Animations Demo (/recipes/aloo-matar/) === */
+(() => {
+  const DEMO_SLUG = "/recipes/aloo-matar";
+  const normPath = window.location.pathname.replace(/\/$/, "");
+  if (normPath !== DEMO_SLUG) return;
+
+  function formatSeconds(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
+  function initSingleRecipeDemo() {
+    if (document.querySelector(".mm-demo-progress-wrap")) return;
+
+    // 1. Sticky top cooking progress bar
+    const barWrap = document.createElement("div");
+    barWrap.className = "mm-demo-progress-wrap";
+    barWrap.innerHTML = '<div class="mm-demo-progress-bar"></div>';
+    document.body.appendChild(barWrap);
+    const barEl = barWrap.firstElementChild;
+
+    // 2. Rising steam wisps + floating spice motes over the dish illustration
+    const heroImg = document.querySelector('main img[src*="aloo-matar"], main svg');
+    const heroBox = heroImg ? heroImg.parentElement : null;
+    if (heroBox) {
+      if (window.getComputedStyle(heroBox).position === "static") {
+        heroBox.style.position = "relative";
+      }
+      const steamLayer = document.createElement("div");
+      steamLayer.className = "mm-demo-steam-layer";
+      steamLayer.innerHTML = [
+        '<svg viewBox="0 0 140 90" aria-hidden="true">',
+        '  <path class="mm-steam-wisp" d="M45 75 C38 58, 52 44, 44 24" />',
+        '  <path class="mm-steam-wisp" d="M70 78 C63 58, 77 42, 69 20" />',
+        '  <path class="mm-steam-wisp" d="M95 75 C88 58, 102 44, 94 24" />',
+        '</svg>',
+        '<span class="mm-spice-mote" style="left:43%;top:48%;--dx:-10px;animation-delay:0.4s;"></span>',
+        '<span class="mm-spice-mote" style="left:51%;top:45%;--dx:12px;animation-delay:1.5s;background:#f97316;"></span>',
+        '<span class="mm-spice-mote" style="left:57%;top:50%;--dx:-6px;animation-delay:2.4s;background:#84cc16;"></span>'
+      ].join("");
+      heroBox.appendChild(steamLayer);
+    }
+
+    // 3. Interactive inline countdown timers inside step paragraphs
+    const stepParas = document.querySelectorAll("main p, main li");
+    stepParas.forEach((p) => {
+      if (p.closest("header, footer, nav, .mm-reviews-section")) return;
+      if (!/\b\d+\s*minutes?\b/i.test(p.textContent || "")) return;
+
+      p.innerHTML = p.innerHTML.replace(/\b(\d+)\s*(minutes?)\b/gi, (match, mins) => {
+        const totalSec = parseInt(mins, 10) * 60;
+        return (
+          '<button type="button" class="mm-inline-timer" data-seconds="' +
+          totalSec +
+          '" title="Click to start/pause step timer">⏱ ' +
+          mins +
+          ":00</button>"
+        );
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mm-inline-timer");
+      if (!btn) return;
+      e.stopPropagation();
+
+      if (btn._interval) {
+        clearInterval(btn._interval);
+        btn._interval = null;
+        btn.classList.remove("is-running");
+        return;
+      }
+
+      let remaining = parseInt(btn.dataset.remaining || btn.dataset.seconds || "60", 10);
+      if (remaining <= 0) {
+        remaining = parseInt(btn.dataset.seconds || "60", 10);
+        btn.classList.remove("is-done");
+      }
+
+      btn.classList.add("is-running");
+      btn.textContent = "⏸ " + formatSeconds(remaining);
+
+      btn._interval = setInterval(() => {
+        remaining -= 1;
+        btn.dataset.remaining = String(remaining);
+        if (remaining <= 0) {
+          clearInterval(btn._interval);
+          btn._interval = null;
+          btn.classList.remove("is-running");
+          btn.classList.add("is-done");
+          btn.textContent = "✓ Done!";
+        } else {
+          btn.textContent = "⏸ " + formatSeconds(remaining);
+        }
+      }, 1000);
+    });
+
+    // 4. Update top progress bar & trigger spring burst when steps are toggled
+    function updateProgress(triggerCard) {
+      const stepBtns = Array.from(document.querySelectorAll("main button")).filter((b) =>
+        /mark done|done|completed/i.test(b.textContent || "")
+      );
+      if (stepBtns.length > 0) {
+        const doneCount = stepBtns.filter((b) =>
+          /completed|✓/i.test(b.textContent || "") || b.getAttribute("aria-pressed") === "true"
+        ).length;
+        barEl.style.width = Math.round((doneCount / stepBtns.length) * 100) + "%";
+      }
+      if (triggerCard) {
+        triggerCard.classList.remove("mm-step-burst");
+        void triggerCard.offsetWidth;
+        triggerCard.classList.add("mm-step-burst");
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const stepCard = e.target.closest('[class*="step"]');
+      if (stepCard && !e.target.closest(".mm-inline-timer")) {
+        setTimeout(() => updateProgress(stepCard), 30);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSingleRecipeDemo);
+  } else {
+    initSingleRecipeDemo();
+  }
+})();
