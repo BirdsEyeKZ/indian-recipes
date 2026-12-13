@@ -740,3 +740,64 @@ a.mm-card-stars:hover {
     color: #ede8e0 !important;
   }
 }
+
+
+/* === v12 Complete Dark Mode Surface, Related Recipe Card & CTA Button Polish === */
+@media screen {
+  /* Any light container/box anywhere on the page (including recipe header & async Store Finder) */
+  html.dark:root [data-mm-dark-surface="true"],
+  html[data-theme="dark"]:root [data-mm-dark-surface="true"] {
+    background-color: #1d1a17 !important;
+    background-image: none !important;
+    border-color: #362f29 !important;
+    color: #ede8e0 !important;
+  }
+
+  /* Any light pill, badge, disclosure bar, or Supermarket tag */
+  html.dark:root [data-mm-dark-pill="true"],
+  html[data-theme="dark"]:root [data-mm-dark-pill="true"] {
+    background-color: #28231e !important;
+    background-image: none !important;
+    border-color: #3f3730 !important;
+    color: #ede8e0 !important;
+  }
+
+  html.dark:root [data-mm-dark-pill="true"] :is(span, strong, b, p, a, small, svg),
+  html[data-theme="dark"]:root [data-mm-dark-pill="true"] :is(span, strong, b, p, a, small, svg) {
+    color: #ede8e0 !important;
+  }
+
+  /* Related recipe cards ("More in Weeknight 30-Minute Meals") */
+  html.dark:root main a[href*="/recipes/"]:has(h2, h3, h4, svg, img),
+  html[data-theme="dark"]:root main a[href*="/recipes/"]:has(h2, h3, h4, svg, img) {
+    background-color: #1d1a17 !important;
+    border-color: #362f29 !important;
+    color: #ede8e0 !important;
+  }
+
+  html.dark:root main a[href*="/recipes/"] > div:first-child,
+  html[data-theme="dark"]:root main a[href*="/recipes/"] > div:first-child {
+    background-color: transparent !important;
+  }
+
+  html.dark:root main a[href*="/recipes/"] :is(h2, h3, h4),
+  html[data-theme="dark"]:root main a[href*="/recipes/"] :is(h2, h3, h4) {
+    color: #ede8e0 !important;
+  }
+
+  html.dark:root main a[href*="/recipes/"] :is(p, span, small),
+  html[data-theme="dark"]:root main a[href*="/recipes/"] :is(p, span, small) {
+    color: #c8c0b4 !important;
+  }
+
+  /* Preserve crisp contrast on colored CTA buttons (e.g., crimson "Explore ->" & saffron buttons) */
+  html.dark:root [data-mm-cta-btn="light-text"],
+  html[data-theme="dark"]:root [data-mm-cta-btn="light-text"] {
+    color: #fffbeb !important;
+  }
+
+  html.dark:root [data-mm-cta-btn="dark-text"],
+  html[data-theme="dark"]:root [data-mm-cta-btn="dark-text"] {
+    color: #181410 !important;
+  }
+}

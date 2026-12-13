@@ -445,28 +445,57 @@
     });
   }
 
-  function polishDarkModePills() {
-    const main = document.querySelector("main");
-    if (!main) return;
-    const isDark = document.documentElement.classList.contains("dark");
-    if (!isDark) return;
+  let darkPolishTimer = null;
 
-    const nodes = main.querySelectorAll("div, p, span, aside, small, li");
+  function polishDarkModeSurfaces() {
+    if (!document.documentElement.classList.contains("dark")) return;
+    const siteHeader = getSiteHeader();
+
+    const nodes = document.body.querySelectorAll("div, section, article, aside, p, span, a, li, small, blockquote, table, tr, td, th");
     for (const el of nodes) {
-      if (el.closest(".mm-hero-banner, [class*='hero'], .mm-rating-bar, .mm-reviews-section, svg")) continue;
-      if (el.dataset.mmDarkPill === "true") continue;
-      const bg = window.getComputedStyle(el).backgroundColor;
+      if (siteHeader && siteHeader.contains(el)) continue;
+      if (el.closest(".mm-hero-banner, [class*='hero'], .mm-rating-bar, .mm-reviews-section, .mm-mobile-drawer, svg")) continue;
+
+      const style = window.getComputedStyle(el);
+      const bg = style.backgroundColor;
       const m = bg && bg.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
       if (!m) continue;
+
       const alpha = m[4] !== undefined ? parseFloat(m[4]) : 1;
       if (alpha < 0.25) continue;
+
       const r = parseInt(m[1], 10);
       const g = parseInt(m[2], 10);
       const b = parseInt(m[3], 10);
-      if (r > 175 && g > 165 && b > 145) {
-        el.dataset.mmDarkPill = "true";
+      const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+
+      // Protect colored CTA buttons (like crimson "Explore ->" or saffron buttons)
+      if (el.tagName === "A") {
+        if (luminance > 170) {
+          el.dataset.mmCtaBtn = "dark-text";
+          continue;
+        } else if (r > 120 && g < 80) {
+          el.dataset.mmCtaBtn = "light-text";
+          continue;
+        }
+      }
+
+      // Convert any leftover light-beige / white surface or pill into elevated dark charcoal
+      if (luminance > 155) {
+        const isSmallInline = el.offsetHeight > 0 && el.offsetHeight <= 46 && el.offsetWidth <= 420;
+        if (isSmallInline) {
+          el.dataset.mmDarkPill = "true";
+        } else {
+          el.dataset.mmDarkSurface = "true";
+        }
       }
     }
+  }
+
+  function scheduleDarkPolish() {
+    if (!document.documentElement.classList.contains("dark")) return;
+    clearTimeout(darkPolishTimer);
+    darkPolishTimer = setTimeout(polishDarkModeSurfaces, 80);
   }
 
   function boot() {
@@ -476,7 +505,7 @@
     addVisitorBadge();
     addCardStarRatings();
     addRecipeDetailRatingAndComments();
-    polishDarkModePills();
+    polishDarkModeSurfaces();
   }
 
   initTheme();
@@ -504,7 +533,7 @@
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-theme-toggle]")) {
       window.__mmToggleTheme();
-      setTimeout(polishDarkModePills, 20);
+      scheduleDarkPolish();
       return;
     }
     if (e.target.closest("[data-mobile-menu-toggle]")) {
@@ -518,4 +547,10 @@
       }
     }
   });
+  if (typeof MutationObserver !== "undefined") {
+    const mo = new MutationObserver(() => scheduleDarkPolish());
+    document.addEventListener("DOMContentLoaded", () => {
+      if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+    });
+  }
 })();
