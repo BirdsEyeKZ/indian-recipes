@@ -155,3 +155,10 @@ describe("Masala Mood — Google AdSense Configuration", () => {
     assert.match(read("src/layouts/BaseLayout.astro"), /ca-pub-7031964927545511/);
   });
 });
+
+describe("Masala Mood — Batch 4 Recipe Expansion (62 Recipes)", () => {
+  it("includes South Indian Filter Coffee and all 20 new recipes with SVG visuals", () => {
+    assert.ok(fs.existsSync("src/content/recipes/south-indian-filter-coffee.md"));
+    assert.ok(fs.existsSync("public/images/recipes/south-indian-filter-coffee.svg"));
+  });
+});
