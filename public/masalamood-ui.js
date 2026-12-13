@@ -1,7 +1,17 @@
 (function () {
   const BASE_VISITORS = 1248;
+  let observer = null;
 
-  // Deterministic initial social proof per recipe slug (overridden immediately by user's own ratings)
+  function normalizeSlug(raw) {
+    if (!raw) return "";
+    const cleaned = raw.split(/[?#]/)[0].replace(//$/, "");
+    const lastSegment = cleaned.includes("/") ? cleaned.split("/").filter(Boolean).pop() : cleaned;
+    return (lastSegment || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
   function getSeedRating(slug) {
     let hash = 0;
     for (let i = 0; i < slug.length; i++) {
@@ -42,7 +52,6 @@
     return getRecipeStats(slug);
   }
 
-  // Track unique kitchen visits & repeat-user state (Adblock-safe first-party counter)
   function trackVisitor() {
     let visits = parseInt(localStorage.getItem("mm-visit-count") || "0", 10);
     if (!sessionStorage.getItem("mm-session-counted")) {
@@ -69,7 +78,6 @@
     syncThemeUI(isDark);
   }
 
-  // Apply quick mood filter on homepage
   function applyQuickMood(moodQuery, label) {
     const searchInput = document.querySelector('input[type="search"], input[placeholder*="paneer"], input[placeholder*="Search"]');
     const pills = Array.from(document.querySelectorAll("button, [role='button']"));
@@ -88,16 +96,31 @@
     }
   }
 
-  // Upgrade Hero Banner into Smart 2-Column Adaptive Panel + Visitor Pill
+  function findOuterHeroCard(h1) {
+    let el = h1.parentElement;
+    while (el && el !== document.body) {
+      const cls = (el.className || "").toString();
+      const style = el.getAttribute("style") || "";
+      if (
+        el.tagName === "SECTION" ||
+        /hero|gradient|banner/i.test(cls) ||
+        /gradient/i.test(style)
+      ) {
+        return el;
+      }
+      el = el.parentElement;
+    }
+    return h1.parentElement;
+  }
+
   function enhanceHeroBanner(visitorState) {
     const h1 = document.querySelector("h1");
-    if (!h1 || !h1.textContent.includes("Rich Indian Flavors")) return;
+    if (!h1 || !/Rich Indian Flavors|Masala Mood/i.test(h1.textContent)) return;
 
-    const heroCard = h1.closest("section, div[class*='rounded'], div");
-    if (!heroCard || heroCard.dataset.mmEnhanced) return;
+    const heroCard = findOuterHeroCard(h1);
+    if (!heroCard || heroCard.dataset.mmEnhanced === "true") return;
     heroCard.dataset.mmEnhanced = "true";
 
-    // Wrap existing left content cleanly so we can mount the adaptive right card
     const leftCol = document.createElement("div");
     leftCol.className = "mm-hero-left";
     while (heroCard.firstChild) {
@@ -106,18 +129,23 @@
     heroCard.classList.add("mm-hero-split");
     heroCard.appendChild(leftCol);
 
-    // Add live Visitor Counter pill beside the eyebrow badge
-    const eyebrow = leftCol.firstElementChild;
-    if (eyebrow) {
+    // Mount live Visitor Counter pill inline with the eyebrow badge right above <h1>
+    const eyebrow = h1.previousElementSibling;
+    const visitorPill = document.createElement("span");
+    visitorPill.className = "mm-visitor-pill";
+    visitorPill.innerHTML =
+      '<span class="mm-visitor-dot"></span><span>' +
+      visitorState.displayVisitors.toLocaleString() +
+      " cooks visited</span>";
+
+    if (eyebrow && eyebrow.parentNode) {
       const metaRow = document.createElement("div");
       metaRow.className = "mm-hero-meta-row";
       eyebrow.parentNode.insertBefore(metaRow, eyebrow);
       metaRow.appendChild(eyebrow);
-
-      const visitorPill = document.createElement("span");
-      visitorPill.className = "mm-visitor-pill";
-      visitorPill.innerHTML = '<span class="mm-visitor-dot"></span><span>' + visitorState.displayVisitors.toLocaleString() + ' cooks visited</span>';
       metaRow.appendChild(visitorPill);
+    } else if (h1.parentNode) {
+      h1.parentNode.insertBefore(visitorPill, h1);
     }
 
     // Build Adaptive Right Sidecard (First-Time Mood Picker vs. Repeat-Visitor Kitchen Hub)
@@ -134,7 +162,8 @@
 
     function renderSideCard(mode) {
       if (mode === "repeat") {
-        const resumeHref = lastRecipe?.href || "/recipes/chana-masala";
+        const firstRecipeLink = document.querySelector('a[href*="/recipe"]');
+        const resumeHref = lastRecipe?.href || firstRecipeLink?.getAttribute("href") || "/recipes/chana-masala";
         const resumeTitle = lastRecipe?.title || "Weeknight Chana Masala";
         sideCard.innerHTML =
           '<div class="mm-sidecard-head">' +
@@ -184,48 +213,56 @@
     });
   }
 
-  // Inject 5-Star Rating Badges on all Recipe Cards
   function enhanceRecipeCards() {
-    const cardLinks = Array.from(document.querySelectorAll('a[href*="/recipes/"]'));
-    const processedCards = new Set();
+    const candidates = new Set([
+      ...document.querySelectorAll("article"),
+      ...document.querySelectorAll('[class*="recipe-card"], [class*="dish-card"]'),
+      ...Array.from(document.querySelectorAll('a[href*="/recipe"], a[href*="/dish"]')).map(
+        (a) => a.closest("article, li, [class*='card']") || a
+      )
+    ]);
 
-    for (const link of cardLinks) {
-      if (link.closest("header, nav, footer")) continue;
-      const href = link.getAttribute("href") || "";
-      const slugMatch = href.match(//recipes/([^/?#]+)/);
-      if (!slugMatch) continue;
+    for (const card of candidates) {
+      if (!card || card.closest("header, nav, footer")) continue;
+      if (card.querySelector(".mm-card-stars")) continue;
 
-      const slug = slugMatch[1];
-      const card = link.closest("article") || link;
-      if (processedCards.has(card) || card.querySelector(".mm-card-stars")) continue;
-      processedCards.add(card);
+      const link = card.matches("a") ? card : card.querySelector("a[href]");
+      const heading = card.querySelector("h2, h3, h4");
+      const slug = normalizeSlug((link && link.getAttribute("href")) || (heading && heading.textContent) || "");
+      if (!slug) continue;
 
       const stats = getRecipeStats(slug);
       const badge = document.createElement("span");
       badge.className = "mm-card-stars";
       badge.title = "Rated " + stats.avg + " out of 5 (" + stats.count + " ratings)";
-      badge.innerHTML = '<span class="mm-star-glyph">★</span> ' + stats.avg + ' <span style="opacity:0.75;font-weight:500;">(' + stats.count + ')</span>';
+      badge.innerHTML =
+        '<span class="mm-star-glyph">★</span> ' +
+        stats.avg +
+        ' <span style="opacity:0.75;font-weight:500;">(' +
+        stats.count +
+        ")</span>";
 
-      // Place cleanly beside "Cook ->" or at bottom of card content
-      const cookEl = Array.from(card.querySelectorAll("span, a, div")).find((el) => /^Cooks*→?$/.test(el.textContent.trim()));
+      const cookEl = Array.from(card.querySelectorAll("span, a, div, p")).find((el) =>
+        /^Cooks*→?$/i.test(el.textContent.trim())
+      );
       if (cookEl && cookEl.parentElement) {
         cookEl.parentElement.insertBefore(badge, cookEl);
+      } else if (heading) {
+        heading.insertAdjacentElement("afterend", badge);
       } else {
         card.appendChild(badge);
       }
     }
   }
 
-  // Inject Interactive 5-Star Rating Widget on Individual Recipe Pages
   function enhanceRecipeDetailPage() {
-    const pathMatch = window.location.pathname.match(//recipes/([^/?#]+)/);
+    const pathMatch = window.location.pathname.match(//(?:recipes?|dishes?)/([^/?#]+)/);
     if (!pathMatch) return;
 
-    const slug = pathMatch[1];
-    const h1 = document.querySelector("h1");
-    if (!h1 || document.querySelector(".mm-rating-bar")) return;
+    const slug = normalizeSlug(pathMatch[1]);
+    const h1 = document.querySelector("main h1, article h1, h1");
+    if (!slug || !h1 || h1.closest("header, nav") || document.querySelector(".mm-rating-bar")) return;
 
-    // Remember this dish for repeat-visitor "Continue Cooking"
     localStorage.setItem(
       "mm-last-recipe",
       JSON.stringify({ href: window.location.pathname, title: h1.textContent.trim() })
@@ -238,14 +275,21 @@
       const activeStars = stats.userRating || Math.round(parseFloat(stats.avg));
       let starsHtml = "";
       for (let i = 1; i <= 5; i++) {
-        starsHtml += '<button type="button" class="mm-star-btn' + (i <= activeStars ? " is-active" : "") + '" data-rate-star="' + i + '" aria-label="Rate ' + i + ' out of 5 stars">★</button>';
+        starsHtml +=
+          '<button type="button" class="mm-star-btn' +
+          (i <= activeStars ? " is-active" : "") +
+          '" data-rate-star="' +
+          i +
+          '" aria-label="Rate ' +
+          i +
+          ' out of 5 stars">★</button>';
       }
       bar.innerHTML =
-        '<div>' +
-          '<div class="mm-rating-summary">★ ' + stats.avg + ' / 5 <span style="font-weight:500;opacity:0.8;">(' + stats.count + ' home cook ratings)</span></div>' +
-          '<div class="mm-rating-note">' + (justVoted ? "Thanks! Your " + stats.userRating + "-star rating is saved." : stats.userRating ? "You rated this dish " + stats.userRating + " ★ — tap to update" : "Made this dish? Tap a star to rate it") + '</div>' +
-        '</div>' +
-        '<div class="mm-rating-stars" role="group" aria-label="Rate this recipe">' + starsHtml + '</div>';
+        "<div>" +
+          '<div class="mm-rating-summary">★ ' + stats.avg + ' / 5 <span style="font-weight:500;opacity:0.8;">(' + stats.count + " home cook ratings)</span></div>" +
+          '<div class="mm-rating-note">' + (justVoted ? "Thanks! Your " + stats.userRating + "-star rating is saved." : stats.userRating ? "You rated this dish " + stats.userRating + " ★ — tap to update" : "Made this dish? Tap a star to rate it") + "</div>" +
+        "</div>" +
+        '<div class="mm-rating-stars" role="group" aria-label="Rate this recipe">' + starsHtml + "</div>";
     }
 
     renderBar(getRecipeStats(slug), false);
@@ -289,20 +333,39 @@
     burger.setAttribute("aria-expanded", String(open));
   }
 
-  function initAll() {
-    applySavedTheme();
-    const visitorState = trackVisitor();
-    enhanceHeroBanner(visitorState);
-    enhanceRecipeCards();
-    enhanceRecipeDetailPage();
-    hydrateMobileDrawer();
+  function runEnhancements() {
+    if (observer) observer.disconnect();
+    try {
+      applySavedTheme();
+      const visitorState = trackVisitor();
+      enhanceHeroBanner(visitorState);
+      enhanceRecipeCards();
+      enhanceRecipeDetailPage();
+      hydrateMobileDrawer();
+    } finally {
+      if (observer && document.body) {
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+    }
   }
 
   applySavedTheme();
-  document.addEventListener("DOMContentLoaded", initAll);
+
+  function boot() {
+    observer = new MutationObserver(() => runEnhancements());
+    runEnhancements();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  document.addEventListener("astro:page-load", runEnhancements);
   document.addEventListener("astro:after-swap", () => {
     setDrawerOpen(false);
-    initAll();
+    runEnhancements();
   });
 
   window.addEventListener("resize", () => {
