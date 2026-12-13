@@ -1,64 +1,62 @@
 /* ==========================================================================
-   Masala Mood — Editorial Design System, Warm Dark Mode & Mobile UX (v6)
+   Masala Mood — Accessible Dark Mode (Luminance Elevation) & Honest Reviews (v8)
    ========================================================================== */
 
 :root {
   --mm-canvas: #fdfbf7;
   --mm-surface: #ffffff;
-  --mm-elevated: #f7f2e8;
-  --mm-subtle: #efe7d8;
-  --mm-border: #e6dcc8;
-  --mm-border-strong: #d4c4a8;
+  --mm-elevated: #f6f0e4;
+  --mm-subtle: #ede4d3;
+  --mm-border: #e5dac5;
+  --mm-border-strong: #d1c0a3;
   --mm-text: #1c1917;
   --mm-text-secondary: #44403c;
-  --mm-text-muted: #6b635b;
+  --mm-text-muted: #686058;
   --mm-accent: #c2410c;
-  --mm-accent-hover: #9a3412;
   --mm-gold: #f59e0b;
   --mm-shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.04);
   --mm-shadow-md: 0 10px 28px rgba(28, 25, 23, 0.08);
 }
 
+/* Rule of Thumb: Soft dark charcoal canvas (#141210) + luminance elevation + warm off-white ink (#EDE8E0) */
 html.dark,
 html[data-theme="dark"] {
   color-scheme: dark;
-  --mm-canvas: #120f0d;
-  --mm-surface: #1b1613;
-  --mm-elevated: #241d19;
-  --mm-subtle: #2e2520;
-  --mm-border: #362c25;
-  --mm-border-strong: #4a3c32;
-  --mm-text: #f5efe6;
-  --mm-text-secondary: #dfd6c9;
-  --mm-text-muted: #aba093;
-  --mm-accent: #fbbf24;
-  --mm-accent-hover: #fcd34d;
-  --mm-gold: #fbbf24;
-  --mm-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
-  --mm-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --mm-canvas: #141210;
+  --mm-surface: #1d1a17;
+  --mm-elevated: #26221e;
+  --mm-subtle: #302b26;
+  --mm-border: #3a332c;
+  --mm-border-strong: #4d443b;
+  --mm-text: #ede8e0;
+  --mm-text-secondary: #c8c0b4;
+  --mm-text-muted: #a69d90;
+  --mm-accent: #f5b942;
+  --mm-gold: #f5b942;
+  --mm-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --mm-shadow-md: 0 12px 30px rgba(0, 0, 0, 0.38);
 
-  /* Override native Astro CSS variables across all layouts/pages */
-  --bg: #120f0d;
-  --bg-page: #120f0d;
-  --bg-card: #1b1613;
-  --bg-surface: #1b1613;
-  --cream: #120f0d;
-  --paper: #1b1613;
-  --surface: #1b1613;
-  --card: #1b1613;
-  --ink: #f5efe6;
-  --text: #f5efe6;
-  --text-primary: #f5efe6;
-  --text-secondary: #dfd6c9;
-  --text-muted: #aba093;
-  --muted: #aba093;
-  --border: #362c25;
-  --accent: #fbbf24;
+  --bg: #141210;
+  --bg-page: #141210;
+  --bg-card: #1d1a17;
+  --bg-surface: #1d1a17;
+  --cream: #141210;
+  --paper: #1d1a17;
+  --surface: #1d1a17;
+  --card: #1d1a17;
+  --ink: #ede8e0;
+  --text: #ede8e0;
+  --text-primary: #ede8e0;
+  --text-secondary: #c8c0b4;
+  --text-muted: #a69d90;
+  --muted: #a69d90;
+  --border: #3a332c;
+  --accent: #f5b942;
 }
 
 html {
   scroll-behavior: smooth;
-  -webkit-tap-highlight-color: rgba(245, 158, 11, 0.18);
+  -webkit-tap-highlight-color: rgba(245, 185, 66, 0.18);
 }
 
 body {
@@ -66,7 +64,6 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Keep hero scrollable and clean */
 header,
 [class*="hero"] {
   position: static !important;
@@ -78,7 +75,7 @@ header nav {
 }
 
 /* --------------------------------------------------------------------------
-   Header Actions (Instagram Pill + Dark/Light Slider + Mobile Menu Button)
+   Header Action Controls (Instagram + Dark/Light Switch + Mobile Menu)
    -------------------------------------------------------------------------- */
 .mm-header-controls {
   display: inline-flex;
@@ -114,17 +111,11 @@ header nav {
 }
 html.dark .mm-nav-ig,
 html[data-theme="dark"] .mm-nav-ig {
-  border-color: rgba(251, 191, 36, 0.38);
-  background: rgba(251, 191, 36, 0.1);
-  color: #fbbf24 !important;
-}
-html.dark .mm-nav-ig:hover,
-html[data-theme="dark"] .mm-nav-ig:hover {
-  background: rgba(251, 191, 36, 0.18);
-  border-color: #fbbf24;
+  border-color: rgba(245, 185, 66, 0.36);
+  background: rgba(245, 185, 66, 0.1);
+  color: #f5b942 !important;
 }
 
-/* Crisp Sliding Theme Switch */
 .mm-theme-switch {
   position: relative;
   display: inline-flex;
@@ -142,16 +133,12 @@ html[data-theme="dark"] .mm-nav-ig:hover {
   flex-shrink: 0;
   transition: background-color 0.22s ease, border-color 0.22s ease;
 }
-.mm-theme-switch:hover {
-  border-color: var(--mm-accent) !important;
-}
 .mm-theme-switch svg {
   position: relative;
   z-index: 2;
   width: 14px;
   height: 14px;
   pointer-events: none;
-  transition: color 0.2s ease, opacity 0.2s ease;
 }
 .mm-theme-switch .mm-switch-thumb {
   position: absolute;
@@ -168,21 +155,20 @@ html[data-theme="dark"] .mm-nav-ig:hover {
 }
 html.dark .mm-theme-switch,
 html[data-theme="dark"] .mm-theme-switch {
-  border-color: rgba(251, 191, 36, 0.45) !important;
-  background: #28201b !important;
-  color: #fbbf24 !important;
+  border-color: rgba(245, 185, 66, 0.45) !important;
+  background: #2b2520 !important;
+  color: #f5b942 !important;
 }
 html.dark .mm-theme-switch .mm-switch-thumb,
 html[data-theme="dark"] .mm-theme-switch .mm-switch-thumb {
   transform: translateX(28px);
-  background: #fbbf24;
+  background: #f5b942;
 }
 html.dark .mm-theme-switch svg:last-of-type,
 html[data-theme="dark"] .mm-theme-switch svg:last-of-type {
-  color: #120f0d;
+  color: #141210;
 }
 
-/* Mobile Hamburger & Slide-Down Drawer */
 .mm-burger-btn {
   display: none;
   align-items: center;
@@ -250,7 +236,7 @@ html[data-theme="dark"] .mm-theme-switch svg:last-of-type {
 }
 
 /* --------------------------------------------------------------------------
-   Subtle Social Proof Pill & Clean 5-Star Ratings (Uncluttered)
+   Subtle Visitor Badge & Honest Empty-Start Ratings + Comments
    -------------------------------------------------------------------------- */
 .mm-hero-meta-row {
   display: flex;
@@ -280,20 +266,27 @@ html[data-theme="dark"] .mm-theme-switch svg:last-of-type {
   background: #4ade80;
 }
 
-/* Minimal Card Star Rating */
+/* Card Rating Pill (Starts empty: ☆☆☆☆☆ Rate) */
 .mm-card-stars {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--mm-text-muted);
 }
-.mm-card-stars .mm-star-glyph {
+.mm-card-stars.has-votes {
+  color: var(--mm-text);
+}
+.mm-card-stars .mm-star-filled {
   color: #f59e0b;
 }
+.mm-card-stars .mm-star-empty {
+  color: var(--mm-border-strong);
+  letter-spacing: 1px;
+}
 
-/* Clean Recipe Page Rating Bar */
+/* Recipe Page Rating Bar + Cook's Comments Section */
 .mm-rating-bar {
   display: flex;
   flex-wrap: wrap;
@@ -301,10 +294,10 @@ html[data-theme="dark"] .mm-theme-switch svg:last-of-type {
   justify-content: space-between;
   gap: 12px;
   margin: 16px 0 22px;
-  padding: 13px 18px;
+  padding: 14px 18px;
   border-radius: 14px;
-  background: var(--mm-elevated);
-  border: 1px solid var(--mm-border);
+  background: var(--mm-elevated) !important;
+  border: 1px solid var(--mm-border) !important;
 }
 .mm-rating-stars {
   display: inline-flex;
@@ -314,8 +307,8 @@ html[data-theme="dark"] .mm-theme-switch svg:last-of-type {
 .mm-star-btn {
   background: transparent !important;
   border: none !important;
-  padding: 2px 3px !important;
-  font-size: 1.4rem;
+  padding: 2px 4px !important;
+  font-size: 1.45rem;
   line-height: 1;
   color: var(--mm-border-strong) !important;
   cursor: pointer;
@@ -323,21 +316,132 @@ html[data-theme="dark"] .mm-theme-switch svg:last-of-type {
 }
 .mm-star-btn.is-active,
 .mm-star-btn:hover {
-  color: #f59e0b !important;
+  color: #f5b942 !important;
   transform: scale(1.12);
 }
 .mm-rating-summary {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: var(--mm-text);
+  color: var(--mm-text) !important;
 }
 .mm-rating-note {
   font-size: 0.8rem;
-  color: var(--mm-text-muted);
+  color: var(--mm-text-secondary) !important;
+}
+
+.mm-reviews-section {
+  margin-top: 32px;
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--mm-surface) !important;
+  border: 1px solid var(--mm-border) !important;
+}
+.mm-reviews-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.mm-reviews-head h2 {
+  margin: 0 !important;
+  font-size: 1.2rem !important;
+  color: var(--mm-text) !important;
+}
+.mm-review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--mm-elevated) !important;
+  border: 1px solid var(--mm-border) !important;
+}
+.mm-review-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mm-review-input,
+.mm-review-textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  background: var(--mm-surface) !important;
+  color: var(--mm-text) !important;
+  border: 1px solid var(--mm-border-strong) !important;
+}
+.mm-review-textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+.mm-review-submit {
+  align-self: flex-start;
+  padding: 10px 18px !important;
+  border-radius: 10px !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  background: #f5b942 !important;
+  color: #181410 !important;
+  border: none !important;
+  cursor: pointer;
+}
+.mm-review-submit:hover {
+  filter: brightness(1.05);
+}
+.mm-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+.mm-review-item {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--mm-elevated) !important;
+  border: 1px solid var(--mm-border) !important;
+}
+.mm-review-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.mm-review-author {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--mm-text) !important;
+}
+.mm-review-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--mm-text-muted) !important;
+}
+.mm-review-delete {
+  background: transparent !important;
+  border: none !important;
+  padding: 2px 6px !important;
+  font-size: 0.75rem;
+  color: var(--mm-text-muted) !important;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.mm-review-body {
+  margin: 0 !important;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--mm-text-secondary) !important;
 }
 
 /* --------------------------------------------------------------------------
-   Editorial Card Polish (Both Light & Dark Modes)
+   Editorial Card Polish
    -------------------------------------------------------------------------- */
 article,
 [class*="card"] {
@@ -353,7 +457,7 @@ article,
 }
 
 /* --------------------------------------------------------------------------
-   Layered Roasted Clove Dark Mode (Preserves Hierarchy & Gradients)
+   Bulletproof Dark Mode Surfaces & High-Legibility Typography
    -------------------------------------------------------------------------- */
 @media screen {
   html.dark,
@@ -369,18 +473,18 @@ article,
   /* Header & Brand */
   html.dark header,
   html[data-theme="dark"] header {
-    background-color: rgba(18, 15, 13, 0.94) !important;
+    background-color: rgba(20, 18, 16, 0.94) !important;
     border-bottom: 1px solid var(--mm-border) !important;
   }
   html.dark header a[href="/"],
   html[data-theme="dark"] header a[href="/"],
   html.dark header a[href="/"] span:first-of-type,
   html[data-theme="dark"] header a[href="/"] span:first-of-type {
-    color: #fffbeb !important;
+    color: #ede8e0 !important;
   }
   html.dark header a[href="/"] span:last-of-type,
   html[data-theme="dark"] header a[href="/"] span:last-of-type {
-    color: #f59e0b !important;
+    color: #f5b942 !important;
   }
   html.dark header nav a:not(.mm-nav-ig),
   html[data-theme="dark"] header nav a:not(.mm-nav-ig) {
@@ -388,13 +492,13 @@ article,
   }
   html.dark header nav a:not(.mm-nav-ig):hover,
   html[data-theme="dark"] header nav a:not(.mm-nav-ig):hover {
-    color: #fbbf24 !important;
+    color: #f5b942 !important;
   }
 
   /* Footer */
   html.dark footer,
   html[data-theme="dark"] footer {
-    background-color: #0d0b09 !important;
+    background-color: #0e0c0b !important;
     border-top: 1px solid var(--mm-border) !important;
     color: var(--mm-text-muted) !important;
   }
@@ -402,11 +506,11 @@ article,
   html[data-theme="dark"] footer a[href="/"],
   html.dark footer a[href="/"] span:first-of-type,
   html[data-theme="dark"] footer a[href="/"] span:first-of-type {
-    color: #fffbeb !important;
+    color: #ede8e0 !important;
   }
   html.dark footer a[href="/"] span:last-of-type,
   html[data-theme="dark"] footer a[href="/"] span:last-of-type {
-    color: #f59e0b !important;
+    color: #f5b942 !important;
   }
   html.dark footer :is(h2, h3, h4, [class*="title"], [class*="heading"]),
   html[data-theme="dark"] footer :is(h2, h3, h4, [class*="title"], [class*="heading"]) {
@@ -414,59 +518,68 @@ article,
   }
   html.dark footer :is(p, li, a:not([href="/"])),
   html[data-theme="dark"] footer :is(p, li, a:not([href="/"])) {
-    color: var(--mm-text-muted) !important;
-  }
-  html.dark footer a:not([href="/"]):hover,
-  html[data-theme="dark"] footer a:not([href="/"]):hover {
-    color: #fbbf24 !important;
+    color: var(--mm-text-secondary) !important;
   }
 
-  /* Elevated Cards & Filter Panels (Layered above #120f0d canvas) */
-  html.dark :is(
-    article,
-    aside,
-    table,
-    details,
-    blockquote,
-    pre,
-    [class*="card"],
-    [class*="panel"],
-    [class*="filter"],
-    [class*="search"],
-    [class*="box"],
-    [class*="step"],
-    [class*="ingredient"],
-    [class*="spice"],
-    [class*="guide"],
-    .bg-white,
-    .bg-stone-50,
-    .bg-stone-100,
-    .bg-amber-50
-  ):not([class*="hero"]):not([class*="gradient"]):not([style*="gradient"]),
-  html[data-theme="dark"] :is(
-    article,
-    aside,
-    table,
-    details,
-    blockquote,
-    pre,
-    [class*="card"],
-    [class*="panel"],
-    [class*="filter"],
-    [class*="search"],
-    [class*="box"],
-    [class*="step"],
-    [class*="ingredient"],
-    [class*="spice"],
-    [class*="guide"],
-    .bg-white,
-    .bg-stone-50,
-    .bg-stone-100,
-    .bg-amber-50
-  ):not([class*="hero"]):not([class*="gradient"]):not([style*="gradient"]) {
-    background-color: var(--mm-surface) !important;
+  /* Eliminate ANY leftover light-cream / beige boxes inside main (except hero gradient & SVG art) */
+  html.dark main :is(section, article, aside, details, blockquote, pre, table, thead, tbody, tr, th, td, ul, ol, li, div):not(.mm-hero-banner):not([class*="hero"]):not([style*="gradient"]),
+  html[data-theme="dark"] main :is(section, article, aside, details, blockquote, pre, table, thead, tbody, tr, th, td, ul, ol, li, div):not(.mm-hero-banner):not([class*="hero"]):not([style*="gradient"]) {
+    background-image: none !important;
     border-color: var(--mm-border) !important;
+  }
+
+  /* Level 1 Elevated Surface (#1D1A17) for primary cards, panels, rules & recipe containers */
+  html.dark main :is(
+    article,
+    aside,
+    details,
+    blockquote,
+    table,
+    [class*="card"],
+    [class*="panel"],
+    [class*="filter"],
+    [class*="search"],
+    [class*="box"],
+    [class*="rule"],
+    [class*="callout"],
+    [class*="tier"],
+    [class*="step"],
+    [class*="ingredient"],
+    [class*="spice"],
+    [class*="guide"],
+    [class*="grid"] > div,
+    main > div > section
+  ):not(.mm-hero-banner):not([class*="hero"]),
+  html[data-theme="dark"] main :is(
+    article,
+    aside,
+    details,
+    blockquote,
+    table,
+    [class*="card"],
+    [class*="panel"],
+    [class*="filter"],
+    [class*="search"],
+    [class*="box"],
+    [class*="rule"],
+    [class*="callout"],
+    [class*="tier"],
+    [class*="step"],
+    [class*="ingredient"],
+    [class*="spice"],
+    [class*="guide"],
+    [class*="grid"] > div,
+    main > div > section
+  ):not(.mm-hero-banner):not([class*="hero"]) {
+    background-color: var(--mm-surface) !important;
     color: var(--mm-text) !important;
+  }
+
+  /* Level 2 Nested Surface (#26221E) for step cards, tier-2 callouts, and sub-boxes inside containers */
+  html.dark main :is(section, article, [class*="card"], [class*="guide"]) :is(div, li):is([class*="step"], [class*="tier"], [class*="rule"], [class*="callout"], [class*="box"], [class*="item"], [class*="card"]),
+  html[data-theme="dark"] main :is(section, article, [class*="card"], [class*="guide"]) :is(div, li):is([class*="step"], [class*="tier"], [class*="rule"], [class*="callout"], [class*="box"], [class*="item"], [class*="card"]) {
+    background-color: var(--mm-elevated) !important;
+    border-color: var(--mm-border) !important;
   }
 
   /* Preserve illustrated SVG recipe covers */
@@ -475,40 +588,67 @@ article,
     background-color: transparent !important;
   }
 
-  /* Typography inside Main */
-  html.dark main :is(h1, h2, h3, h4, h5, h6, strong, b, summary):not([class*="hero"] *),
-  html[data-theme="dark"] main :is(h1, h2, h3, h4, h5, h6, strong, b, summary):not([class*="hero"] *) {
+  /* Universal High-Legibility Text Colors across ALL elements inside main */
+  html.dark main :is(h1, h2, h3, h4, h5, h6, strong, b, summary):not(.mm-hero-banner *):not([class*="hero"] *),
+  html[data-theme="dark"] main :is(h1, h2, h3, h4, h5, h6, strong, b, summary):not(.mm-hero-banner *):not([class*="hero"] *) {
     color: var(--mm-text) !important;
-  }
-  html.dark main :is(p, li, label, td, th, dd, dt):not([class*="hero"] *),
-  html[data-theme="dark"] main :is(p, li, label, td, th, dd, dt):not([class*="hero"] *) {
-    color: var(--mm-text-secondary) !important;
-  }
-  html.dark main a:not([class*="hero"] *):not([class*="btn"]):not([class*="button"]),
-  html[data-theme="dark"] main a:not([class*="hero"] *):not([class*="btn"]):not([class*="button"]) {
-    color: #fbbf24 !important;
   }
 
-  /* Dietary Pills, Heat Controls & Buttons */
-  html.dark :is(button, [class*="pill"], [class*="chip"], [class*="tag"]):not(.mm-theme-switch):not(.mm-burger-btn):not(.mm-star-btn):not([class*="hero"] *):not([aria-pressed="true"]):not(.active),
-  html[data-theme="dark"] :is(button, [class*="pill"], [class*="chip"], [class*="tag"]):not(.mm-theme-switch):not(.mm-burger-btn):not(.mm-star-btn):not([class*="hero"] *):not([aria-pressed="true"]):not(.active) {
+  html.dark main :is(p, li, div, span, label, td, th, dd, dt, em, small):not(.mm-hero-banner *):not([class*="hero"] *):not(.mm-star-filled):not(.mm-star-empty),
+  html[data-theme="dark"] main :is(p, li, div, span, label, td, th, dd, dt, em, small):not(.mm-hero-banner *):not([class*="hero"] *):not(.mm-star-filled):not(.mm-star-empty) {
+    color: var(--mm-text-secondary) !important;
+  }
+
+  /* Text links (excluding CTA buttons so yellow buttons never get yellow text!) */
+  html.dark main a:not(.mm-hero-banner *):not([class*="hero"] *):not([class*="btn"]):not([class*="button"]),
+  html[data-theme="dark"] main a:not(.mm-hero-banner *):not([class*="hero"] *):not([class*="btn"]):not([class*="button"]) {
+    color: #f5b942 !important;
+  }
+
+  /* Fix Yellow Hero CTA Button: Crisp Dark Espresso Ink (#181410) on Saffron Background */
+  html.dark .mm-hero-banner a:first-of-type,
+  html[data-theme="dark"] .mm-hero-banner a:first-of-type,
+  html.dark [class*="hero"] a:first-of-type,
+  html[data-theme="dark"] [class*="hero"] a:first-of-type,
+  html.dark a[class*="btn-primary"],
+  html[data-theme="dark"] a[class*="btn-primary"],
+  html.dark .mm-review-submit,
+  html[data-theme="dark"] .mm-review-submit {
+    background-color: #f5b942 !important;
+    color: #181410 !important;
+    border-color: #f5b942 !important;
+  }
+
+  /* Secondary Hero Button ("Surprise Me With a Dish") */
+  html.dark .mm-hero-banner button,
+  html[data-theme="dark"] .mm-hero-banner button,
+  html.dark [class*="hero"] button,
+  html[data-theme="dark"] [class*="hero"] button {
+    background-color: rgba(24, 20, 16, 0.72) !important;
+    color: #ede8e0 !important;
+    border-color: rgba(237, 232, 224, 0.28) !important;
+  }
+
+  /* Dietary Pills, Step Buttons & Interactive Controls */
+  html.dark :is(button, [class*="pill"], [class*="chip"], [class*="tag"]):not(.mm-theme-switch):not(.mm-burger-btn):not(.mm-star-btn):not(.mm-review-submit):not(.mm-review-delete):not(.mm-hero-banner *):not([class*="hero"] *):not([aria-pressed="true"]):not(.active),
+  html[data-theme="dark"] :is(button, [class*="pill"], [class*="chip"], [class*="tag"]):not(.mm-theme-switch):not(.mm-burger-btn):not(.mm-star-btn):not(.mm-review-submit):not(.mm-review-delete):not(.mm-hero-banner *):not([class*="hero"] *):not([aria-pressed="true"]):not(.active) {
     background-color: var(--mm-elevated) !important;
     color: var(--mm-text) !important;
-    border-color: var(--mm-border) !important;
+    border-color: var(--mm-border-strong) !important;
   }
   html.dark :is(button[aria-pressed="true"], button.active, [class*="pill"].active),
   html[data-theme="dark"] :is(button[aria-pressed="true"], button.active, [class*="pill"].active) {
-    background-color: #fbbf24 !important;
-    color: #120f0d !important;
-    border-color: #fbbf24 !important;
+    background-color: #f5b942 !important;
+    color: #181410 !important;
+    border-color: #f5b942 !important;
   }
 
-  /* Inputs & Selects */
+  /* Inputs & Dropdowns */
   html.dark :is(input, select, textarea),
   html[data-theme="dark"] :is(input, select, textarea) {
     background-color: var(--mm-elevated) !important;
     color: var(--mm-text) !important;
-    border-color: var(--mm-border) !important;
+    border-color: var(--mm-border-strong) !important;
   }
   html.dark :is(input, textarea)::placeholder,
   html[data-theme="dark"] :is(input, textarea)::placeholder {
