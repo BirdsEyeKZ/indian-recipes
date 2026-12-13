@@ -76,7 +76,7 @@ describe("Masala Mood — UI, Dark Mode & Mobile Assets", () => {
     assert.match(js, /__mmToggleTheme/);
     assert.match(js, /itsmasalamood/);
     assert.match(js, /mm-recipe-reviews-v1/);
-    assert.match(js, /const BASE_VISITORS = 0;/);
+    assert.match(js, /\/api\/visits/);
   });
 });
 

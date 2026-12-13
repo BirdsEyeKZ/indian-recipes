@@ -1,6 +1,5 @@
 (function () {
   const IG_URL = "https://www.instagram.com/itsmasalamood/";
-  const BASE_VISITORS = 0;
   const STORAGE_KEY = "mm-recipe-reviews-v1";
 
   function setTheme(isDark) {
@@ -26,6 +25,14 @@
     try { localStorage.setItem("mm-theme", nextDark ? "dark" : "light"); } catch {}
   };
 
+  function isRecipeDetailPage() {
+    return /^\/(?:recipes?|dishes?)\/[^/?#]+/.test(window.location.pathname);
+  }
+
+  function getSiteHeader() {
+    return document.querySelector("body > header") || document.querySelector("header");
+  }
+
   function markHeroBanner() {
     const h1 = document.querySelector("h1");
     if (!h1 || !/Rich Indian Flavors|Masala Mood/i.test(h1.textContent)) return;
@@ -40,7 +47,7 @@
   }
 
   function mountHeaderControls() {
-    const header = document.querySelector("header");
+    const header = getSiteHeader();
     if (!header) return;
 
     const existing = header.querySelectorAll(".mm-header-controls");
@@ -88,7 +95,7 @@
   function hydrateMobileDrawer() {
     const drawer = document.getElementById("mm-mobile-drawer");
     const list = document.getElementById("mm-mobile-links");
-    const header = document.querySelector("header");
+    const header = getSiteHeader();
     if (!drawer || !list || !header) return;
 
     const topNav = header.querySelector("nav");
@@ -126,7 +133,6 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Honest Empty-Start Ratings & Reviews Store (Zero Fake Seeded Data)
   function getAllReviews() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
   }
@@ -202,6 +208,7 @@
     return getRecipeReviewSummary(slug);
   }
 
+  // Real Live Visitor Counter (Starts at 1 on first visit + syncs with Edge /api/visits)
   function addVisitorBadge() {
     const normPath = window.location.pathname.replace(/\/$/, "") || "/";
     if (normPath !== "/") return;
@@ -210,32 +217,30 @@
     const h1 = document.querySelector("h1");
     if (!h1) return;
 
-    let visits = 0;
+    let localVisits = 1;
+    let isNewSession = false;
     try {
-      localStorage.removeItem("mm-visit-count");
-      sessionStorage.removeItem("mm-session-counted");
-      const raw = localStorage.getItem("mm-visit-count-v2");
-      if (raw === null) {
-        visits = 0;
-        localStorage.setItem("mm-visit-count-v2", "0");
-        sessionStorage.setItem("mm-session-counted-v2", "1");
+      const stored = parseInt(localStorage.getItem("mm-visit-count-v3") || "0", 10);
+      if (!sessionStorage.getItem("mm-session-counted-v3")) {
+        localVisits = stored + 1;
+        isNewSession = true;
+        localStorage.setItem("mm-visit-count-v3", String(localVisits));
+        sessionStorage.setItem("mm-session-counted-v3", "1");
       } else {
-        visits = parseInt(raw, 10) || 0;
-        if (!sessionStorage.getItem("mm-session-counted-v2")) {
-          visits += 1;
-          localStorage.setItem("mm-visit-count-v2", String(visits));
-          sessionStorage.setItem("mm-session-counted-v2", "1");
-        }
+        localVisits = Math.max(1, stored);
       }
     } catch {}
-
-    const displayVisitors = BASE_VISITORS + visits;
-    const label = displayVisitors === 1 ? " home cook" : " home cooks";
 
     const eyebrow = h1.previousElementSibling;
     const pill = document.createElement("span");
     pill.className = "mm-visitor-pill";
-    pill.innerHTML = '<span class="mm-visitor-dot"></span><span>' + displayVisitors.toLocaleString() + label + "</span>";
+
+    function renderCount(num) {
+      const label = num === 1 ? " home cook" : " home cooks";
+      pill.innerHTML = '<span class="mm-visitor-dot"></span><span>' + num.toLocaleString() + label + "</span>";
+    }
+
+    renderCount(localVisits);
 
     if (eyebrow && eyebrow.parentNode) {
       const row = document.createElement("div");
@@ -244,24 +249,41 @@
       row.appendChild(eyebrow);
       row.appendChild(pill);
     }
+
+    // Sync with Cloudflare Worker edge counter so visits across all visitors increment live
+    fetch("/api/visits", { method: isNewSession ? "POST" : "GET" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.count === "number" && data.count >= 1) {
+          renderCount(Math.max(data.count, localVisits));
+        }
+      })
+      .catch(() => {});
   }
 
+  // Homepage & Listing Card Rating Links (Never runs on recipe detail pages)
   function addCardStarRatings() {
+    if (isRecipeDetailPage()) return;
+
+    const siteHeader = getSiteHeader();
     const cards = new Set([
       ...document.querySelectorAll("article"),
       ...Array.from(document.querySelectorAll('a[href*="/recipes/"]')).map((a) => a.closest("article, li, [class*='card']") || a)
     ]);
 
     for (const card of cards) {
-      if (!card || card.closest("header, nav, footer") || card.querySelector(".mm-card-stars")) continue;
+      if (!card || (siteHeader && siteHeader.contains(card)) || card.closest("nav, footer") || card.querySelector(".mm-card-stars")) continue;
       const link = card.matches("a") ? card : card.querySelector("a[href]");
       const heading = card.querySelector("h2, h3, h4");
-      const slug = normalizeSlug((link && link.getAttribute("href")) || (heading && heading.textContent) || "");
+      const href = (link && link.getAttribute("href")) || "";
+      const slug = normalizeSlug(href || (heading && heading.textContent) || "");
       if (!slug) continue;
 
       const summary = getRecipeReviewSummary(slug);
-      const badge = document.createElement("span");
+      const badge = document.createElement("a");
+      badge.href = (href || "/recipes/" + slug + "/").replace(/#.*$/, "") + "#mm-reviews";
       badge.className = "mm-card-stars" + (summary.count > 0 ? " has-votes" : "");
+      badge.title = "Rate or comment on this recipe";
 
       if (summary.count > 0) {
         badge.innerHTML = '<span class="mm-star-filled">★</span> ' + summary.avg + " (" + summary.count + ")";
@@ -278,21 +300,42 @@
     }
   }
 
+  // Interactive 5-Star Rating Bar + Comments Section on Recipe Detail Pages
   function addRecipeDetailRatingAndComments() {
+    if (!isRecipeDetailPage()) return;
     const pathMatch = window.location.pathname.match(/\/(?:recipes?|dishes?)\/([^/?#]+)/);
     if (!pathMatch) return;
+
     const slug = normalizeSlug(pathMatch[1]);
-    const h1 = document.querySelector("main h1, article h1, h1");
-    if (!slug || !h1 || h1.closest("header, nav") || document.querySelector(".mm-rating-bar")) return;
+    const siteHeader = getSiteHeader();
+    const h1 = Array.from(document.querySelectorAll("h1")).find((el) => !(siteHeader && siteHeader.contains(el)) && !el.closest("nav"));
+    if (!slug || !h1 || document.querySelector(".mm-rating-bar")) return;
 
     let selectedFormStars = 0;
 
-    // 1. Top Rating Bar (Starts at 0 / empty stars)
+    // 1. Add "Rate & Comment" button into the recipe action button row (next to Print)
+    const printBtn = Array.from(document.querySelectorAll("button, a")).find((el) => /^Print$/i.test(el.textContent.trim()));
+    if (printBtn && printBtn.parentElement && !document.querySelector("[data-jump-reviews]")) {
+      const rateJumpBtn = document.createElement("a");
+      rateJumpBtn.href = "#mm-reviews";
+      rateJumpBtn.setAttribute("data-jump-reviews", "true");
+      rateJumpBtn.className = printBtn.className;
+      rateJumpBtn.style.textDecoration = "none";
+      rateJumpBtn.textContent = "★ Rate & Comment";
+      printBtn.parentElement.appendChild(rateJumpBtn);
+    }
+
+    // 2. Mount Interactive 5-Star Rating Bar right below the action button bar (or below <h1>)
     const bar = document.createElement("div");
     bar.className = "mm-rating-bar";
-    h1.insertAdjacentElement("afterend", bar);
+    const actionContainer = printBtn ? printBtn.parentElement : null;
+    if (actionContainer && actionContainer.parentElement) {
+      actionContainer.insertAdjacentElement("afterend", bar);
+    } else {
+      h1.insertAdjacentElement("afterend", bar);
+    }
 
-    // 2. Bottom Comments & Reviews Section
+    // 3. Mount Ratings & Cook's Comments section inside <article> / <main>
     const container = h1.closest("article") || document.querySelector("main") || h1.parentElement;
     const reviewsBox = document.createElement("section");
     reviewsBox.id = "mm-reviews";
@@ -316,12 +359,12 @@
               : "☆☆☆☆☆ No ratings yet") +
           "</div>" +
           '<div class="mm-rating-note">' +
-            (statusMsg || (summary.count > 0 ? "Tap a star to update your rating or leave a note below" : "Be the first to rate this recipe or add a cooking note")) +
+            (statusMsg || (summary.count > 0 ? "Tap a star to update your rating or add a comment below" : "Be the first to rate this recipe or leave a cooking note")) +
           "</div>" +
         "</div>" +
         '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
           '<div class="mm-rating-stars" role="group" aria-label="Rate this recipe">' + barStarsHtml + "</div>" +
-          '<a href="#mm-reviews" style="font-size:0.82rem;font-weight:600;text-decoration:underline;">Add Comment (' + summary.comments.length + ")</a>" +
+          '<a href="#mm-reviews" style="font-size:0.84rem;font-weight:700;text-decoration:underline;">Comments (' + summary.comments.length + ") ↓</a>" +
         "</div>";
 
       let formStarsHtml = "";
@@ -330,7 +373,7 @@
       }
 
       const commentsHtml = summary.comments.length === 0
-        ? '<p style="margin:12px 0 0;font-size:0.88rem;opacity:0.8;">No comments yet. Share how your dish turned out, spice adjustments, or ingredient swaps!</p>'
+        ? '<p style="margin:12px 0 0;font-size:0.9rem;">No comments yet. Share how your dish turned out, spice adjustments, or ingredient swaps!</p>'
         : summary.comments.map((c) => {
             const starsLabel = c.stars > 0 ? '<span style="color:#f5b942;">' + "★".repeat(c.stars) + "☆".repeat(5 - c.stars) + "</span> " : "";
             return (
@@ -346,22 +389,26 @@
 
       reviewsBox.innerHTML =
         '<div class="mm-reviews-head">' +
-          "<h2>Ratings &amp; Cook's Notes (" + summary.comments.length + ")</h2>" +
+          "<h2>Ratings &amp; Cook's Comments (" + summary.comments.length + ")</h2>" +
           '<span style="font-size:0.84rem;font-weight:600;">' + (summary.count > 0 ? "★ " + summary.avg + " average (" + summary.count + ")" : "Unrated") + "</span>" +
         "</div>" +
         '<form class="mm-review-form" id="mm-review-form">' +
           '<div class="mm-review-form-row">' +
-            '<span style="font-size:0.86rem;font-weight:600;">Your Rating:</span>' +
+            '<span style="font-size:0.88rem;font-weight:600;">Your Rating:</span>' +
             '<div class="mm-rating-stars" role="group" aria-label="Select rating">' + formStarsHtml + "</div>" +
           "</div>" +
           '<input type="text" id="mm-review-author" class="mm-review-input" placeholder="Your name (optional, e.g., Priya)" maxlength="60" />' +
-          '<textarea id="mm-review-text" class="mm-review-textarea" placeholder="Add a comment, spice tweak, or serving tip..." required maxlength="1000"></textarea>' +
+          '<textarea id="mm-review-text" class="mm-review-textarea" placeholder="Write your comment, spice tweak, or serving tip..." required maxlength="1000"></textarea>' +
           '<button type="submit" class="mm-review-submit">Post Rating &amp; Comment</button>' +
         "</form>" +
         '<div class="mm-review-list">' + commentsHtml + "</div>";
     }
 
     renderAll("");
+
+    if (window.location.hash === "#mm-reviews") {
+      setTimeout(() => reviewsBox.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    }
 
     bar.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-quick-star]");
@@ -382,7 +429,7 @@
       const delBtn = e.target.closest("[data-delete-review]");
       if (delBtn) {
         deleteCommentReview(slug, delBtn.dataset.deleteReview);
-        renderAll("Review removed.");
+        renderAll("Comment removed.");
       }
     });
 
@@ -394,7 +441,7 @@
       if (!textEl || !textEl.value.trim()) return;
       addCommentReview(slug, selectedFormStars, authorEl ? authorEl.value : "", textEl.value);
       selectedFormStars = 0;
-      renderAll("Thanks! Your comment has been posted.");
+      renderAll("Thanks! Your rating & comment have been posted.");
     });
   }
 

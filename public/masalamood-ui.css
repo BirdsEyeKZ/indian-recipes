@@ -683,3 +683,43 @@ article,
     min-height: 44px;
   }
 }
+
+
+/* === v10 Homepage Dark Mode Filter Surface & Card Rating Link Fixes === */
+a.mm-card-stars {
+  text-decoration: none !important;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+a.mm-card-stars:hover {
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--mm-text) !important;
+}
+
+@media screen {
+  /* Eliminate stark white filter wrapper & checkbox bar on dark-mode homepage */
+  html.dark:root main > div:not(.mm-hero-banner):not([class*="hero"]),
+  html[data-theme="dark"]:root main > div:not(.mm-hero-banner):not([class*="hero"]),
+  html.dark:root main > section:not(.mm-hero-banner):not([class*="hero"]),
+  html[data-theme="dark"]:root main > section:not(.mm-hero-banner):not([class*="hero"]) {
+    background-color: #1c1916 !important;
+    border-color: #332d27 !important;
+    color: #ede8e0 !important;
+  }
+
+  /* Inset rows inside the homepage search/spice filter card */
+  html.dark:root main > :is(div, section):not(.mm-hero-banner):not([class*="hero"]) > div,
+  html[data-theme="dark"]:root main > :is(div, section):not(.mm-hero-banner):not([class*="hero"]) > div {
+    background-color: #24201c !important;
+    border-color: #38312b !important;
+  }
+
+  /* "Only show matching dishes" bar & labels */
+  html.dark:root main label,
+  html[data-theme="dark"]:root main label {
+    background-color: transparent !important;
+    color: #d6cfc5 !important;
+  }
+}

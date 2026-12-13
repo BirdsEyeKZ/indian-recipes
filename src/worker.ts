@@ -14,7 +14,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    // 2. Edge geolocation endpoint for LocalStoreFinder.astro on Cloudflare Workers
+    // 2. Edge geolocation endpoint for LocalStoreFinder.astro
     if (url.pathname === "/api/geo") {
       const cf = (request as Request & { cf?: Record<string, unknown> }).cf || {};
       const payload = {
@@ -32,7 +32,40 @@ export default {
       });
     }
 
-    // 3. Serve static Astro assets with hardened security headers
+    // 3. Shared Edge Visitor Counter (/api/visits) backed by Cloudflare Cache API
+    if (url.pathname === "/api/visits") {
+      const cache = (caches as unknown as { default: Cache }).default;
+      const cacheKey = new Request("https://masalamood.com/__internal/visitor-counter");
+      let count = 0;
+      const cached = await cache.match(cacheKey);
+      if (cached) {
+        try {
+          const data = (await cached.json()) as { count?: number };
+          count = typeof data.count === "number" ? data.count : 0;
+        } catch {}
+      }
+      if (request.method === "POST") {
+        count += 1;
+        await cache.put(
+          cacheKey,
+          new Response(JSON.stringify({ count }), {
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": "public, max-age=31536000"
+            }
+          })
+        );
+      }
+      return new Response(JSON.stringify({ count }), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "no-store"
+        }
+      });
+    }
+
+    // 4. Serve static Astro assets with hardened security headers
     const assetResponse = await env.ASSETS.fetch(request);
     const headers = new Headers(assetResponse.headers);
     headers.set("X-Content-Type-Options", "nosniff");
