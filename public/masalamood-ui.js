@@ -9,13 +9,19 @@
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.setAttribute("aria-checked", String(isDark));
     });
+    if (!isDark && document.body) {
+      document.body.querySelectorAll("[data-mm-dark-surface], [data-mm-dark-pill], [data-mm-cta-btn]").forEach((el) => {
+        delete el.dataset.mmDarkSurface;
+        delete el.dataset.mmDarkPill;
+        delete el.dataset.mmCtaBtn;
+      });
+    }
   }
 
   function initTheme() {
     let saved = null;
     try { saved = localStorage.getItem("mm-theme"); } catch {}
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setTheme(saved ? saved === "dark" : prefersDark);
+    setTheme(saved === "dark");
   }
 
   window.__mmSetTheme = setTheme;
@@ -460,7 +466,7 @@
     const nodes = document.body.querySelectorAll("div, section, article, aside, p, span, a, li, small, blockquote, table, tr, td, th");
     for (const el of nodes) {
       if (siteHeader && siteHeader.contains(el)) continue;
-      if (el.closest(".mm-hero-banner, [class*='hero'], .mm-rating-bar, .mm-reviews-section, .mm-mobile-drawer, svg")) continue;
+      if (el.closest(".mm-hero-banner, .mm-rating-bar, .mm-reviews-section, .mm-mobile-drawer, svg")) continue;
 
       const style = window.getComputedStyle(el);
       const bg = style.backgroundColor;
@@ -487,7 +493,7 @@
       }
 
       // Convert any leftover light-beige / white surface or pill into elevated dark charcoal
-      if (luminance > 155) {
+      if (luminance > 135) {
         const isSmallInline = el.offsetHeight > 0 && el.offsetHeight <= 46 && el.offsetWidth <= 420;
         if (isSmallInline) {
           el.dataset.mmDarkPill = "true";

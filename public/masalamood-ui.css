@@ -801,3 +801,104 @@ a.mm-card-stars:hover {
     color: #181410 !important;
   }
 }
+
+
+/* === v15 Dark Mode Cook-Time Chips, Category/Dietary Tags & Recipe Page Contrast === */
+@media screen {
+  /* Cook-time chips, category tags, dietary pills, and disclosure banners */
+  html.dark:root :is(main, article, section, header:not(.mm-site-header)) :is(
+    [class*="badge"],
+    [class*="tag"],
+    [class*="pill"],
+    [class*="chip"],
+    [class*="time"],
+    [class*="duration"],
+    [class*="diet"],
+    [class*="category"],
+    [class*="disclosure"],
+    [class*="notice"],
+    [class*="callout"],
+    [data-mm-dark-pill="true"]
+  ):not(.mm-visitor-pill):not(.mm-nav-ig),
+  html[data-theme="dark"]:root :is(main, article, section, header:not(.mm-site-header)) :is(
+    [class*="badge"],
+    [class*="tag"],
+    [class*="pill"],
+    [class*="chip"],
+    [class*="time"],
+    [class*="duration"],
+    [class*="diet"],
+    [class*="category"],
+    [class*="disclosure"],
+    [class*="notice"],
+    [class*="callout"],
+    [data-mm-dark-pill="true"]
+  ):not(.mm-visitor-pill):not(.mm-nav-ig) {
+    background-color: #26211c !important;
+    background-image: none !important;
+    border: 1px solid #423931 !important;
+    color: #f3ede4 !important;
+  }
+
+  html.dark:root :is(main, article, section, header:not(.mm-site-header)) :is(
+    [class*="badge"],
+    [class*="tag"],
+    [class*="pill"],
+    [class*="chip"],
+    [class*="time"],
+    [class*="duration"],
+    [class*="diet"],
+    [class*="category"],
+    [class*="disclosure"],
+    [class*="notice"],
+    [class*="callout"],
+    [data-mm-dark-pill="true"]
+  ):not(.mm-visitor-pill):not(.mm-nav-ig) :is(span, strong, b, p, a, small, svg),
+  html[data-theme="dark"]:root :is(main, article, section, header:not(.mm-site-header)) :is(
+    [class*="badge"],
+    [class*="tag"],
+    [class*="pill"],
+    [class*="chip"],
+    [class*="time"],
+    [class*="duration"],
+    [class*="diet"],
+    [class*="category"],
+    [class*="disclosure"],
+    [class*="notice"],
+    [class*="callout"],
+    [data-mm-dark-pill="true"]
+  ):not(.mm-visitor-pill):not(.mm-nav-ig) :is(span, strong, b, p, a, small, svg) {
+    color: #f3ede4 !important;
+  }
+
+  /* High-contrast recipe page body cards, ingredient lists, steps & tips in dark mode */
+  html.dark:root :is(article, main) :is([data-mm-dark-surface="true"], [class*="card"], [class*="box"], [class*="panel"], [class*="step"], [class*="ingredient"], [class*="tip"], [class*="nutrition"], [class*="store"], [class*="pantry"]):not(.mm-hero-banner),
+  html[data-theme="dark"]:root :is(article, main) :is([data-mm-dark-surface="true"], [class*="card"], [class*="box"], [class*="panel"], [class*="step"], [class*="ingredient"], [class*="tip"], [class*="nutrition"], [class*="store"], [class*="pantry"]):not(.mm-hero-banner) {
+    background-color: #1c1916 !important;
+    background-image: none !important;
+    border-color: #362f29 !important;
+    color: #f3ede4 !important;
+  }
+
+  html.dark:root :is(article, main) :is(h1, h2, h3, h4, strong, b, th),
+  html[data-theme="dark"]:root :is(article, main) :is(h1, h2, h3, h4, strong, b, th) {
+    color: #f5efe6 !important;
+  }
+
+  html.dark:root :is(article, main) :is(p, li, td, label, small, span):not(.mm-star-filled):not(.mm-star-empty),
+  html[data-theme="dark"]:root :is(article, main) :is(p, li, td, label, small, span):not(.mm-star-filled):not(.mm-star-empty) {
+    color: #dfd8ce !important;
+  }
+
+  html.dark:root :is(article, main) a:not([class*="btn"]):not([class*="button"]):not([data-mm-cta-btn]),
+  html[data-theme="dark"]:root :is(article, main) a:not([class*="btn"]):not([class*="button"]):not([data-mm-cta-btn]) {
+    color: #fbbf24 !important;
+  }
+
+  html.dark:root :is(article, main) :is(select, input, textarea),
+  html[data-theme="dark"]:root :is(article, main) :is(select, input, textarea) {
+    background-color: #24201b !important;
+    border-color: #423931 !important;
+    color: #f3ede4 !important;
+  }
+}
