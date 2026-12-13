@@ -221,7 +221,7 @@
     return getRecipeReviewSummary(slug);
   }
 
-  // Real Live Visitor Counter (Starts at 1 on first visit + syncs with Edge /api/visits)
+  // Real Live Visitor Counter (Increments global Cloudflare KV on every homepage visit)
   function addVisitorBadge() {
     const normPath = window.location.pathname.replace(/\/$/, "") || "/";
     if (normPath !== "/") return;
@@ -230,18 +230,9 @@
     const h1 = document.querySelector("h1");
     if (!h1) return;
 
-    let localVisits = 1;
-    let isNewSession = false;
+    let cachedCount = 1;
     try {
-      const stored = parseInt(localStorage.getItem("mm-visit-count-v3") || "0", 10);
-      if (!sessionStorage.getItem("mm-session-counted-v3")) {
-        localVisits = stored + 1;
-        isNewSession = true;
-        localStorage.setItem("mm-visit-count-v3", String(localVisits));
-        sessionStorage.setItem("mm-session-counted-v3", "1");
-      } else {
-        localVisits = Math.max(1, stored);
-      }
+      cachedCount = Math.max(1, parseInt(localStorage.getItem("mm-visit-count-v4") || "1", 10));
     } catch {}
 
     const eyebrow = h1.previousElementSibling;
@@ -253,7 +244,7 @@
       pill.innerHTML = '<span class="mm-visitor-dot"></span><span>' + num.toLocaleString() + label + "</span>";
     }
 
-    renderCount(localVisits);
+    renderCount(cachedCount);
 
     if (eyebrow && eyebrow.parentNode) {
       const row = document.createElement("div");
@@ -263,12 +254,14 @@
       row.appendChild(pill);
     }
 
-    // Sync with Cloudflare Worker edge counter so visits across all visitors increment live
-    fetch("/api/visits", { method: isNewSession ? "POST" : "GET" })
+    fetch("/api/visits", { method: "POST", cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && typeof data.count === "number" && data.count >= 1) {
-          renderCount(Math.max(data.count, localVisits));
+          renderCount(data.count);
+          try {
+            localStorage.setItem("mm-visit-count-v4", String(data.count));
+          } catch {}
         }
       })
       .catch(() => {});
