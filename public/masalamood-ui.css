@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Masala Mood — Editorial UI/UX, Roasted Clove Dark Mode & Mobile Uplift
+   Masala Mood — Adaptive Hero, 5-Star Ratings, Visitor Counter & Dark Mode
    ========================================================================== */
 
 :root {
@@ -24,7 +24,6 @@
   --mm-accent: #fbbf24;
   --mm-gold: #fbbf24;
 
-  /* Override theme-level CSS custom properties */
   --bg: #13100e;
   --bg-page: #13100e;
   --bg-card: #1c1714;
@@ -50,23 +49,20 @@ body {
   transition: background-color 0.22s ease, color 0.22s ease;
 }
 
-/* --------------------------------------------------------------------------
-   Header & Right-Side Action Controls (Instagram + Dark Mode Switch + Mobile Menu)
-   -------------------------------------------------------------------------- */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+/* Fix: Never pin the hero banner while scrolling */
+header,
+[class*="hero"] {
+  position: static !important;
 }
 
-/* Remove rectangular background box around inner <nav> */
 header nav {
   background: transparent !important;
   box-shadow: none !important;
 }
 
+/* --------------------------------------------------------------------------
+   Header Action Controls (Instagram + Dark Mode Switch + Mobile Drawer)
+   -------------------------------------------------------------------------- */
 .mm-header-controls {
   display: inline-flex;
   align-items: center;
@@ -75,7 +71,6 @@ header nav {
   flex-shrink: 0;
 }
 
-/* Instagram Pill Button */
 .mm-nav-ig {
   display: inline-flex;
   align-items: center;
@@ -104,12 +99,7 @@ header nav {
   background: rgba(251, 191, 36, 0.12);
   color: #fbbf24 !important;
 }
-:root.dark:root .mm-nav-ig:hover {
-  background: rgba(251, 191, 36, 0.22);
-  border-color: #fbbf24;
-}
 
-/* Pill Theme Toggle Switch */
 .mm-theme-switch {
   position: relative;
   display: inline-flex;
@@ -125,9 +115,6 @@ header nav {
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-.mm-theme-switch:hover {
-  border-color: #c2410c;
 }
 .mm-theme-switch svg {
   width: 13px;
@@ -156,7 +143,6 @@ header nav {
   background: #fbbf24;
 }
 
-/* Mobile Hamburger Button (hidden on desktop) */
 .mm-burger-btn {
   display: none;
   align-items: center;
@@ -176,35 +162,26 @@ header nav {
   color: #f5efe6 !important;
 }
 
-/* Slide-Down Mobile Navigation Drawer */
 .mm-mobile-drawer {
   display: none;
   position: fixed;
   left: 0;
   right: 0;
   top: 64px;
-  z-index: 49;
+  z-index: 60;
   padding: 16px 20px 24px;
   background: rgba(253, 251, 247, 0.98);
   border-bottom: 1px solid #e6dcc8;
   box-shadow: 0 18px 38px rgba(28, 25, 23, 0.14);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 .mm-mobile-drawer.is-open {
   display: block;
-  animation: mmSlideDown 0.18s ease-out;
 }
 :root.dark:root .mm-mobile-drawer {
   background: rgba(19, 16, 14, 0.98);
   border-bottom-color: #382e27;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
 }
-@keyframes mmSlideDown {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 .mm-mobile-links {
   display: flex;
   flex-direction: column;
@@ -221,23 +198,10 @@ header nav {
   font-weight: 600;
   text-decoration: none !important;
   color: #1c1917 !important;
-  background: transparent;
-  transition: background-color 0.15s ease;
-}
-.mm-mobile-links a:hover,
-.mm-mobile-links a[aria-current="page"] {
-  background: rgba(194, 65, 12, 0.1);
-  color: #9a3412 !important;
 }
 :root.dark:root .mm-mobile-links a {
   color: #f5efe6 !important;
 }
-:root.dark:root .mm-mobile-links a:hover,
-:root.dark:root .mm-mobile-links a[aria-current="page"] {
-  background: rgba(251, 191, 36, 0.14);
-  color: #fbbf24 !important;
-}
-
 .mm-mobile-ig-cta {
   display: flex;
   align-items: center;
@@ -254,7 +218,235 @@ header nav {
 }
 
 /* --------------------------------------------------------------------------
-   High-Specificity Dark Mode Surfaces (Beats Astro Scoped Styles)
+   Smart 2-Column Hero Layout (First-Time Mood Launcher + Repeat-User Resume)
+   -------------------------------------------------------------------------- */
+.mm-hero-split {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.3fr) minmax(270px, 0.95fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.mm-hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.mm-visitor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(255, 251, 235, 0.16);
+  border: 1px solid rgba(255, 251, 235, 0.28);
+  color: #fffbeb !important;
+  backdrop-filter: blur(6px);
+}
+.mm-visitor-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
+}
+
+.mm-hero-sidecard {
+  background: rgba(20, 14, 11, 0.26);
+  border: 1px solid rgba(255, 251, 235, 0.22);
+  border-radius: 18px;
+  padding: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fffbeb;
+}
+
+.mm-sidecard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.mm-sidecard-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #fde68a !important;
+}
+.mm-sidecard-switch {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 251, 235, 0.85) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 9999px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.mm-sidecard-switch:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.mm-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mm-mood-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-align: left;
+  background: rgba(255, 251, 235, 0.12) !important;
+  border: 1px solid rgba(255, 251, 235, 0.2) !important;
+  color: #fffbeb !important;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.mm-mood-tile:hover {
+  background: rgba(251, 191, 36, 0.24) !important;
+  border-color: #fbbf24 !important;
+  transform: translateY(-1px);
+}
+.mm-mood-tile strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fffbeb !important;
+}
+.mm-mood-tile span {
+  font-size: 0.71rem;
+  color: rgba(255, 251, 235, 0.82) !important;
+}
+
+.mm-repeat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mm-repeat-resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  text-decoration: none !important;
+  background: rgba(255, 251, 235, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  color: #fffbeb !important;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.mm-repeat-resume:hover {
+  background: rgba(251, 191, 36, 0.24);
+  transform: translateY(-1px);
+}
+.mm-repeat-resume small {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fde68a !important;
+}
+.mm-repeat-resume strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #fffbeb !important;
+}
+.mm-repeat-stats {
+  display: flex;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: rgba(255, 251, 235, 0.9);
+}
+.mm-repeat-stats span {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   5-Star Recipe Card Badge & Interactive Recipe Page Rating Widget
+   -------------------------------------------------------------------------- */
+.mm-card-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+:root.dark:root .mm-card-stars {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.3);
+}
+.mm-card-stars .mm-star-glyph {
+  color: #f59e0b;
+  letter-spacing: 0.5px;
+}
+
+.mm-rating-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 20px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--mm-surface-elevated);
+  border: 1px solid var(--mm-border);
+}
+.mm-rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.mm-star-btn {
+  background: transparent !important;
+  border: none !important;
+  padding: 2px 3px !important;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: #d6c7b2 !important;
+  cursor: pointer;
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+.mm-star-btn.is-active,
+.mm-star-btn:hover {
+  color: #f59e0b !important;
+  transform: scale(1.15);
+}
+.mm-rating-summary {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--mm-text);
+}
+.mm-rating-note {
+  font-size: 0.8rem;
+  color: var(--mm-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   High-Specificity Dark Mode Surfaces
    -------------------------------------------------------------------------- */
 @media screen {
   :root.dark:root,
@@ -263,7 +455,6 @@ header nav {
     color: var(--mm-text) !important;
   }
 
-  /* Header & Brand Logo */
   :root.dark:root header {
     background-color: rgba(19, 16, 14, 0.92) !important;
     border-bottom: 1px solid var(--mm-border) !important;
@@ -282,7 +473,6 @@ header nav {
     color: #fbbf24 !important;
   }
 
-  /* Footer Fix (Dark Espresso Surface + Crisp Ivory Headings + Warm Cream Links) */
   :root.dark:root footer,
   :root.dark:root footer > div {
     background-color: #0e0b0a !important;
@@ -308,11 +498,7 @@ header nav {
   :root.dark:root footer a:not([href="/"]) {
     color: #c9bfb3 !important;
   }
-  :root.dark:root footer a:not([href="/"]):hover {
-    color: #fbbf24 !important;
-  }
 
-  /* Recipe Cards, Filter Panels & Content Containers */
   :root.dark:root :is(
     article,
     aside,
@@ -325,13 +511,12 @@ header nav {
     .bg-stone-50,
     .bg-stone-100,
     .bg-amber-50
-  ):not([class*="gradient"]):not([style*="gradient"]):not([class*="hero"]) {
+  ):not([class*="gradient"]):not([style*="gradient"]):not([class*="hero"]):not(.mm-hero-sidecard) {
     background-color: var(--mm-surface) !important;
     border-color: var(--mm-border) !important;
     color: var(--mm-text) !important;
   }
 
-  /* Typography */
   :root.dark:root :is(h1, h2, h3, h4, h5, h6, strong, b):not([class*="hero"] *) {
     color: var(--mm-text) !important;
   }
@@ -339,13 +524,12 @@ header nav {
     color: var(--mm-text-muted) !important;
   }
 
-  /* Dietary Pills & Interactive Buttons */
   :root.dark:root :is(
     button,
     [class*="pill"],
     [class*="chip"],
     [class*="tag"]
-  ):not(.mm-theme-switch):not(.mm-burger-btn):not([class*="hero"] *):not([aria-pressed="true"]):not(.active) {
+  ):not(.mm-theme-switch):not(.mm-burger-btn):not(.mm-star-btn):not(.mm-mood-tile):not(.mm-sidecard-switch):not([class*="hero"] *):not([aria-pressed="true"]):not(.active) {
     background-color: var(--mm-surface-elevated) !important;
     color: var(--mm-text) !important;
     border-color: var(--mm-border) !important;
@@ -356,17 +540,6 @@ header nav {
     border-color: #fbbf24 !important;
   }
 
-  /* Category Badges inside Recipe Cards */
-  :root.dark:root article [class*="badge"],
-  :root.dark:root article [class*="category"],
-  :root.dark:root article > div > span:first-child,
-  :root.dark:root [class*="card"] > div > span:first-child {
-    background-color: rgba(251, 191, 36, 0.14) !important;
-    color: #fbbf24 !important;
-    border: 1px solid rgba(251, 191, 36, 0.28) !important;
-  }
-
-  /* Inputs & Selects */
   :root.dark:root input,
   :root.dark:root select,
   :root.dark:root textarea {
@@ -374,28 +547,19 @@ header nav {
     color: var(--mm-text) !important;
     border-color: var(--mm-border) !important;
   }
-  :root.dark:root input::placeholder,
-  :root.dark:root textarea::placeholder {
-    color: #9c8f82 !important;
-  }
 }
 
 /* --------------------------------------------------------------------------
-   Editorial Card Polish & Responsive Phone Experience (<= 768px)
+   Responsive Phone Experience (<= 860px)
    -------------------------------------------------------------------------- */
-article,
-[class*="card"] {
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}
-@media (hover: hover) {
-  article:hover,
-  [class*="card"]:hover {
-    transform: translateY(-3px);
+@media (max-width: 860px) {
+  .mm-hero-split {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 }
 
 @media (max-width: 768px) {
-  /* Collapse crowded desktop nav links into clean mobile drawer */
   header nav > a:not(.mm-nav-ig),
   header nav ul {
     display: none !important;
@@ -412,7 +576,6 @@ article,
     padding: 0;
   }
 
-  /* Prevent iOS/Android auto-zoom on form focus & improve tap targets */
   input,
   select,
   textarea {
@@ -420,35 +583,12 @@ article,
     min-height: 44px;
   }
 
-  /* Hero banner mobile spacing & full-width stacked CTAs */
   [class*="hero"] {
-    padding: 26px 20px !important;
+    padding: 22px 18px !important;
     border-radius: 20px !important;
   }
   [class*="hero"] h1 {
-    font-size: clamp(1.65rem, 6.8vw, 2.25rem) !important;
+    font-size: clamp(1.55rem, 6.4vw, 2.1rem) !important;
     line-height: 1.18 !important;
-  }
-  [class*="hero"] a,
-  [class*="hero"] button {
-    width: 100%;
-    justify-content: center;
-    min-height: 46px;
-  }
-
-  /* Horizontal swipeable row for dietary filter pills */
-  [class*="filter"] [class*="pill"],
-  [class*="dietary"] {
-    flex-shrink: 0;
-    min-height: 38px;
-  }
-  [class*="filter"] > div:last-child {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 4px;
-  }
-  [class*="filter"] > div:last-child::-webkit-scrollbar {
-    display: none;
   }
 }
