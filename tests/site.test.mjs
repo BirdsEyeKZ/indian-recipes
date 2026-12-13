@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const read = (relPath) => fs.readFileSync(path.resolve(relPath), "utf8");
 const exists = (relPath) => fs.existsSync(path.resolve(relPath));
@@ -69,7 +70,8 @@ describe("Masala Mood — UI, Dark Mode & Mobile Assets", () => {
     assert.match(css, /\.mm-rating-bar/);
   });
 
-  it("exports valid client controller logic in masalamood-ui.js", () => {
+  it("passes V8 syntax check and exports valid client controller logic in masalamood-ui.js", () => {
+    execFileSync(process.execPath, ["--check", path.resolve("public/masalamood-ui.js")]);
     const js = read("public/masalamood-ui.js");
     assert.match(js, /__mmToggleTheme/);
     assert.match(js, /itsmasalamood/);

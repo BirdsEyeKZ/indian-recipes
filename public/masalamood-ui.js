@@ -29,7 +29,6 @@
     const header = document.querySelector("header");
     if (!header) return;
 
-    // Remove any duplicate controls
     const existing = header.querySelectorAll(".mm-header-controls");
     for (let i = 1; i < existing.length; i++) existing[i].remove();
 
@@ -81,11 +80,11 @@
     const topNav = header.querySelector("nav");
     drawer.style.top = (topNav ? topNav.offsetHeight + 14 : 64) + "px";
     const links = Array.from(header.querySelectorAll("nav a:not(.mm-nav-ig)"));
-    const currentPath = window.location.pathname.replace(//$/, "") || "/";
+    const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
 
     list.innerHTML = links.map((a) => {
       const href = a.getAttribute("href") || "/";
-      const isCurrent = (href.replace(//$/, "") || "/") === currentPath;
+      const isCurrent = (href.replace(/\/$/, "") || "/") === currentPath;
       return '<a href="' + href + '"' + (isCurrent ? ' aria-current="page"' : "") + "><span>" + a.textContent.trim() + "</span><span>→</span></a>";
     }).join("");
   }
@@ -100,7 +99,7 @@
 
   function normalizeSlug(raw) {
     if (!raw) return "";
-    const cleaned = raw.split(/[?#]/)[0].replace(//$/, "");
+    const cleaned = raw.split(/[?#]/)[0].replace(/\/$/, "");
     const lastSegment = cleaned.includes("/") ? cleaned.split("/").filter(Boolean).pop() : cleaned;
     return (lastSegment || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
@@ -132,9 +131,12 @@
   }
 
   function addVisitorBadge() {
-    const h1 = document.querySelector("h1");
-    if (!h1 || !/Rich Indian Flavors|Masala Mood/i.test(h1.textContent)) return;
+    const normPath = window.location.pathname.replace(/\/$/, "") || "/";
+    if (normPath !== "/") return;
     if (document.querySelector(".mm-visitor-pill")) return;
+
+    const h1 = document.querySelector("h1");
+    if (!h1) return;
 
     let visits = 1;
     try {
@@ -160,14 +162,20 @@
       eyebrow.parentNode.insertBefore(row, eyebrow);
       row.appendChild(eyebrow);
       row.appendChild(pill);
+    } else if (h1.parentNode) {
+      h1.parentNode.insertBefore(pill, h1);
     }
   }
 
   function addCardStarRatings() {
-    const cards = document.querySelectorAll("article");
+    const cards = new Set([
+      ...document.querySelectorAll("article"),
+      ...Array.from(document.querySelectorAll('a[href*="/recipes/"]')).map((a) => a.closest("article, li, [class*='card']") || a)
+    ]);
+
     for (const card of cards) {
-      if (card.closest("header, nav, footer") || card.querySelector(".mm-card-stars")) continue;
-      const link = card.querySelector("a[href]");
+      if (!card || card.closest("header, nav, footer") || card.querySelector(".mm-card-stars")) continue;
+      const link = card.matches("a") ? card : card.querySelector("a[href]");
       const heading = card.querySelector("h2, h3, h4");
       const slug = normalizeSlug((link && link.getAttribute("href")) || (heading && heading.textContent) || "");
       if (!slug) continue;
@@ -177,13 +185,17 @@
       badge.className = "mm-card-stars";
       badge.innerHTML = '<span class="mm-star-glyph">★</span> ' + stats.avg + " (" + stats.count + ")";
 
-      const cookEl = Array.from(card.querySelectorAll("span, a, div, p")).find((el) => /^Cooks*→?$/i.test(el.textContent.trim()));
-      if (cookEl && cookEl.parentElement) cookEl.parentElement.insertBefore(badge, cookEl);
+      const cookEl = Array.from(card.querySelectorAll("span, a, div, p")).find((el) => /^Cook\s*→?$/i.test(el.textContent.trim()));
+      if (cookEl && cookEl.parentElement) {
+        cookEl.parentElement.insertBefore(badge, cookEl);
+      } else if (heading) {
+        heading.insertAdjacentElement("afterend", badge);
+      }
     }
   }
 
   function addRecipeDetailRatingBar() {
-    const pathMatch = window.location.pathname.match(//(?:recipes?|dishes?)/([^/?#]+)/);
+    const pathMatch = window.location.pathname.match(/\/(?:recipes?|dishes?)\/([^/?#]+)/);
     if (!pathMatch) return;
     const slug = normalizeSlug(pathMatch[1]);
     const h1 = document.querySelector("main h1, article h1, h1");
