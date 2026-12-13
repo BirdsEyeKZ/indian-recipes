@@ -162,3 +162,42 @@ describe("Masala Mood — Batch 4 Recipe Expansion (62 Recipes)", () => {
     assert.ok(fs.existsSync("public/images/recipes/south-indian-filter-coffee.svg"));
   });
 });
+
+describe("Masala Mood — All-Recipes Micro-Animations & Timer Coverage", () => {
+  it("ensures all 62 recipes have valid visuals, timed steps, and site-wide animation hooks", () => {
+    const css = read("public/masalamood-ui.css");
+    const js = read("public/masalamood-ui.js");
+
+    assert.match(css, /@keyframes mmSteamRise/);
+    assert.match(css, /@keyframes mmSpiceFloat/);
+    assert.match(css, /@keyframes mmStepBurst/);
+    assert.match(css, /\.mm-inline-timer/);
+    assert.match(js, /initRecipeAnimations/);
+    assert.match(js, /mm-demo-steam-layer/);
+    assert.match(js, /mm-inline-timer/);
+    assert.doesNotMatch(js, /DEMO_SLUG/);
+
+    const files = fs.readdirSync("src/content/recipes").filter((f) => f.endsWith(".md")).sort();
+    assert.ok(files.length >= 62, `Expected at least 62 recipes, found ${files.length}`);
+
+    const timePattern = /\b\d+\s*(?:(?:-|–|—|to)\s*\d+\s*)?(?:minutes?|mins?|seconds?|secs?)\b/i;
+
+    for (const file of files) {
+      const slug = file.replace(/\.md$/, "");
+      const md = read(`src/content/recipes/${file}`);
+
+      const imgMatch = md.match(/^image:\s*["']?([^"'\r\n]+)["']?\s*$/m);
+      assert.ok(imgMatch, `${file} missing image field for hero steam overlay`);
+      const publicImgPath = path.join("public", imgMatch[1].replace(/^\//, ""));
+      assert.ok(fs.existsSync(publicImgPath), `${file} references missing hero image ${publicImgPath}`);
+
+      const instMatch = md.match(/^instructions:\r?\n([\s\S]*?)(?=^[a-zA-Z0-9_]+:|\r?\n---)/m);
+      assert.ok(instMatch, `${file} missing instructions block`);
+      assert.match(
+        instMatch[1],
+        timePattern,
+        `${file} has no parseable timer duration in instructions for inline step timers`
+      );
+    }
+  });
+});

@@ -693,7 +693,7 @@
   }
 })();
 
-/* === v22 Resilient All-Recipes Micro-Animations (/recipes/*) === */
+/* === v23 Universal All-Recipes Micro-Animations (/recipes/*) === */
 (() => {
   const normPath = window.location.pathname.replace(/\/$/, "");
   if (!normPath.startsWith("/recipes/") || normPath === "/recipes") return;
@@ -704,130 +704,146 @@
     return m + ":" + String(s).padStart(2, "0");
   }
 
-  function findRecipeHeroContainer() {
-    // 1. Prioritize actual recipe dish image or picture
+  function attachSteamToHero() {
+    if (document.querySelector(".mm-demo-steam-layer")) return;
+
     const dishImg = document.querySelector(
-      'main img[src*="/images/recipes/"], main picture img, article img[src*="/images/recipes/"]'
+      'main img[src*="/images/recipes/"], article img[src*="/images/recipes/"], img[src*="/images/recipes/"]'
     );
-    if (dishImg) {
-      return dishImg.closest("picture, figure, div") || dishImg.parentElement;
+
+    let hostBox = null;
+    if (dishImg && dishImg.parentElement) {
+      if (dishImg.parentElement.classList.contains("mm-hero-anim-wrap")) {
+        hostBox = dishImg.parentElement;
+      } else {
+        const wrap = document.createElement("div");
+        wrap.className = "mm-hero-anim-wrap";
+        dishImg.parentNode.insertBefore(wrap, dishImg);
+        wrap.appendChild(dishImg);
+        hostBox = wrap;
+      }
+    } else {
+      const largeSvg = Array.from(document.querySelectorAll("main svg, article svg")).find((svg) => {
+        const vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+        return (vb.length === 4 && vb[2] >= 300) || svg.getBoundingClientRect().width >= 180;
+      });
+      if (largeSvg && largeSvg.parentElement) {
+        if (window.getComputedStyle(largeSvg.parentElement).position === "static") {
+          largeSvg.parentElement.style.position = "relative";
+        }
+        hostBox = largeSvg.parentElement;
+      }
     }
-    // 2. Fallback only to a large dish illustration <svg> (never small metadata icons)
-    const svgs = Array.from(document.querySelectorAll("main svg, article svg"));
-    const largeSvg = svgs.find((svg) => {
-      const rect = svg.getBoundingClientRect();
-      const vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
-      return rect.width >= 200 || (vb.length === 4 && vb[2] >= 300);
-    });
-    return largeSvg ? largeSvg.parentElement : null;
+
+    if (!hostBox) return;
+
+    const steamLayer = document.createElement("div");
+    steamLayer.className = "mm-demo-steam-layer";
+    steamLayer.innerHTML = [
+      '<svg viewBox="0 0 140 90" aria-hidden="true">',
+      '  <path class="mm-steam-wisp" d="M45 75 C38 58, 52 44, 44 24" />',
+      '  <path class="mm-steam-wisp" d="M70 78 C63 58, 77 42, 69 20" />',
+      '  <path class="mm-steam-wisp" d="M95 75 C88 58, 102 44, 94 24" />',
+      '</svg>',
+      '<span class="mm-spice-mote" style="left:42%;top:48%;--dx:-10px;animation-delay:0.35s;"></span>',
+      '<span class="mm-spice-mote" style="left:51%;top:44%;--dx:12px;animation-delay:1.4s;background:#f97316;"></span>',
+      '<span class="mm-spice-mote" style="left:58%;top:50%;--dx:-6px;animation-delay:2.3s;background:#84cc16;"></span>'
+    ].join("");
+    hostBox.appendChild(steamLayer);
   }
 
-  function initRecipeAnimations() {
-    if (document.querySelector(".mm-demo-progress-wrap")) return;
+  function injectInlineTimers() {
+    const candidates = document.querySelectorAll(
+      "main p, main li, article p, article li, [data-step] p, [data-step] div, [class*='step'] p, [class*='step'] div"
+    );
 
-    // 1. Sticky top cooking progress bar
-    const barWrap = document.createElement("div");
-    barWrap.className = "mm-demo-progress-wrap";
-    barWrap.innerHTML = '<div class="mm-demo-progress-bar"></div>';
-    document.body.appendChild(barWrap);
-    const barEl = barWrap.firstElementChild;
+    candidates.forEach((el) => {
+      if (el.closest("header, footer, nav, .mm-reviews-section, .mm-local-finder")) return;
+      if (el.querySelector(".mm-inline-timer")) return;
+      // Skip wrapper divs that contain child paragraphs or list items
+      if (el.tagName === "DIV" && el.querySelector("p, li, div, ol, ul")) return;
 
-    // 2. Rising steam wisps + floating spice motes over the actual dish hero illustration
-    const heroBox = findRecipeHeroContainer();
-    if (heroBox && !heroBox.querySelector(".mm-demo-steam-layer")) {
-      if (window.getComputedStyle(heroBox).position === "static") {
-        heroBox.style.position = "relative";
-      }
-      const steamLayer = document.createElement("div");
-      steamLayer.className = "mm-demo-steam-layer";
-      steamLayer.innerHTML = [
-        '<svg viewBox="0 0 140 90" aria-hidden="true">',
-        '  <path class="mm-steam-wisp" d="M45 75 C38 58, 52 44, 44 24" />',
-        '  <path class="mm-steam-wisp" d="M70 78 C63 58, 77 42, 69 20" />',
-        '  <path class="mm-steam-wisp" d="M95 75 C88 58, 102 44, 94 24" />',
-        '</svg>',
-        '<span class="mm-spice-mote" style="left:43%;top:48%;--dx:-10px;animation-delay:0.4s;"></span>',
-        '<span class="mm-spice-mote" style="left:51%;top:45%;--dx:12px;animation-delay:1.5s;background:#f97316;"></span>',
-        '<span class="mm-spice-mote" style="left:57%;top:50%;--dx:-6px;animation-delay:2.4s;background:#84cc16;"></span>'
-      ].join("");
-      heroBox.appendChild(steamLayer);
-    }
+      const txt = el.textContent || "";
+      if (!/\b\d+\s*(?:(?:-|–|—|to)\s*\d+\s*)?(?:minutes?|mins?|seconds?|secs?)\b/i.test(txt)) return;
 
-    // 3. Interactive inline countdown timers for minutes & seconds inside instruction steps
-    const stepParas = document.querySelectorAll("main p, main li, article p, article li");
-    stepParas.forEach((p) => {
-      if (p.closest("header, footer, nav, .mm-reviews-section, .mm-local-finder")) return;
-      if (p.querySelector(".mm-inline-timer")) return;
-      const txt = p.textContent || "";
-      if (!/\b\d+\s*(?:minutes?|mins?|seconds?|secs?)\b/i.test(txt)) return;
-
-      p.innerHTML = p.innerHTML.replace(
-        /(<[^>]+>)|\b(\d+)\s*(minutes?|mins?|seconds?|secs?)\b/gi,
-        (match, tag, numStr, unit) => {
+      el.innerHTML = el.innerHTML.replace(
+        /(<[^>]+>)|\b(\d+)\s*(?:(?:-|–|—|to)\s*(\d+)\s*)?(minutes?|mins?|seconds?|secs?)\b/gi,
+        (match, tag, firstNum, secondNum, unit) => {
           if (tag) return tag;
-          const val = parseInt(numStr, 10);
+          const val = parseInt(secondNum || firstNum, 10);
           if (!Number.isFinite(val) || val <= 0) return match;
           const isSec = /^sec/i.test(unit);
           const totalSec = isSec ? val : val * 60;
-          const label = formatSeconds(totalSec);
           return (
             '<button type="button" class="mm-inline-timer" data-seconds="' +
             totalSec +
             '" title="Click to start or pause step timer">⏱ ' +
-            label +
+            formatSeconds(totalSec) +
             "</button>"
           );
         }
       );
     });
+  }
 
-    document.addEventListener(
-      "click",
-      (e) => {
-        const btn = e.target.closest(".mm-inline-timer");
-        if (!btn) return;
-        e.preventDefault();
-        e.stopPropagation();
+  function initRecipeAnimations() {
+    if (!document.querySelector(".mm-demo-progress-wrap")) {
+      const barWrap = document.createElement("div");
+      barWrap.className = "mm-demo-progress-wrap";
+      barWrap.innerHTML = '<div class="mm-demo-progress-bar"></div>';
+      document.body.appendChild(barWrap);
+    }
+    const barEl = document.querySelector(".mm-demo-progress-bar");
 
-        if (btn._interval) {
-          clearInterval(btn._interval);
-          btn._interval = null;
-          btn.classList.remove("is-running");
-          return;
-        }
+    attachSteamToHero();
+    injectInlineTimers();
 
-        let remaining = parseInt(btn.dataset.remaining || btn.dataset.seconds || "60", 10);
-        if (remaining <= 0) {
-          remaining = parseInt(btn.dataset.seconds || "60", 10);
-          btn.classList.remove("is-done");
-        }
+    if (!window.__mmTimersBound) {
+      window.__mmTimersBound = true;
+      document.addEventListener(
+        "click",
+        (e) => {
+          const btn = e.target.closest(".mm-inline-timer");
+          if (!btn) return;
+          e.preventDefault();
+          e.stopPropagation();
 
-        btn.classList.add("is-running");
-        btn.textContent = "⏸ " + formatSeconds(remaining);
-
-        btn._interval = setInterval(() => {
-          remaining -= 1;
-          btn.dataset.remaining = String(remaining);
-          if (remaining <= 0) {
+          if (btn._interval) {
             clearInterval(btn._interval);
             btn._interval = null;
             btn.classList.remove("is-running");
-            btn.classList.add("is-done");
-            btn.textContent = "✓ Done!";
-          } else {
-            btn.textContent = "⏸ " + formatSeconds(remaining);
+            return;
           }
-        }, 1000);
-      },
-      true
-    );
 
-    // 4. Track step completion across any step card/button markup and update progress bar
+          let remaining = parseInt(btn.dataset.remaining || btn.dataset.seconds || "60", 10);
+          if (remaining <= 0) {
+            remaining = parseInt(btn.dataset.seconds || "60", 10);
+            btn.classList.remove("is-done");
+          }
+
+          btn.classList.add("is-running");
+          btn.textContent = "⏸ " + formatSeconds(remaining);
+
+          btn._interval = setInterval(() => {
+            remaining -= 1;
+            btn.dataset.remaining = String(remaining);
+            if (remaining <= 0) {
+              clearInterval(btn._interval);
+              btn._interval = null;
+              btn.classList.remove("is-running");
+              btn.classList.add("is-done");
+              btn.textContent = "✓ Done!";
+            } else {
+              btn.textContent = "⏸ " + formatSeconds(remaining);
+            }
+          }, 1000);
+        },
+        true
+      );
+    }
+
     function syncStepProgress(triggerEl) {
-      const stepCards = Array.from(
-        document.querySelectorAll('[data-step], [class*="step-card"], [class*="instruction-step"], [class*="step"]')
-      ).filter((el) => el.querySelector("button") || /mark done|done|completed/i.test(el.textContent || ""));
-
+      if (!barEl) return;
       const stepBtns = Array.from(document.querySelectorAll("main button, article button")).filter((b) =>
         /mark done|^done\b|completed/i.test((b.textContent || "").trim())
       );
@@ -847,9 +863,13 @@
             (card && /done|completed/i.test(card.className + " " + (card.dataset.done || "")))
           );
         }).length;
-      } else if (stepCards.length > 0) {
-        total = stepCards.length;
-        done = stepCards.filter((c) => /done|completed/i.test(c.className + " " + (c.dataset.done || ""))).length;
+      } else {
+        const checkboxes = Array.from(document.querySelectorAll('main input[type="checkbox"], article input[type="checkbox"]'))
+          .filter((cb) => cb.closest('[data-step], [class*="step"], ol, [class*="instruction"]'));
+        if (checkboxes.length > 0) {
+          total = checkboxes.length;
+          done = checkboxes.filter((cb) => cb.checked).length;
+        }
       }
 
       if (total > 0) {
@@ -872,8 +892,17 @@
     });
 
     const mainEl = document.querySelector("main") || document.body;
-    const obs = new MutationObserver(() => syncStepProgress(null));
-    obs.observe(mainEl, { subtree: true, attributes: true, attributeFilter: ["class", "aria-pressed", "data-done"] });
+    const obs = new MutationObserver(() => {
+      attachSteamToHero();
+      injectInlineTimers();
+      syncStepProgress(null);
+    });
+    obs.observe(mainEl, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "aria-pressed", "data-done", "checked"]
+    });
     syncStepProgress(null);
   }
 

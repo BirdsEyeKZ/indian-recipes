@@ -28,7 +28,7 @@ tier2Ingredients:
     substitute: "Omit if using only mustard seeds."
 instructions:
   - stepTitle: "Temper Spices and Peanuts"
-    text: "Heat oil in a wide skillet over medium heat. Add mustard seeds and peanuts, cooking until seeds pop and peanuts turn golden."
+    text: "Heat oil in a wide skillet over medium heat. Add mustard seeds and peanuts, cooking until seeds pop and peanuts turn golden and let rest for 2 minutes before serving."
     sensoryCue: "Listen for the sharp popping sound of mustard seeds and watch for toasted peanuts."
   - stepTitle: "Toss with Turmeric and Rice"
     text: "Stir in turmeric and cooled basmati rice, tossing gently until every grain is coated in golden yellow color."
