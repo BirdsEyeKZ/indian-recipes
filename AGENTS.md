@@ -1,4 +1,4 @@
-# Repository Guidelines: Approachable Indian Cooking
+# Repository Guidelines: Masala Mood Cooking
 
 ## Project Stack
 - **Framework:** Astro 5 static output (`dist/`) deployed on Cloudflare Workers / Pages.

@@ -1,58 +1,48 @@
-interface Env {
-  ASSETS: { fetch: (request: Request) => Promise<Response> };
-  BUTTONDOWN_API_KEY?: string;
-}
-
-interface CfRequest extends Request {
-  cf?: {
-    country?: string;
-    city?: string;
+export interface Env {
+  ASSETS: {
+    fetch: (request: Request) => Promise<Response>;
   };
 }
 
 export default {
-  async fetch(request: CfRequest, env: Env): Promise<Response> {
-    const reqUrl = new URL(request.url);
-    if (reqUrl.hostname === "www.masalamood.com") {
-      reqUrl.hostname = "masalamood.com";
-      return Response.redirect(reqUrl.toString(), 301);
-    }
+  async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === "/api/geo") {
-      const country = request.cf?.country || "US";
-      const city = request.cf?.city || "";
+    // 1. Permanent 301 redirect from www.masalamood.com to canonical apex domain
+    if (url.hostname === "www.masalamood.com") {
+      url.hostname = "masalamood.com";
+      return Response.redirect(url.toString(), 301);
+    }
 
-      return new Response(JSON.stringify({ country, city }), {
+    // 2. Edge geolocation endpoint for LocalStoreFinder.astro on Cloudflare Workers
+    if (url.pathname === "/api/geo") {
+      const cf = (request as Request & { cf?: Record<string, unknown> }).cf || {};
+      const payload = {
+        country: typeof cf.country === "string" ? cf.country : "US",
+        region: typeof cf.region === "string" ? cf.region : "",
+        city: typeof cf.city === "string" ? cf.city : "",
+        continent: typeof cf.continent === "string" ? cf.continent : "NA"
+      };
+      return new Response(JSON.stringify(payload), {
+        status: 200,
         headers: {
-          "Content-Type": "application/json",
-          "Cache-Control": "no-store",
-        },
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=3600"
+        }
       });
     }
 
-    if (url.pathname === "/api/subscribe" && request.method === "POST") {
-      const formData = await request.formData();
-      const email = String(formData.get("email") || "").trim();
+    // 3. Serve static Astro assets with hardened security headers
+    const assetResponse = await env.ASSETS.fetch(request);
+    const headers = new Headers(assetResponse.headers);
+    headers.set("X-Content-Type-Options", "nosniff");
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    headers.set("X-Frame-Options", "SAMEORIGIN");
 
-      if (!email || !email.includes("@")) {
-        return new Response("Please enter a valid email address.", { status: 400 });
-      }
-
-      if (env.BUTTONDOWN_API_KEY) {
-        await fetch("https://api.buttondown.com/v1/subscribers", {
-          method: "POST",
-          headers: {
-            Authorization: `Token ${env.BUTTONDOWN_API_KEY}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email_address: email }),
-        }).catch(() => {});
-      }
-
-      return Response.redirect(`${url.origin}/cheat-sheet?subscribed=1`, 303);
-    }
-
-    return env.ASSETS.fetch(request);
-  },
+    return new Response(assetResponse.body, {
+      status: assetResponse.status,
+      statusText: assetResponse.statusText,
+      headers
+    });
+  }
 };
