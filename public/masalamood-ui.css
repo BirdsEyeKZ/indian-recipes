@@ -723,3 +723,20 @@ a.mm-card-stars:hover {
     color: #d6cfc5 !important;
   }
 }
+
+
+/* === v11 Dark Mode Pill, Badge & Disclosure Callout Contrast Polish === */
+@media screen {
+  html.dark:root main [data-mm-dark-pill="true"],
+  html[data-theme="dark"]:root main [data-mm-dark-pill="true"] {
+    background-color: #26221e !important;
+    background-image: none !important;
+    border-color: #3d352e !important;
+    color: #ede8e0 !important;
+  }
+
+  html.dark:root main [data-mm-dark-pill="true"] :is(span, strong, b, p, a, small, svg),
+  html[data-theme="dark"]:root main [data-mm-dark-pill="true"] :is(span, strong, b, p, a, small, svg) {
+    color: #ede8e0 !important;
+  }
+}

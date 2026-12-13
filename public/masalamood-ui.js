@@ -445,6 +445,30 @@
     });
   }
 
+  function polishDarkModePills() {
+    const main = document.querySelector("main");
+    if (!main) return;
+    const isDark = document.documentElement.classList.contains("dark");
+    if (!isDark) return;
+
+    const nodes = main.querySelectorAll("div, p, span, aside, small, li");
+    for (const el of nodes) {
+      if (el.closest(".mm-hero-banner, [class*='hero'], .mm-rating-bar, .mm-reviews-section, svg")) continue;
+      if (el.dataset.mmDarkPill === "true") continue;
+      const bg = window.getComputedStyle(el).backgroundColor;
+      const m = bg && bg.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (!m) continue;
+      const alpha = m[4] !== undefined ? parseFloat(m[4]) : 1;
+      if (alpha < 0.25) continue;
+      const r = parseInt(m[1], 10);
+      const g = parseInt(m[2], 10);
+      const b = parseInt(m[3], 10);
+      if (r > 175 && g > 165 && b > 145) {
+        el.dataset.mmDarkPill = "true";
+      }
+    }
+  }
+
   function boot() {
     initTheme();
     markHeroBanner();
@@ -452,6 +476,7 @@
     addVisitorBadge();
     addCardStarRatings();
     addRecipeDetailRatingAndComments();
+    polishDarkModePills();
   }
 
   initTheme();
@@ -479,6 +504,7 @@
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-theme-toggle]")) {
       window.__mmToggleTheme();
+      setTimeout(polishDarkModePills, 20);
       return;
     }
     if (e.target.closest("[data-mobile-menu-toggle]")) {
