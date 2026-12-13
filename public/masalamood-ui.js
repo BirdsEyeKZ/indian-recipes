@@ -167,6 +167,11 @@
     }
     all[slug] = entry;
     saveAllReviews(all);
+    fetch("/api/reviews?slug=" + encodeURIComponent(slug), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stars })
+    }).catch(() => {});
     return getRecipeReviewSummary(slug);
   }
 
@@ -190,6 +195,11 @@
     });
     all[slug] = entry;
     saveAllReviews(all);
+    fetch("/api/reviews?slug=" + encodeURIComponent(slug), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stars, author, text })
+    }).catch(() => {});
     return getRecipeReviewSummary(slug);
   }
 
@@ -205,6 +215,9 @@
     }
     all[slug] = entry;
     saveAllReviews(all);
+    fetch("/api/reviews?slug=" + encodeURIComponent(slug) + "&id=" + encodeURIComponent(id), {
+      method: "DELETE"
+    }).catch(() => {});
     return getRecipeReviewSummary(slug);
   }
 
@@ -498,6 +511,48 @@
     darkPolishTimer = setTimeout(polishDarkModeSurfaces, 80);
   }
 
+  // Sync global ratings & comments from Cloudflare KV (/api/reviews)
+  function syncGlobalReviews() {
+    const pathMatch = window.location.pathname.match(/\/(?:recipes?|dishes?)\/([^/?#]+)/);
+    if (pathMatch) {
+      const slug = normalizeSlug(pathMatch[1]);
+      fetch("/api/reviews?slug=" + encodeURIComponent(slug))
+        .then((r) => (r.ok ? r.json() : null))
+        .then((remote) => {
+          if (!remote || (!Array.isArray(remote.ratings) && !Array.isArray(remote.comments))) return;
+          const all = getAllReviews();
+          all[slug] = { ratings: remote.ratings || [], comments: remote.comments || [] };
+          saveAllReviews(all);
+          document.querySelector(".mm-rating-bar")?.remove();
+          document.getElementById("mm-reviews")?.remove();
+          addRecipeDetailRatingAndComments();
+        })
+        .catch(() => {});
+    } else if (!isRecipeDetailPage()) {
+      fetch("/api/reviews")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((index) => {
+          if (!index || typeof index !== "object") return;
+          const all = getAllReviews();
+          let changed = false;
+          for (const [slug, stats] of Object.entries(index)) {
+            if (stats && stats.count > 0 && (!all[slug] || all[slug].ratings.length < stats.count)) {
+              const avgNum = parseFloat(stats.avg) || 5;
+              all[slug] = all[slug] || { ratings: [], comments: [] };
+              all[slug].ratings = Array.from({ length: stats.count }, () => avgNum);
+              changed = true;
+            }
+          }
+          if (changed) {
+            saveAllReviews(all);
+            document.querySelectorAll(".mm-card-stars").forEach((el) => el.remove());
+            addCardStarRatings();
+          }
+        })
+        .catch(() => {});
+    }
+  }
+
   function boot() {
     initTheme();
     markHeroBanner();
@@ -506,6 +561,7 @@
     addCardStarRatings();
     addRecipeDetailRatingAndComments();
     polishDarkModeSurfaces();
+    syncGlobalReviews();
   }
 
   initTheme();

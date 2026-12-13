@@ -1,9 +1,16 @@
 {
-  "name": "indian-recipes",
-  "main": "src/worker.ts",
-  "compatibility_date": "2026-12-08",
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS"
-  }
+	"name": "indian-recipes",
+	"main": "src/worker.ts",
+	"compatibility_date": "2026-12-08",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "MASALAMOOD_KV",
+			"id": "b783408188ea4077849e0f3c956a2f05",
+			"remote": true
+		}
+	]
 }
