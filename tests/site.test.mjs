@@ -139,3 +139,12 @@ describe("Masala Mood — Recipe Schema, Timing Math & SVG Visual Integrity", ()
     });
   }
 });
+
+describe("Masala Mood — Amazon Associates Compliance", () => {
+  it("configures Store ID birdseyekz-20 and mandatory Operating Agreement disclosures", () => {
+    const pantry = read("src/data/pantry.ts") + "\n" + read("src/components/LocalStoreFinder.astro");
+    assert.match(pantry, /birdseyekz-20/);
+    assert.match(read("src/layouts/BaseLayout.astro"), /As an Amazon Associate I earn from qualifying purchases\./);
+    assert.match(read("src/pages/privacy-policy.astro"), /As an Amazon Associate I earn from qualifying purchases\./);
+  });
+});

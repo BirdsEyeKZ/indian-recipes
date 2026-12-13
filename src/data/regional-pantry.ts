@@ -18,7 +18,7 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     mainstreamStores: "Walmart, Kroger, Whole Foods, Trader Joe's",
     specialtyGrocerTerm: "Indian grocery store",
     amazonDomain: "amazon.com",
-    affiliateTag: "YOUR-US-TAG-20",
+    affiliateTag: "birdseyekz-20",
     aliases: { "Fresh cilantro": "Fresh cilantro", "kosher salt": "kosher salt" },
     aisleHints: {
       "garam masala": { where: "Supermarket", tip: "Standard spice aisle (McCormick / Simply Organic)." },
@@ -36,7 +36,7 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     mainstreamStores: "Tesco, Sainsbury's, Asda, Morrisons",
     specialtyGrocerTerm: "Indian supermarket",
     amazonDomain: "amazon.co.uk",
-    affiliateTag: "YOUR-UK-TAG-21",
+    affiliateTag: "birdseyekz-20",
     aliases: { "Fresh cilantro": "Fresh coriander", "kosher salt": "sea salt flakes" },
     aisleHints: {
       "garam masala": { where: "Supermarket", tip: "World Foods aisle (TRS, Natco, or Schwartz)." },
@@ -54,7 +54,7 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     mainstreamStores: "Albert Heijn, Jumbo, Lidl",
     specialtyGrocerTerm: "Indian toko OR Amazing Oriental",
     amazonDomain: "amazon.nl",
-    affiliateTag: "YOUR-NL-TAG-21",
+    affiliateTag: "birdseyekz-20",
     aliases: { "Fresh cilantro": "Verse koriander", "kosher salt": "grof zeezout" },
     aisleHints: {
       "garam masala": { where: "Supermarket", tip: "Albert Heijn & Jumbo (Jonnie Boer or Verstegen spice jars)." },
@@ -72,7 +72,7 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     mainstreamStores: "REWE, Edeka, Kaufland",
     specialtyGrocerTerm: "Indischer Supermarkt OR Asia Markt",
     amazonDomain: "amazon.de",
-    affiliateTag: "YOUR-DE-TAG-21",
+    affiliateTag: "birdseyekz-20",
     aliases: { "Fresh cilantro": "Frischer Koriander", "kosher salt": "Meersalz" },
     aisleHints: {
       "garam masala": { where: "Supermarket", tip: "Larger REWE or Edeka spice sections (Ostmann / Fuchs)." },
@@ -90,7 +90,7 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     mainstreamStores: "No Frills, Loblaws, Metro, Walmart",
     specialtyGrocerTerm: "Indian grocery store",
     amazonDomain: "amazon.ca",
-    affiliateTag: "YOUR-CA-TAG-20",
+    affiliateTag: "birdseyekz-20",
     aliases: { "Fresh cilantro": "Fresh cilantro", "kosher salt": "kosher salt" },
     aisleHints: {
       "garam masala": { where: "Supermarket", tip: "International aisle (Suraj or Club House)." },
@@ -108,7 +108,7 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     mainstreamStores: "Local Kirana, Blinkit, Zepto, BigBasket",
     specialtyGrocerTerm: "kirana store",
     amazonDomain: "amazon.in",
-    affiliateTag: "YOUR-IN-TAG-21",
+    affiliateTag: "birdseyekz-20",
     aliases: { "Fresh cilantro": "Fresh coriander leaves (dhania)", "kosher salt": "regular table or rock salt" },
     aisleHints: {
       "garam masala": { where: "Supermarket", tip: "Any local kirana store or instant delivery app." },

@@ -28,7 +28,7 @@ export const PANTRY_CATALOG: Record<string, PantryProduct> = {
     searchQuery: "garam masala spice",
     image: "/images/spices/garam-masala.svg",
     imageAlt: "Garam Masala — Warming Blend",
-    affiliateUrl: "https://www.amazon.com/s?k=garam+masala+spice&tag=YOUR-TAG-20",
+    affiliateUrl: "https://www.amazon.com/s?k=garam+masala+spice&tag=birdseyekz-20",
   },
   "cumin-seeds": {
     id: "cumin-seeds",
@@ -38,7 +38,7 @@ export const PANTRY_CATALOG: Record<string, PantryProduct> = {
     searchQuery: "whole cumin seeds",
     image: "/images/spices/cumin-seeds.svg",
     imageAlt: "Cumin Seeds — Earthy & Nutty",
-    affiliateUrl: "https://www.amazon.com/s?k=whole+cumin+seeds&tag=YOUR-TAG-20",
+    affiliateUrl: "https://www.amazon.com/s?k=whole+cumin+seeds&tag=birdseyekz-20",
   },
   "kasuri-methi": {
     id: "kasuri-methi",
@@ -48,7 +48,7 @@ export const PANTRY_CATALOG: Record<string, PantryProduct> = {
     searchQuery: "kasuri methi dried fenugreek leaves",
     image: "/images/spices/kasuri-methi.svg",
     imageAlt: "Kasuri Methi — Fenugreek Leaves",
-    affiliateUrl: "https://www.amazon.com/s?k=kasuri+methi+dried+fenugreek+leaves&tag=YOUR-TAG-20",
+    affiliateUrl: "https://www.amazon.com/s?k=kasuri+methi+dried+fenugreek+leaves&tag=birdseyekz-20",
   },
   "kashmiri-chili": {
     id: "kashmiri-chili",
@@ -58,7 +58,7 @@ export const PANTRY_CATALOG: Record<string, PantryProduct> = {
     searchQuery: "kashmiri red chili powder",
     image: "/images/spices/kashmiri-chili.svg",
     imageAlt: "Kashmiri Chili — Vibrant Crimson",
-    affiliateUrl: "https://www.amazon.com/s?k=kashmiri+red+chili+powder&tag=YOUR-TAG-20",
+    affiliateUrl: "https://www.amazon.com/s?k=kashmiri+red+chili+powder&tag=birdseyekz-20",
   },
   "turmeric-powder": {
     id: "turmeric-powder",
@@ -68,7 +68,7 @@ export const PANTRY_CATALOG: Record<string, PantryProduct> = {
     searchQuery: "organic turmeric powder",
     image: "/images/spices/turmeric-powder.svg",
     imageAlt: "Turmeric — Golden Haldi",
-    affiliateUrl: "https://www.amazon.com/s?k=organic+turmeric+powder&tag=YOUR-TAG-20",
+    affiliateUrl: "https://www.amazon.com/s?k=organic+turmeric+powder&tag=birdseyekz-20",
   },
   "basmati-rice": {
     id: "basmati-rice",
@@ -78,7 +78,7 @@ export const PANTRY_CATALOG: Record<string, PantryProduct> = {
     searchQuery: "aged extra long grain basmati rice",
     image: "/images/spices/basmati-rice.svg",
     imageAlt: "Basmati Rice — Aged Long-Grain",
-    affiliateUrl: "https://www.amazon.com/s?k=aged+extra+long+grain+basmati+rice&tag=YOUR-TAG-20",
+    affiliateUrl: "https://www.amazon.com/s?k=aged+extra+long+grain+basmati+rice&tag=birdseyekz-20",
   },
   "skillet-12": {
     id: "skillet-12",
@@ -88,6 +88,6 @@ export const PANTRY_CATALOG: Record<string, PantryProduct> = {
     searchQuery: "12 inch deep stainless steel saute pan with lid",
     image: "/images/spices/skillet-12.svg",
     imageAlt: "12-Inch Skillet — Deep Tri-Ply Pan",
-    affiliateUrl: "https://www.amazon.com/s?k=12+inch+deep+stainless+steel+saute+pan+with+lid&tag=YOUR-TAG-20",
+    affiliateUrl: "https://www.amazon.com/s?k=12+inch+deep+stainless+steel+saute+pan+with+lid&tag=birdseyekz-20",
   },
 };
