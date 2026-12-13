@@ -190,6 +190,12 @@ describe("Masala Mood — All-Recipes Micro-Animations & Timer Coverage", () => 
       assert.ok(imgMatch, `${file} missing image field for hero steam overlay`);
       const publicImgPath = path.join("public", imgMatch[1].replace(/^\//, ""));
       assert.ok(fs.existsSync(publicImgPath), `${file} references missing hero image ${publicImgPath}`);
+      const svgRaw = fs.readFileSync(publicImgPath, "utf8");
+      assert.doesNotMatch(
+        svgRaw,
+        /&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/,
+        `${publicImgPath} contains an unescaped XML ampersand (&)`
+      );
 
       const instMatch = md.match(/^instructions:\r?\n([\s\S]*?)(?=^[a-zA-Z0-9_]+:|\r?\n---)/m);
       assert.ok(instMatch, `${file} missing instructions block`);

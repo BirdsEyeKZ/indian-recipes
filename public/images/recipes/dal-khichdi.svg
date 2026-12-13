@@ -24,7 +24,7 @@
        <path d="M126 124 C126 184 176 206 240 206 C304 206 354 184 354 124 Z" fill="#FDE68A"/>
        <ellipse cx="240" cy="124" rx="114" ry="30" fill="#FFFBEB"/>
        <ellipse cx="240" cy="126" rx="102" ry="24" fill="#FBBF24"/>
-       <!-- Cream swirl & herbs -->
+       <!-- Cream swirl &amp; herbs -->
        <path d="M195 125 Q240 112 285 126 Q240 138 205 128" stroke="#FFFBEB" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85"/>
        <circle cx="232" cy="122" r="6" fill="#15803D"/>
        <circle cx="252" cy="127" r="5" fill="#15803D"/>
