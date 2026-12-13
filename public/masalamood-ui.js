@@ -556,7 +556,8 @@
 
     for (const el of textEls) {
       if (siteHeader && siteHeader.contains(el)) continue;
-      if (el.closest(".mm-hero-banner, .mm-visitor-pill, .mm-nav-ig, .mm-mobile-drawer, svg")) continue;
+      if (el.closest(".mm-visitor-pill, .mm-nav-ig, .mm-mobile-drawer, svg")) continue;
+      if (el.closest(".mm-hero-banner") && el.tagName !== "A" && el.tagName !== "BUTTON") continue;
       if (el.classList.contains("mm-star-filled") || el.classList.contains("mm-star-empty")) continue;
       if (!el.textContent || !el.textContent.trim()) continue;
 

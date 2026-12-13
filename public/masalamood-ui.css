@@ -914,3 +914,21 @@ a.mm-card-stars:hover {
     color: #14110e !important;
   }
 }
+
+
+/* === v18 Yellow / Amber CTA Button Foreground Contrast Fix === */
+@media screen {
+  html.dark:root .mm-hero-banner a:first-of-type,
+  html[data-theme="dark"]:root .mm-hero-banner a:first-of-type,
+  html.dark:root :is(a, button):is([class*="amber"], [class*="yellow"], [class*="gold"], [class*="saffron"], [data-mm-contrast="dark"]),
+  html[data-theme="dark"]:root :is(a, button):is([class*="amber"], [class*="yellow"], [class*="gold"], [class*="saffron"], [data-mm-contrast="dark"]) {
+    color: #14110e !important;
+  }
+
+  html.dark:root .mm-hero-banner a:first-of-type *,
+  html[data-theme="dark"]:root .mm-hero-banner a:first-of-type *,
+  html.dark:root [data-mm-contrast="dark"] *,
+  html[data-theme="dark"]:root [data-mm-contrast="dark"] * {
+    color: #14110e !important;
+  }
+}
