@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Masala Mood — Editorial UI/UX, Roasted Clove Dark Mode & Mobile Uplift
+   ========================================================================== */
+
+:root {
+  --mm-bg: #fdfbf7;
+  --mm-surface: #ffffff;
+  --mm-surface-elevated: #f6f0e4;
+  --mm-border: #e6dcc8;
+  --mm-text: #1c1917;
+  --mm-text-muted: #57534e;
+  --mm-accent: #c2410c;
+  --mm-gold: #f59e0b;
+}
+
+:root.dark:root {
+  color-scheme: dark;
+  --mm-bg: #13100e;
+  --mm-surface: #1c1714;
+  --mm-surface-elevated: #261f1b;
+  --mm-border: #382e27;
+  --mm-text: #f5efe6;
+  --mm-text-muted: #cfc4b6;
+  --mm-accent: #fbbf24;
+  --mm-gold: #fbbf24;
+
+  /* Override theme-level CSS custom properties */
+  --bg: #13100e;
+  --bg-page: #13100e;
+  --bg-card: #1c1714;
+  --bg-surface: #1c1714;
+  --cream: #13100e;
+  --surface: #1c1714;
+  --card: #1c1714;
+  --ink: #f5efe6;
+  --text: #f5efe6;
+  --text-primary: #f5efe6;
+  --text-muted: #cfc4b6;
+  --muted: #cfc4b6;
+  --border: #382e27;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: rgba(245, 158, 11, 0.2);
+}
+
+body {
+  overflow-x: hidden;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Header & Right-Side Action Controls (Instagram + Dark Mode Switch + Mobile Menu)
+   -------------------------------------------------------------------------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Remove rectangular background box around inner <nav> */
+header nav {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.mm-header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+/* Instagram Pill Button */
+.mm-nav-ig {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none !important;
+  border: 1px solid rgba(194, 65, 12, 0.32);
+  background: rgba(194, 65, 12, 0.08);
+  color: #9a3412 !important;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.mm-nav-ig:hover {
+  background: rgba(194, 65, 12, 0.16);
+  border-color: #c2410c;
+  transform: translateY(-1px);
+}
+:root.dark:root .mm-nav-ig {
+  border-color: rgba(251, 191, 36, 0.42);
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24 !important;
+}
+:root.dark:root .mm-nav-ig:hover {
+  background: rgba(251, 191, 36, 0.22);
+  border-color: #fbbf24;
+}
+
+/* Pill Theme Toggle Switch */
+.mm-theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 56px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  border: 1px solid #d6c7b2;
+  background: #efe7da !important;
+  color: #9a3412 !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.mm-theme-switch:hover {
+  border-color: #c2410c;
+}
+.mm-theme-switch svg {
+  width: 13px;
+  height: 13px;
+  z-index: 1;
+  pointer-events: none;
+}
+.mm-theme-switch .mm-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+}
+:root.dark:root .mm-theme-switch {
+  border-color: rgba(251, 191, 36, 0.48) !important;
+  background: #28201b !important;
+  color: #fbbf24 !important;
+}
+:root.dark:root .mm-theme-switch .mm-switch-thumb {
+  transform: translateX(26px);
+  background: #fbbf24;
+}
+
+/* Mobile Hamburger Button (hidden on desktop) */
+.mm-burger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #d6c7b2;
+  background: #f6f0e4 !important;
+  color: #1c1917 !important;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+:root.dark:root .mm-burger-btn {
+  border-color: #382e27 !important;
+  background: #261f1b !important;
+  color: #f5efe6 !important;
+}
+
+/* Slide-Down Mobile Navigation Drawer */
+.mm-mobile-drawer {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 64px;
+  z-index: 49;
+  padding: 16px 20px 24px;
+  background: rgba(253, 251, 247, 0.98);
+  border-bottom: 1px solid #e6dcc8;
+  box-shadow: 0 18px 38px rgba(28, 25, 23, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.mm-mobile-drawer.is-open {
+  display: block;
+  animation: mmSlideDown 0.18s ease-out;
+}
+:root.dark:root .mm-mobile-drawer {
+  background: rgba(19, 16, 14, 0.98);
+  border-bottom-color: #382e27;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+@keyframes mmSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mm-mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mm-mobile-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  color: #1c1917 !important;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+.mm-mobile-links a:hover,
+.mm-mobile-links a[aria-current="page"] {
+  background: rgba(194, 65, 12, 0.1);
+  color: #9a3412 !important;
+}
+:root.dark:root .mm-mobile-links a {
+  color: #f5efe6 !important;
+}
+:root.dark:root .mm-mobile-links a:hover,
+:root.dark:root .mm-mobile-links a[aria-current="page"] {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fbbf24 !important;
+}
+
+.mm-mobile-ig-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  min-height: 46px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  background: linear-gradient(135deg, #8c2d19, #c2410c);
+  color: #fffbeb !important;
+}
+
+/* --------------------------------------------------------------------------
+   High-Specificity Dark Mode Surfaces (Beats Astro Scoped Styles)
+   -------------------------------------------------------------------------- */
+@media screen {
+  :root.dark:root,
+  :root.dark:root body {
+    background-color: var(--mm-bg) !important;
+    color: var(--mm-text) !important;
+  }
+
+  /* Header & Brand Logo */
+  :root.dark:root header {
+    background-color: rgba(19, 16, 14, 0.92) !important;
+    border-bottom: 1px solid var(--mm-border) !important;
+  }
+  :root.dark:root header a[href="/"],
+  :root.dark:root header a[href="/"] span:first-of-type {
+    color: #fffbeb !important;
+  }
+  :root.dark:root header a[href="/"] span:last-of-type {
+    color: #f59e0b !important;
+  }
+  :root.dark:root header nav a:not(.mm-nav-ig) {
+    color: #ebe3d7 !important;
+  }
+  :root.dark:root header nav a:not(.mm-nav-ig):hover {
+    color: #fbbf24 !important;
+  }
+
+  /* Footer Fix (Dark Espresso Surface + Crisp Ivory Headings + Warm Cream Links) */
+  :root.dark:root footer,
+  :root.dark:root footer > div {
+    background-color: #0e0b0a !important;
+    border-color: var(--mm-border) !important;
+    color: var(--mm-text-muted) !important;
+  }
+  :root.dark:root footer a[href="/"],
+  :root.dark:root footer a[href="/"] span:first-of-type {
+    color: #fffbeb !important;
+  }
+  :root.dark:root footer a[href="/"] span:last-of-type {
+    color: #f59e0b !important;
+  }
+  :root.dark:root footer h2,
+  :root.dark:root footer h3,
+  :root.dark:root footer h4,
+  :root.dark:root footer [class*="title"],
+  :root.dark:root footer [class*="heading"] {
+    color: #f5efe6 !important;
+  }
+  :root.dark:root footer p,
+  :root.dark:root footer li,
+  :root.dark:root footer a:not([href="/"]) {
+    color: #c9bfb3 !important;
+  }
+  :root.dark:root footer a:not([href="/"]):hover {
+    color: #fbbf24 !important;
+  }
+
+  /* Recipe Cards, Filter Panels & Content Containers */
+  :root.dark:root :is(
+    article,
+    aside,
+    [class*="card"],
+    [class*="panel"],
+    [class*="filter"],
+    [class*="search"],
+    [class*="box"],
+    .bg-white,
+    .bg-stone-50,
+    .bg-stone-100,
+    .bg-amber-50
+  ):not([class*="gradient"]):not([style*="gradient"]):not([class*="hero"]) {
+    background-color: var(--mm-surface) !important;
+    border-color: var(--mm-border) !important;
+    color: var(--mm-text) !important;
+  }
+
+  /* Typography */
+  :root.dark:root :is(h1, h2, h3, h4, h5, h6, strong, b):not([class*="hero"] *) {
+    color: var(--mm-text) !important;
+  }
+  :root.dark:root :is(p, li, label, td, th, dd, dt):not([class*="hero"] *) {
+    color: var(--mm-text-muted) !important;
+  }
+
+  /* Dietary Pills & Interactive Buttons */
+  :root.dark:root :is(
+    button,
+    [class*="pill"],
+    [class*="chip"],
+    [class*="tag"]
+  ):not(.mm-theme-switch):not(.mm-burger-btn):not([class*="hero"] *):not([aria-pressed="true"]):not(.active) {
+    background-color: var(--mm-surface-elevated) !important;
+    color: var(--mm-text) !important;
+    border-color: var(--mm-border) !important;
+  }
+  :root.dark:root :is(button[aria-pressed="true"], button.active, [class*="pill"].active) {
+    background-color: #fbbf24 !important;
+    color: #13100e !important;
+    border-color: #fbbf24 !important;
+  }
+
+  /* Category Badges inside Recipe Cards */
+  :root.dark:root article [class*="badge"],
+  :root.dark:root article [class*="category"],
+  :root.dark:root article > div > span:first-child,
+  :root.dark:root [class*="card"] > div > span:first-child {
+    background-color: rgba(251, 191, 36, 0.14) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(251, 191, 36, 0.28) !important;
+  }
+
+  /* Inputs & Selects */
+  :root.dark:root input,
+  :root.dark:root select,
+  :root.dark:root textarea {
+    background-color: var(--mm-surface-elevated) !important;
+    color: var(--mm-text) !important;
+    border-color: var(--mm-border) !important;
+  }
+  :root.dark:root input::placeholder,
+  :root.dark:root textarea::placeholder {
+    color: #9c8f82 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Editorial Card Polish & Responsive Phone Experience (<= 768px)
+   -------------------------------------------------------------------------- */
+article,
+[class*="card"] {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+@media (hover: hover) {
+  article:hover,
+  [class*="card"]:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Collapse crowded desktop nav links into clean mobile drawer */
+  header nav > a:not(.mm-nav-ig),
+  header nav ul {
+    display: none !important;
+  }
+  .mm-burger-btn {
+    display: inline-flex;
+  }
+  .mm-nav-ig span {
+    display: none;
+  }
+  .mm-nav-ig {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+
+  /* Prevent iOS/Android auto-zoom on form focus & improve tap targets */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+
+  /* Hero banner mobile spacing & full-width stacked CTAs */
+  [class*="hero"] {
+    padding: 26px 20px !important;
+    border-radius: 20px !important;
+  }
+  [class*="hero"] h1 {
+    font-size: clamp(1.65rem, 6.8vw, 2.25rem) !important;
+    line-height: 1.18 !important;
+  }
+  [class*="hero"] a,
+  [class*="hero"] button {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  /* Horizontal swipeable row for dietary filter pills */
+  [class*="filter"] [class*="pill"],
+  [class*="dietary"] {
+    flex-shrink: 0;
+    min-height: 38px;
+  }
+  [class*="filter"] > div:last-child {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  [class*="filter"] > div:last-child::-webkit-scrollbar {
+    display: none;
+  }
+}
