@@ -1,15 +1,46 @@
-# Repository Guidelines: Masala Mood Cooking
+# Masala Mood — Repository & Recipe Agent Guide
 
-## Project Stack
-- **Framework:** Astro 5 static output (`dist/`) deployed on Cloudflare Workers / Pages.
-- **Content Collection:** `src/content/recipes/*.md` validated by `src/content.config.ts`.
-- **Audience:** Non-Indian home cooks using standard supermarkets. Every recipe must separate `chiliHeat` (`Mild`, `Mild-Medium`, `Medium`, `Fiery`) from `aromaticDepth` (`Light & Fresh`, `Rich & Warm`, `Deep & Complex`), split ingredients into `tier1Ingredients` (supermarket) and `tier2Ingredients` (optional upgrades with substitutions), and include `sensoryCue` notes.
+## Project Overview
+- **Site:** https://masalamood.com (Astro static site + Cloudflare Worker API for `/api/visits`, `/api/reviews`, and `/api/geo`).
+- **Content Collection:** `src/content/recipes/*.md` (62+ recipes) validated by `src/content.config.ts`.
 
-## Non-Negotiable Rules
-1. **Valid `pantryIds` Only:** Only use IDs defined in `src/data/pantry.ts` (`garam-masala`, `cumin-seeds`, `kasuri-methi`, `kashmiri-chili`, `turmeric-powder`, `basmati-rice`, `skillet-12`).
-2. **Valid Local Images:** Any `image` path starting with `/` must correspond to an existing file in `public/`.
-3. **Run Tests Before Finishing:** Always run `npm test` (which builds Astro and runs `node --test tests/site.test.mjs`) and fix any failures before finalizing a task.
+## Strict Recipe Frontmatter Schema
+Every new recipe file `src/content/recipes/<slug>.md` MUST include a matching `public/images/recipes/<slug>.svg` and follow this exact YAML structure:
 
-## Visuals & Audit Gate
-- Every recipe in `src/content/recipes/<slug>.md` must define `image: "/images/recipes/<slug>.svg"` (or a real `.jpg`/`.png`/`.webp` file in `public/images/recipes/`).
-- Running `npm test` automatically runs `scripts/ensure-recipe-visuals.mjs`, builds the Astro site, and executes all 6 audit test suites in `tests/site.test.mjs`.
+```yaml
+---
+title: "Recipe Title"
+subtitle: "One-sentence appetizing summary"
+publishDate: "2026-12-13"
+category: "Weeknight 30-Minute Meals" # Must match existing categories in src/content.config.ts
+prepTime: "10 mins"
+cookTime: "20 mins"
+totalTime: "30 mins" # Must equal prepTime + cookTime
+prepTimeISO: "PT10M"
+cookTimeISO: "PT20M"
+totalTimeISO: "PT30M"
+servings: 4
+chiliHeat: 2 # Numeric 1-5 scale matching src/content.config.ts
+aromaticDepth: 3 # Numeric 1-5 scale matching src/content.config.ts
+dietary:
+  - "Vegetarian"
+  - "Gluten-Free"
+tier1Ingredients:
+  - "1 cup core ingredient"
+tier2Ingredients:
+  - amount: "1 tsp"
+    item: "Optional aromatic spice"
+    role: "Why it elevates the dish"
+    substitute: "Accessible pantry swap"
+instructions:
+  - stepTitle: "Action-Oriented Step Heading"
+    text: "Clear beginner-friendly instruction with exact times in minutes."
+image: "/images/recipes/<slug>.svg"
+imageAlt: "Illustrated bowl and ingredients for Recipe Title"
+pantryIds:
+  - "cumin-seeds" # Must exist in src/data/pantry.ts
+---
+```
+
+## Verification Gate
+Always run `npm test && npm run build` before committing changes.

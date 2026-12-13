@@ -1053,3 +1053,45 @@ a.mm-card-stars:hover {
     animation: none !important;
   }
 }
+
+
+/* === v21 Kitchen Print Stylesheet === */
+@media print {
+  header,
+  footer,
+  nav,
+  .mm-site-header,
+  .mm-mobile-drawer,
+  .mm-demo-progress-wrap,
+  .mm-demo-steam-layer,
+  .mm-reviews-section,
+  .adsbygoogle,
+  ins,
+  form,
+  button[data-theme-toggle] {
+    display: none !important;
+  }
+
+  html,
+  body,
+  main,
+  article,
+  section,
+  div {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+}

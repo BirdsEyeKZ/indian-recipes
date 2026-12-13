@@ -1,0 +1,21 @@
+{
+  "name": "Masala Mood — Everyday Indian Cooking",
+  "short_name": "Masala Mood",
+  "description": "62 beginner-friendly, mood-matched Indian recipes with live chili heat adjustment and pantry substitutes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf6f0",
+  "theme_color": "#c2410c",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/instagram-profile-picture-320x320.png",
+      "sizes": "320x320",
+      "type": "image/png"
+    }
+  ]
+}
