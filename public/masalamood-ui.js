@@ -39,7 +39,7 @@
         '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>' +
         '<span>Instagram</span>' +
       '</a>' +
-      '<button type="button" data-theme-toggle role="switch" aria-checked="' + String(document.documentElement.classList.contains("dark")) + '" aria-label="Toggle dark mode" title="Toggle dark mode" class="mm-theme-switch">' +
+      '<button type="button" data-theme-toggle role="switch" aria-checked="' + String(document.documentElement.classList.contains("dark")) + '" onclick="window.__mmToggleTheme && window.__mmToggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode" class="mm-theme-switch">' +
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' +
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>' +
         '<span class="mm-switch-thumb"></span>' +

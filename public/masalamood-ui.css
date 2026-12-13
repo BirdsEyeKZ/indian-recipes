@@ -13,7 +13,7 @@
   --mm-gold: #f59e0b;
 }
 
-:root.dark:root {
+:root:is(.dark, [data-theme="dark"]) {
   color-scheme: dark;
   --mm-bg: #13100e;
   --mm-surface: #1c1714;
@@ -95,7 +95,7 @@ header nav {
   border-color: #c2410c;
   transform: translateY(-1px);
 }
-:root.dark:root .mm-nav-ig {
+:root:is(.dark, [data-theme="dark"]) .mm-nav-ig {
   border-color: rgba(251, 191, 36, 0.42);
   background: rgba(251, 191, 36, 0.12);
   color: #fbbf24 !important;
@@ -134,12 +134,12 @@ header nav {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
   transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
 }
-:root.dark:root .mm-theme-switch {
+:root:is(.dark, [data-theme="dark"]) .mm-theme-switch {
   border-color: rgba(251, 191, 36, 0.48) !important;
   background: #28201b !important;
   color: #fbbf24 !important;
 }
-:root.dark:root .mm-theme-switch .mm-switch-thumb {
+:root:is(.dark, [data-theme="dark"]) .mm-theme-switch .mm-switch-thumb {
   transform: translateX(26px);
   background: #fbbf24;
 }
@@ -157,7 +157,7 @@ header nav {
   cursor: pointer;
   flex-shrink: 0;
 }
-:root.dark:root .mm-burger-btn {
+:root:is(.dark, [data-theme="dark"]) .mm-burger-btn {
   border-color: #382e27 !important;
   background: #261f1b !important;
   color: #f5efe6 !important;
@@ -179,7 +179,7 @@ header nav {
 .mm-mobile-drawer.is-open {
   display: block;
 }
-:root.dark:root .mm-mobile-drawer {
+:root:is(.dark, [data-theme="dark"]) .mm-mobile-drawer {
   background: rgba(19, 16, 14, 0.98);
   border-bottom-color: #382e27;
 }
@@ -200,7 +200,7 @@ header nav {
   text-decoration: none !important;
   color: #1c1917 !important;
 }
-:root.dark:root .mm-mobile-links a {
+:root:is(.dark, [data-theme="dark"]) .mm-mobile-links a {
   color: #f5efe6 !important;
 }
 .mm-mobile-ig-cta {
@@ -384,7 +384,7 @@ header nav {
   padding: 2px 8px;
   border-radius: 9999px;
 }
-:root.dark:root .mm-card-stars {
+:root:is(.dark, [data-theme="dark"]) .mm-card-stars {
   color: #fbbf24 !important;
   background: rgba(251, 191, 36, 0.12) !important;
   border-color: rgba(251, 191, 36, 0.3) !important;
@@ -429,64 +429,64 @@ header nav {
    Comprehensive Dark Mode Overrides (Overrides background shorthand & scoped CSS)
    -------------------------------------------------------------------------- */
 @media screen {
-  :root.dark:root,
-  :root.dark:root body,
-  :root.dark:root main {
+  :root:is(.dark, [data-theme="dark"]),
+  :root:is(.dark, [data-theme="dark"]) body,
+  :root:is(.dark, [data-theme="dark"]) main {
     background: var(--mm-bg) !important;
     background-color: var(--mm-bg) !important;
     color: var(--mm-text) !important;
   }
 
   /* Top Header */
-  :root.dark:root header {
+  :root:is(.dark, [data-theme="dark"]) header {
     background: rgba(19, 16, 14, 0.94) !important;
     border-bottom: 1px solid var(--mm-border) !important;
   }
-  :root.dark:root header a[href="/"],
-  :root.dark:root header a[href="/"] span:first-of-type {
+  :root:is(.dark, [data-theme="dark"]) header a[href="/"],
+  :root:is(.dark, [data-theme="dark"]) header a[href="/"] span:first-of-type {
     color: #fffbeb !important;
   }
-  :root.dark:root header a[href="/"] span:last-of-type {
+  :root:is(.dark, [data-theme="dark"]) header a[href="/"] span:last-of-type {
     color: #f59e0b !important;
   }
-  :root.dark:root header a:not([href="/"]):not(.mm-nav-ig) {
+  :root:is(.dark, [data-theme="dark"]) header a:not([href="/"]):not(.mm-nav-ig) {
     color: #ebe3d7 !important;
   }
-  :root.dark:root header a:not([href="/"]):not(.mm-nav-ig):hover {
+  :root:is(.dark, [data-theme="dark"]) header a:not([href="/"]):not(.mm-nav-ig):hover {
     color: #fbbf24 !important;
   }
 
   /* Footer */
-  :root.dark:root footer,
-  :root.dark:root footer > div,
-  :root.dark:root footer section {
+  :root:is(.dark, [data-theme="dark"]) footer,
+  :root:is(.dark, [data-theme="dark"]) footer > div,
+  :root:is(.dark, [data-theme="dark"]) footer section {
     background: #0e0b0a !important;
     border-color: var(--mm-border) !important;
     color: var(--mm-text-muted) !important;
   }
-  :root.dark:root footer a[href="/"],
-  :root.dark:root footer a[href="/"] span:first-of-type {
+  :root:is(.dark, [data-theme="dark"]) footer a[href="/"],
+  :root:is(.dark, [data-theme="dark"]) footer a[href="/"] span:first-of-type {
     color: #fffbeb !important;
   }
-  :root.dark:root footer a[href="/"] span:last-of-type {
+  :root:is(.dark, [data-theme="dark"]) footer a[href="/"] span:last-of-type {
     color: #f59e0b !important;
   }
-  :root.dark:root footer h1,
-  :root.dark:root footer h2,
-  :root.dark:root footer h3,
-  :root.dark:root footer h4,
-  :root.dark:root footer [class*="title"],
-  :root.dark:root footer [class*="heading"] {
+  :root:is(.dark, [data-theme="dark"]) footer h1,
+  :root:is(.dark, [data-theme="dark"]) footer h2,
+  :root:is(.dark, [data-theme="dark"]) footer h3,
+  :root:is(.dark, [data-theme="dark"]) footer h4,
+  :root:is(.dark, [data-theme="dark"]) footer [class*="title"],
+  :root:is(.dark, [data-theme="dark"]) footer [class*="heading"] {
     color: #f5efe6 !important;
   }
-  :root.dark:root footer p,
-  :root.dark:root footer li,
-  :root.dark:root footer a:not([href="/"]) {
+  :root:is(.dark, [data-theme="dark"]) footer p,
+  :root:is(.dark, [data-theme="dark"]) footer li,
+  :root:is(.dark, [data-theme="dark"]) footer a:not([href="/"]) {
     color: #c9bfb3 !important;
   }
 
   /* All Page Sections, Recipe Cards, Pantry/Cheat-Sheet Boxes & Tables */
-  :root.dark:root :is(
+  :root:is(.dark, [data-theme="dark"]) :is(
     section,
     article,
     aside,
@@ -521,27 +521,27 @@ header nav {
   }
 
   /* Preserve recipe card illustrated SVG/image headers */
-  :root.dark:root article > a > div:first-child,
-  :root.dark:root article [class*="art"],
-  :root.dark:root article [class*="thumb"],
-  :root.dark:root article [class*="cover"],
-  :root.dark:root article [class*="visual"] {
+  :root:is(.dark, [data-theme="dark"]) article > a > div:first-child,
+  :root:is(.dark, [data-theme="dark"]) article [class*="art"],
+  :root:is(.dark, [data-theme="dark"]) article [class*="thumb"],
+  :root:is(.dark, [data-theme="dark"]) article [class*="cover"],
+  :root:is(.dark, [data-theme="dark"]) article [class*="visual"] {
     background: transparent !important;
   }
 
   /* Universal Text Contrast inside Main & Articles (excluding Hero) */
-  :root.dark:root main :is(h1, h2, h3, h4, h5, h6, strong, b, summary):not([class*="hero"] *) {
+  :root:is(.dark, [data-theme="dark"]) main :is(h1, h2, h3, h4, h5, h6, strong, b, summary):not([class*="hero"] *) {
     color: var(--mm-text) !important;
   }
-  :root.dark:root main :is(p, li, label, td, th, dd, dt, span, small):not([class*="hero"] *):not(.mm-star-glyph):not(.mm-card-stars) {
+  :root:is(.dark, [data-theme="dark"]) main :is(p, li, label, td, th, dd, dt, span, small):not([class*="hero"] *):not(.mm-star-glyph):not(.mm-card-stars) {
     color: var(--mm-text-muted) !important;
   }
-  :root.dark:root main a:not([class*="hero"] *):not([class*="btn"]):not([class*="button"]) {
+  :root:is(.dark, [data-theme="dark"]) main a:not([class*="hero"] *):not([class*="btn"]):not([class*="button"]) {
     color: #fbbf24 !important;
   }
 
   /* Interactive Buttons & Dietary Filter Pills */
-  :root.dark:root :is(
+  :root:is(.dark, [data-theme="dark"]) :is(
     button,
     [class*="pill"],
     [class*="chip"],
@@ -551,22 +551,22 @@ header nav {
     color: var(--mm-text) !important;
     border-color: var(--mm-border) !important;
   }
-  :root.dark:root :is(button[aria-pressed="true"], button.active, [class*="pill"].active) {
+  :root:is(.dark, [data-theme="dark"]) :is(button[aria-pressed="true"], button.active, [class*="pill"].active) {
     background: #fbbf24 !important;
     color: #13100e !important;
     border-color: #fbbf24 !important;
   }
 
   /* Inputs & Dropdowns */
-  :root.dark:root input,
-  :root.dark:root select,
-  :root.dark:root textarea {
+  :root:is(.dark, [data-theme="dark"]) input,
+  :root:is(.dark, [data-theme="dark"]) select,
+  :root:is(.dark, [data-theme="dark"]) textarea {
     background: var(--mm-surface-elevated) !important;
     color: var(--mm-text) !important;
     border-color: var(--mm-border) !important;
   }
-  :root.dark:root input::placeholder,
-  :root.dark:root textarea::placeholder {
+  :root:is(.dark, [data-theme="dark"]) input::placeholder,
+  :root:is(.dark, [data-theme="dark"]) textarea::placeholder {
     color: #9c8f82 !important;
   }
 }
@@ -604,4 +604,75 @@ header nav {
     font-size: 16px !important;
     min-height: 44px;
   }
+}
+
+
+/* === v5 Guaranteed Interactive Theme Slider & Header Controls === */
+.mm-header-controls {
+  position: relative;
+  z-index: 50;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-left: auto;
+  flex-shrink: 0;
+  pointer-events: auto !important;
+}
+
+.mm-theme-switch {
+  position: relative !important;
+  z-index: 51 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 58px !important;
+  height: 30px !important;
+  padding: 0 7px !important;
+  border-radius: 9999px !important;
+  border: 1px solid #d6c7b2 !important;
+  background: #efe7da !important;
+  color: #9a3412 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  user-select: none;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.mm-theme-switch svg {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 14px !important;
+  height: 14px !important;
+  pointer-events: none !important;
+  transition: color 0.2s ease !important;
+}
+
+.mm-theme-switch .mm-switch-thumb {
+  position: absolute !important;
+  z-index: 1 !important;
+  top: 3px !important;
+  left: 3px !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 9999px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+  pointer-events: none !important;
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease !important;
+}
+
+:root:is(.dark, [data-theme="dark"]) .mm-theme-switch {
+  border-color: rgba(251, 191, 36, 0.55) !important;
+  background: #28201b !important;
+  color: #fbbf24 !important;
+}
+
+:root:is(.dark, [data-theme="dark"]) .mm-theme-switch .mm-switch-thumb {
+  transform: translateX(28px) !important;
+  background: #fbbf24 !important;
+}
+
+:root:is(.dark, [data-theme="dark"]) .mm-theme-switch svg:last-of-type {
+  color: #13100e !important;
 }
