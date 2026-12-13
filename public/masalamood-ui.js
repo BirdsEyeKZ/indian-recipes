@@ -10,11 +10,13 @@
       btn.setAttribute("aria-checked", String(isDark));
     });
     if (!isDark && document.body) {
-      document.body.querySelectorAll("[data-mm-dark-surface], [data-mm-dark-pill], [data-mm-cta-btn]").forEach((el) => {
-        delete el.dataset.mmDarkSurface;
-        delete el.dataset.mmDarkPill;
-        delete el.dataset.mmCtaBtn;
-      });
+      document.body
+        .querySelectorAll("[data-mm-dark-surface], [data-mm-dark-pill], [data-mm-contrast]")
+        .forEach((el) => {
+          delete el.dataset.mmDarkSurface;
+          delete el.dataset.mmDarkPill;
+          delete el.dataset.mmContrast;
+        });
     }
   }
 
@@ -459,46 +461,110 @@
 
   let darkPolishTimer = null;
 
+  function parseRgba(str) {
+    if (!str) return null;
+    const m = str.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+    if (!m) return null;
+    const a = m[4] !== undefined ? parseFloat(m[4]) : 1;
+    return { r: parseInt(m[1], 10), g: parseInt(m[2], 10), b: parseInt(m[3], 10), a };
+  }
+
+  function relLuminance(r, g, b) {
+    const toLin = (c) => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+  }
+
+  function effectiveBgLuminance(el) {
+    let cur = el;
+    while (cur && cur !== document.documentElement) {
+      const c = parseRgba(window.getComputedStyle(cur).backgroundColor);
+      if (c && c.a >= 0.4) {
+        return relLuminance(c.r, c.g, c.b);
+      }
+      cur = cur.parentElement;
+    }
+    return 0.012;
+  }
+
   function polishDarkModeSurfaces() {
     if (!document.documentElement.classList.contains("dark")) return;
+    if (!document.body) return;
     const siteHeader = getSiteHeader();
 
-    const nodes = document.body.querySelectorAll("div, section, article, aside, p, span, a, li, small, blockquote, table, tr, td, th");
-    for (const el of nodes) {
+    // Pass 1: Convert any light/pastel containers, cards, callouts, chips, tags & buttons into dark charcoal
+    const allEls = document.body.querySelectorAll(
+      "header, nav, main, article, section, aside, footer, div, ul, ol, dl, dt, dd, form, fieldset, table, tr, td, th, blockquote, p, span, a, button, label, small"
+    );
+
+    for (const el of allEls) {
       if (siteHeader && siteHeader.contains(el)) continue;
-      if (el.closest(".mm-hero-banner, .mm-rating-bar, .mm-reviews-section, .mm-mobile-drawer, svg")) continue;
+      if (el.closest(".mm-hero-banner, .mm-visitor-pill, .mm-nav-ig, .mm-mobile-drawer, svg")) continue;
 
       const style = window.getComputedStyle(el);
-      const bg = style.backgroundColor;
-      const m = bg && bg.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-      if (!m) continue;
+      const bg = parseRgba(style.backgroundColor);
+      const hasLightGradient =
+        style.backgroundImage &&
+        style.backgroundImage.includes("gradient") &&
+        !el.closest("a[href*='/recipes/']");
 
-      const alpha = m[4] !== undefined ? parseFloat(m[4]) : 1;
-      if (alpha < 0.25) continue;
+      if (bg && bg.a >= 0.25) {
+        const lum = relLuminance(bg.r, bg.g, bg.b);
+        const maxC = Math.max(bg.r, bg.g, bg.b);
+        const minC = Math.min(bg.r, bg.g, bg.b);
+        const isSaturatedAccent = maxC - minC > 95 && bg.r > 180 && bg.g > 110 && bg.b < 70;
 
-      const r = parseInt(m[1], 10);
-      const g = parseInt(m[2], 10);
-      const b = parseInt(m[3], 10);
-      const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (lum > 0.22 && !isSaturatedAccent) {
+          const isPillOrControl =
+            el.tagName === "BUTTON" ||
+            el.tagName === "SPAN" ||
+            el.tagName === "A" ||
+            el.tagName === "LABEL" ||
+            (el.offsetHeight > 0 && el.offsetHeight <= 52 && el.offsetWidth <= 520);
 
-      // Protect colored CTA buttons (like crimson "Explore ->" or saffron buttons)
-      if (el.tagName === "A") {
-        if (luminance > 170) {
-          el.dataset.mmCtaBtn = "dark-text";
-          continue;
-        } else if (r > 120 && g < 80) {
-          el.dataset.mmCtaBtn = "light-text";
-          continue;
+          if (isPillOrControl) {
+            el.dataset.mmDarkPill = "true";
+          } else {
+            el.dataset.mmDarkSurface = "true";
+          }
         }
+      } else if (hasLightGradient && el.offsetHeight > 0 && el.offsetHeight < 140) {
+        el.dataset.mmDarkSurface = "true";
       }
+    }
 
-      // Convert any leftover light-beige / white surface or pill into elevated dark charcoal
-      if (luminance > 135) {
-        const isSmallInline = el.offsetHeight > 0 && el.offsetHeight <= 46 && el.offsetWidth <= 420;
-        if (isSmallInline) {
-          el.dataset.mmDarkPill = "true";
+    // Pass 2: Verify every text-bearing element has >= 4.5:1 contrast against its effective background
+    const textEls = document.body.querySelectorAll(
+      "h1, h2, h3, h4, h5, h6, p, li, dt, dd, td, th, label, small, strong, b, em, span, a, button, blockquote"
+    );
+
+    for (const el of textEls) {
+      if (siteHeader && siteHeader.contains(el)) continue;
+      if (el.closest(".mm-hero-banner, .mm-visitor-pill, .mm-nav-ig, .mm-mobile-drawer, svg")) continue;
+      if (el.classList.contains("mm-star-filled") || el.classList.contains("mm-star-empty")) continue;
+      if (!el.textContent || !el.textContent.trim()) continue;
+
+      const style = window.getComputedStyle(el);
+      const fg = parseRgba(style.color);
+      if (!fg) continue;
+
+      const bgLum = effectiveBgLuminance(el);
+      const fgLum = relLuminance(fg.r, fg.g, fg.b);
+      const contrast = (Math.max(bgLum, fgLum) + 0.05) / (Math.min(bgLum, fgLum) + 0.05);
+
+      if (contrast < 4.5) {
+        if (bgLum < 0.28) {
+          if (el.tagName === "A" && !el.dataset.mmDarkPill) {
+            el.dataset.mmContrast = "link";
+          } else if (el.tagName === "SMALL" || el.tagName === "LABEL") {
+            el.dataset.mmContrast = "muted";
+          } else {
+            el.dataset.mmContrast = "light";
+          }
         } else {
-          el.dataset.mmDarkSurface = "true";
+          el.dataset.mmContrast = "dark";
         }
       }
     }
@@ -507,8 +573,9 @@
   function scheduleDarkPolish() {
     if (!document.documentElement.classList.contains("dark")) return;
     clearTimeout(darkPolishTimer);
-    darkPolishTimer = setTimeout(polishDarkModeSurfaces, 80);
+    darkPolishTimer = setTimeout(polishDarkModeSurfaces, 60);
   }
+
 
   // Sync global ratings & comments from Cloudflare KV (/api/reviews)
   function syncGlobalReviews() {
