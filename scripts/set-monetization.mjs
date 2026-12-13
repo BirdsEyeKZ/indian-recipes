@@ -21,7 +21,7 @@ if (Object.keys(options).length === 0) {
     --in-tag=yourtag-21 \\
     --support-url=https://ko-fi.com/yourname \\
     --support-label="Support Free Recipes (Buy Me a Chai)" \\
-    --adsense-client=ca-pub-0000000000000000 \\
+    --adsense-client=ca-pub-7031964927545511 \\
     --adsense-slot=1234567890
 `);
   process.exit(0);

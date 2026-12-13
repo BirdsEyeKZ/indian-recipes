@@ -148,3 +148,10 @@ describe("Masala Mood — Amazon Associates Compliance", () => {
     assert.match(read("src/pages/privacy-policy.astro"), /As an Amazon Associate I earn from qualifying purchases\./);
   });
 });
+
+describe("Masala Mood — Google AdSense Configuration", () => {
+  it("includes ads.txt and AdSense verification tags for ca-pub-7031964927545511", () => {
+    assert.match(read("public/ads.txt"), /google\.com, pub-7031964927545511, DIRECT, f08c47fec0942fa0/);
+    assert.match(read("src/layouts/BaseLayout.astro"), /ca-pub-7031964927545511/);
+  });
+});
