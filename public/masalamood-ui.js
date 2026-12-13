@@ -693,7 +693,7 @@
   }
 })();
 
-/* === v20 All-Recipes Micro-Animations (/recipes/*) === */
+/* === v22 Resilient All-Recipes Micro-Animations (/recipes/*) === */
 (() => {
   const normPath = window.location.pathname.replace(/\/$/, "");
   if (!normPath.startsWith("/recipes/") || normPath === "/recipes") return;
@@ -702,6 +702,24 @@
     const m = Math.floor(sec / 60);
     const s = sec % 60;
     return m + ":" + String(s).padStart(2, "0");
+  }
+
+  function findRecipeHeroContainer() {
+    // 1. Prioritize actual recipe dish image or picture
+    const dishImg = document.querySelector(
+      'main img[src*="/images/recipes/"], main picture img, article img[src*="/images/recipes/"]'
+    );
+    if (dishImg) {
+      return dishImg.closest("picture, figure, div") || dishImg.parentElement;
+    }
+    // 2. Fallback only to a large dish illustration <svg> (never small metadata icons)
+    const svgs = Array.from(document.querySelectorAll("main svg, article svg"));
+    const largeSvg = svgs.find((svg) => {
+      const rect = svg.getBoundingClientRect();
+      const vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+      return rect.width >= 200 || (vb.length === 4 && vb[2] >= 300);
+    });
+    return largeSvg ? largeSvg.parentElement : null;
   }
 
   function initRecipeAnimations() {
@@ -714,10 +732,9 @@
     document.body.appendChild(barWrap);
     const barEl = barWrap.firstElementChild;
 
-    // 2. Rising steam wisps + floating spice motes over the recipe hero illustration
-    const heroImg = document.querySelector('main img[src*="/images/recipes/"], main svg');
-    const heroBox = heroImg ? heroImg.parentElement : null;
-    if (heroBox) {
+    // 2. Rising steam wisps + floating spice motes over the actual dish hero illustration
+    const heroBox = findRecipeHeroContainer();
+    if (heroBox && !heroBox.querySelector(".mm-demo-steam-layer")) {
       if (window.getComputedStyle(heroBox).position === "static") {
         heroBox.style.position = "relative";
       }
@@ -736,85 +753,128 @@
       heroBox.appendChild(steamLayer);
     }
 
-    // 3. Interactive inline countdown timers inside step paragraphs
-    const stepParas = document.querySelectorAll("main p, main li");
+    // 3. Interactive inline countdown timers for minutes & seconds inside instruction steps
+    const stepParas = document.querySelectorAll("main p, main li, article p, article li");
     stepParas.forEach((p) => {
-      if (p.closest("header, footer, nav, .mm-reviews-section")) return;
-      if (!/\b\d+\s*(?:minutes?|mins?)\b/i.test(p.textContent || "")) return;
+      if (p.closest("header, footer, nav, .mm-reviews-section, .mm-local-finder")) return;
+      if (p.querySelector(".mm-inline-timer")) return;
+      const txt = p.textContent || "";
+      if (!/\b\d+\s*(?:minutes?|mins?|seconds?|secs?)\b/i.test(txt)) return;
 
-      p.innerHTML = p.innerHTML.replace(/(<[^>]+>)|\b(\d+)\s*(minutes?|mins?)\b/gi, (match, tag, mins) => {
-        if (tag) return tag;
-        const totalSec = parseInt(mins, 10) * 60;
-        return (
-          '<button type="button" class="mm-inline-timer" data-seconds="' +
-          totalSec +
-          '" title="Click to start/pause step timer">⏱ ' +
-          mins +
-          ":00</button>"
-        );
-      });
+      p.innerHTML = p.innerHTML.replace(
+        /(<[^>]+>)|\b(\d+)\s*(minutes?|mins?|seconds?|secs?)\b/gi,
+        (match, tag, numStr, unit) => {
+          if (tag) return tag;
+          const val = parseInt(numStr, 10);
+          if (!Number.isFinite(val) || val <= 0) return match;
+          const isSec = /^sec/i.test(unit);
+          const totalSec = isSec ? val : val * 60;
+          const label = formatSeconds(totalSec);
+          return (
+            '<button type="button" class="mm-inline-timer" data-seconds="' +
+            totalSec +
+            '" title="Click to start or pause step timer">⏱ ' +
+            label +
+            "</button>"
+          );
+        }
+      );
     });
 
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest(".mm-inline-timer");
-      if (!btn) return;
-      e.stopPropagation();
+    document.addEventListener(
+      "click",
+      (e) => {
+        const btn = e.target.closest(".mm-inline-timer");
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
 
-      if (btn._interval) {
-        clearInterval(btn._interval);
-        btn._interval = null;
-        btn.classList.remove("is-running");
-        return;
-      }
-
-      let remaining = parseInt(btn.dataset.remaining || btn.dataset.seconds || "60", 10);
-      if (remaining <= 0) {
-        remaining = parseInt(btn.dataset.seconds || "60", 10);
-        btn.classList.remove("is-done");
-      }
-
-      btn.classList.add("is-running");
-      btn.textContent = "⏸ " + formatSeconds(remaining);
-
-      btn._interval = setInterval(() => {
-        remaining -= 1;
-        btn.dataset.remaining = String(remaining);
-        if (remaining <= 0) {
+        if (btn._interval) {
           clearInterval(btn._interval);
           btn._interval = null;
           btn.classList.remove("is-running");
-          btn.classList.add("is-done");
-          btn.textContent = "✓ Done!";
-        } else {
-          btn.textContent = "⏸ " + formatSeconds(remaining);
+          return;
         }
-      }, 1000);
-    });
 
-    // 4. Update top progress bar & trigger spring burst when steps are toggled
-    function updateProgress(triggerCard) {
-      const stepBtns = Array.from(document.querySelectorAll("main button")).filter((b) =>
-        /mark done|done|completed/i.test(b.textContent || "")
+        let remaining = parseInt(btn.dataset.remaining || btn.dataset.seconds || "60", 10);
+        if (remaining <= 0) {
+          remaining = parseInt(btn.dataset.seconds || "60", 10);
+          btn.classList.remove("is-done");
+        }
+
+        btn.classList.add("is-running");
+        btn.textContent = "⏸ " + formatSeconds(remaining);
+
+        btn._interval = setInterval(() => {
+          remaining -= 1;
+          btn.dataset.remaining = String(remaining);
+          if (remaining <= 0) {
+            clearInterval(btn._interval);
+            btn._interval = null;
+            btn.classList.remove("is-running");
+            btn.classList.add("is-done");
+            btn.textContent = "✓ Done!";
+          } else {
+            btn.textContent = "⏸ " + formatSeconds(remaining);
+          }
+        }, 1000);
+      },
+      true
+    );
+
+    // 4. Track step completion across any step card/button markup and update progress bar
+    function syncStepProgress(triggerEl) {
+      const stepCards = Array.from(
+        document.querySelectorAll('[data-step], [class*="step-card"], [class*="instruction-step"], [class*="step"]')
+      ).filter((el) => el.querySelector("button") || /mark done|done|completed/i.test(el.textContent || ""));
+
+      const stepBtns = Array.from(document.querySelectorAll("main button, article button")).filter((b) =>
+        /mark done|^done\b|completed/i.test((b.textContent || "").trim())
       );
+
+      let total = 0;
+      let done = 0;
+
       if (stepBtns.length > 0) {
-        const doneCount = stepBtns.filter((b) =>
-          /completed|✓/i.test(b.textContent || "") || b.getAttribute("aria-pressed") === "true"
-        ).length;
-        barEl.style.width = Math.round((doneCount / stepBtns.length) * 100) + "%";
+        total = stepBtns.length;
+        done = stepBtns.filter((b) => {
+          const txt = (b.textContent || "").trim();
+          const card = b.closest('[data-step], [class*="step"], li, article > div');
+          return (
+            /^done\b|completed|✓/i.test(txt) ||
+            b.getAttribute("aria-pressed") === "true" ||
+            b.dataset.done === "true" ||
+            (card && /done|completed/i.test(card.className + " " + (card.dataset.done || "")))
+          );
+        }).length;
+      } else if (stepCards.length > 0) {
+        total = stepCards.length;
+        done = stepCards.filter((c) => /done|completed/i.test(c.className + " " + (c.dataset.done || ""))).length;
       }
-      if (triggerCard) {
-        triggerCard.classList.remove("mm-step-burst");
-        void triggerCard.offsetWidth;
-        triggerCard.classList.add("mm-step-burst");
+
+      if (total > 0) {
+        barEl.style.width = Math.round((done / total) * 100) + "%";
+      }
+
+      if (triggerEl) {
+        triggerEl.classList.remove("mm-step-burst");
+        void triggerEl.offsetWidth;
+        triggerEl.classList.add("mm-step-burst");
       }
     }
 
     document.addEventListener("click", (e) => {
-      const stepCard = e.target.closest('[class*="step"]');
-      if (stepCard && !e.target.closest(".mm-inline-timer")) {
-        setTimeout(() => updateProgress(stepCard), 30);
+      if (e.target.closest(".mm-inline-timer")) return;
+      const stepTarget = e.target.closest('[data-step], [class*="step"], li');
+      if (stepTarget && stepTarget.closest("main, article")) {
+        setTimeout(() => syncStepProgress(stepTarget), 40);
       }
     });
+
+    const mainEl = document.querySelector("main") || document.body;
+    const obs = new MutationObserver(() => syncStepProgress(null));
+    obs.observe(mainEl, { subtree: true, attributes: true, attributeFilter: ["class", "aria-pressed", "data-done"] });
+    syncStepProgress(null);
   }
 
   if (document.readyState === "loading") {

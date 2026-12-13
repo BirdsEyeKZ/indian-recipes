@@ -8,9 +8,7 @@
   <rect width="600" height="320" rx="20" fill="url(#bg-mango-lassi)"/>
   <circle cx="490" cy="70" r="58" fill="#ffffff" opacity="0.1"/>
   <circle cx="300" cy="165" r="108" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 6" opacity="0.32"/>
-  <path d="M275 112 Q268 92 276 74" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
   <path d="M300 108 Q293 88 301 70" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
-  <path d="M325 112 Q318 92 326 74" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
   <rect x="265" y="135" width="70" height="82" rx="12" fill="#fef9c3" stroke="#78350f" stroke-width="4"/>
        <path d="M335 152 Q358 152 358 175 Q358 198 335 198" fill="none" stroke="#fef9c3" stroke-width="6"/>
        <ellipse cx="300" cy="138" rx="35" ry="9" fill="#451a03"/>
