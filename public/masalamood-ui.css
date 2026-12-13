@@ -933,8 +933,7 @@ a.mm-card-stars:hover {
   }
 }
 
-
-/* === v19 Single-Recipe Demo Animations (/recipes/aloo-matar/) === */
+/* === v20 All-Recipes Micro-Animations (/recipes/*) === */
 @keyframes mmSteamRise {
   0% { opacity: 0; transform: translateY(10px) scaleX(0.92); }
   35% { opacity: 0.65; }

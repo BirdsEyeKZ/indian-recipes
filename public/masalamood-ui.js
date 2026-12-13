@@ -693,11 +693,10 @@
   }
 })();
 
-/* === v19 Single-Recipe Micro-Animations Demo (/recipes/aloo-matar/) === */
+/* === v20 All-Recipes Micro-Animations (/recipes/*) === */
 (() => {
-  const DEMO_SLUG = "/recipes/aloo-matar";
   const normPath = window.location.pathname.replace(/\/$/, "");
-  if (normPath !== DEMO_SLUG) return;
+  if (!normPath.startsWith("/recipes/") || normPath === "/recipes") return;
 
   function formatSeconds(sec) {
     const m = Math.floor(sec / 60);
@@ -705,7 +704,7 @@
     return m + ":" + String(s).padStart(2, "0");
   }
 
-  function initSingleRecipeDemo() {
+  function initRecipeAnimations() {
     if (document.querySelector(".mm-demo-progress-wrap")) return;
 
     // 1. Sticky top cooking progress bar
@@ -715,8 +714,8 @@
     document.body.appendChild(barWrap);
     const barEl = barWrap.firstElementChild;
 
-    // 2. Rising steam wisps + floating spice motes over the dish illustration
-    const heroImg = document.querySelector('main img[src*="aloo-matar"], main svg');
+    // 2. Rising steam wisps + floating spice motes over the recipe hero illustration
+    const heroImg = document.querySelector('main img[src*="/images/recipes/"], main svg');
     const heroBox = heroImg ? heroImg.parentElement : null;
     if (heroBox) {
       if (window.getComputedStyle(heroBox).position === "static") {
@@ -741,9 +740,10 @@
     const stepParas = document.querySelectorAll("main p, main li");
     stepParas.forEach((p) => {
       if (p.closest("header, footer, nav, .mm-reviews-section")) return;
-      if (!/\b\d+\s*minutes?\b/i.test(p.textContent || "")) return;
+      if (!/\b\d+\s*(?:minutes?|mins?)\b/i.test(p.textContent || "")) return;
 
-      p.innerHTML = p.innerHTML.replace(/\b(\d+)\s*(minutes?)\b/gi, (match, mins) => {
+      p.innerHTML = p.innerHTML.replace(/(<[^>]+>)|\b(\d+)\s*(minutes?|mins?)\b/gi, (match, tag, mins) => {
+        if (tag) return tag;
         const totalSec = parseInt(mins, 10) * 60;
         return (
           '<button type="button" class="mm-inline-timer" data-seconds="' +
@@ -818,8 +818,8 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initSingleRecipeDemo);
+    document.addEventListener("DOMContentLoaded", initRecipeAnimations);
   } else {
-    initSingleRecipeDemo();
+    initRecipeAnimations();
   }
 })();
