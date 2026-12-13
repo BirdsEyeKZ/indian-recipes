@@ -1,14 +1,12 @@
 name: Cloud Coding & Recipe Agent
 
 on:
-  schedule:
-    - cron: "0 9 * * *"
   workflow_dispatch:
     inputs:
       task:
         description: "Prompt for the agent (leave default to generate 1 new recipe)"
         required: false
-        default: "Read AGENTS.md and list existing filenames in src/content/recipes/. Create 1 new, non-overlapping beginner-friendly Indian recipe markdown file in src/content/recipes/ following src/content.config.ts and valid pantryIds from src/data/pantry.ts. Run npm test to verify all checks pass."
+        default: "Read AGENTS.md and list existing filenames in src/content/recipes/. Create 1 new, non-overlapping beginner-friendly Indian recipe markdown file in src/content/recipes/ AND a matching illustration in public/images/recipes/<slug>.svg following src/content.config.ts (tier1Ingredients as strings, tier2Ingredients as objects with amount/item/role/substitute) and valid pantryIds from src/data/pantry.ts. Run npm test and npm run build to verify all checks pass."
 
 permissions:
   contents: write
@@ -28,22 +26,21 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Run Gemini CLI Agent (Flash Lite)
+      - name: Run Gemini CLI Agent
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_CLI_TRUST_WORKSPACE: "true"
-          TASK_PROMPT: ${{ github.event.inputs.task || 'Read AGENTS.md and list existing filenames in src/content/recipes/. Create 1 new, non-overlapping beginner-friendly Indian recipe markdown file in src/content/recipes/ following src/content.config.ts and valid pantryIds from src/data/pantry.ts. Run npm test to verify all checks pass.' }}
+          TASK_PROMPT: ${{ github.event.inputs.task || 'Read AGENTS.md and list existing filenames in src/content/recipes/. Create 1 new, non-overlapping beginner-friendly Indian recipe markdown file in src/content/recipes/ AND a matching illustration in public/images/recipes/<slug>.svg following src/content.config.ts (tier1Ingredients as strings, tier2Ingredients as objects with amount/item/role/substitute) and valid pantryIds from src/data/pantry.ts. Run npm test and npm run build to verify all checks pass.' }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "Error: GEMINI_API_KEY secret is not configured in GitHub repository secrets."
             exit 1
           fi
-          npx -y @google/gemini-cli --skip-trust -m gemini-3.5-flash-lite --yolo -p "$TASK_PROMPT"
+          npx -y @google/gemini-cli --yolo -p "$TASK_PROMPT"
 
-      - name: Verify build, links & schema
-        run: npm test
+      - name: Verify tests & production build
+        run: npm test && npm run build
 
       - name: Commit & Push to main
         run: |
