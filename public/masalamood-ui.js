@@ -494,44 +494,58 @@
     if (!document.body) return;
     const siteHeader = getSiteHeader();
 
-    // Pass 1: Convert any light/pastel containers, cards, callouts, chips, tags & buttons into dark charcoal
+    // Pass 1: Convert ANY light surface or gradient container/pill/card (any height) into dark charcoal
     const allEls = document.body.querySelectorAll(
-      "header, nav, main, article, section, aside, footer, div, ul, ol, dl, dt, dd, form, fieldset, table, tr, td, th, blockquote, p, span, a, button, label, small"
+      "header, nav, main, article, section, aside, footer, div, ul, ol, li, dl, dt, dd, form, fieldset, table, tr, td, th, blockquote, p, span, a, button, label, small"
     );
 
     for (const el of allEls) {
       if (siteHeader && siteHeader.contains(el)) continue;
-      if (el.closest(".mm-hero-banner, .mm-visitor-pill, .mm-nav-ig, .mm-mobile-drawer, svg")) continue;
+      if (el.closest(".mm-hero-banner, .mm-visitor-pill, .mm-nav-ig, .mm-mobile-drawer, svg, picture")) continue;
 
       const style = window.getComputedStyle(el);
       const bg = parseRgba(style.backgroundColor);
-      const hasLightGradient =
-        style.backgroundImage &&
-        style.backgroundImage.includes("gradient") &&
-        !el.closest("a[href*='/recipes/']");
+      const bgImg = style.backgroundImage || "";
+      const hasGradient = bgImg.includes("gradient");
+      const isRecipeThumb =
+        el.parentElement &&
+        el.parentElement.tagName === "A" &&
+        (el.parentElement.getAttribute("href") || "").includes("/recipes/") &&
+        el === el.parentElement.firstElementChild;
 
-      if (bg && bg.a >= 0.25) {
+      if (isRecipeThumb) continue;
+
+      let shouldConvert = false;
+      if (bg && bg.a >= 0.06) {
         const lum = relLuminance(bg.r, bg.g, bg.b);
         const maxC = Math.max(bg.r, bg.g, bg.b);
         const minC = Math.min(bg.r, bg.g, bg.b);
-        const isSaturatedAccent = maxC - minC > 95 && bg.r > 180 && bg.g > 110 && bg.b < 70;
-
-        if (lum > 0.22 && !isSaturatedAccent) {
-          const isPillOrControl =
-            el.tagName === "BUTTON" ||
-            el.tagName === "SPAN" ||
-            el.tagName === "A" ||
-            el.tagName === "LABEL" ||
-            (el.offsetHeight > 0 && el.offsetHeight <= 52 && el.offsetWidth <= 520);
-
-          if (isPillOrControl) {
-            el.dataset.mmDarkPill = "true";
-          } else {
-            el.dataset.mmDarkSurface = "true";
-          }
+        const isSaturatedBadge =
+          (maxC - minC > 95 && bg.r > 170 && bg.g > 105 && bg.b < 70) ||
+          (bg.r > 160 && bg.g < 65 && bg.b < 85);
+        if (lum > 0.16 && !isSaturatedBadge) {
+          shouldConvert = true;
         }
-      } else if (hasLightGradient && el.offsetHeight > 0 && el.offsetHeight < 140) {
-        el.dataset.mmDarkSurface = "true";
+      } else if (hasGradient) {
+        // Catch cream/warm gradients where computed backgroundColor is transparent
+        if (!bgImg.includes("13, 148, 136") && !bgImg.includes("15, 118, 110") && !bgImg.includes("#0d9488")) {
+          shouldConvert = true;
+        }
+      }
+
+      if (shouldConvert) {
+        const isPillOrControl =
+          el.tagName === "BUTTON" ||
+          el.tagName === "SPAN" ||
+          el.tagName === "A" ||
+          el.tagName === "LABEL" ||
+          (el.offsetHeight > 0 && el.offsetHeight <= 54 && el.offsetWidth <= 560);
+
+        if (isPillOrControl) {
+          el.dataset.mmDarkPill = "true";
+        } else {
+          el.dataset.mmDarkSurface = "true";
+        }
       }
     }
 
@@ -573,8 +587,9 @@
   function scheduleDarkPolish() {
     if (!document.documentElement.classList.contains("dark")) return;
     clearTimeout(darkPolishTimer);
-    darkPolishTimer = setTimeout(polishDarkModeSurfaces, 60);
+    darkPolishTimer = setTimeout(polishDarkModeSurfaces, 50);
   }
+
 
 
   // Sync global ratings & comments from Cloudflare KV (/api/reviews)

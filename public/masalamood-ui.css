@@ -724,7 +724,7 @@ a.mm-card-stars:hover {
   }
 }
 
-/* === v16 Authoritative Dark Mode Surface, Control & WCAG Contrast Layer === */
+/* === v17 Complete Site-Wide Dark Mode Surface, Gradient & Typography System === */
 @media screen {
   html.dark,
   html[data-theme="dark"] {
@@ -735,11 +735,11 @@ a.mm-card-stars:hover {
     --bg-elevated: #27221d;
     --surface: #1c1916;
     --card: #1c1916;
-    --border: #362f29;
+    --border: #38312b;
     --text: #f4efe6;
     --text-primary: #f4efe6;
-    --text-secondary: #d6cfc4;
-    --text-muted: #b5aca0;
+    --text-secondary: #dfd8ce;
+    --text-muted: #bdb4a8;
   }
 
   html.dark body,
@@ -747,41 +747,153 @@ a.mm-card-stars:hover {
   html.dark main,
   html[data-theme="dark"] main {
     background-color: #12100e !important;
+    background-image: none !important;
     color: #f4efe6 !important;
   }
 
-  /* 1. Elevated Dark Charcoal Surfaces (cards, panels, recipe sections, callouts, store finder, tables) */
-  html.dark:root [data-mm-dark-surface="true"],
-  html[data-theme="dark"]:root [data-mm-dark-surface="true"] {
+  /* 1. Reset any light/cream card, step box, callout, disclosure, or store-finder panel (including linear-gradients) */
+  html.dark:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(
+    [data-mm-dark-surface="true"],
+    [class*="card"],
+    [class*="step"],
+    [class*="box"],
+    [class*="panel"],
+    [class*="callout"],
+    [class*="disclosure"],
+    [class*="notice"],
+    [class*="banner"],
+    [class*="pantry"],
+    [class*="store"],
+    [class*="finder"],
+    [class*="tier"],
+    [class*="ingredient"],
+    [class*="instruction"],
+    [class*="tip"],
+    [class*="note"],
+    [class*="nutrition"],
+    blockquote,
+    fieldset,
+    table
+  ):not(.mm-hero-banner):not(.mm-visitor-pill):not(.mm-nav-ig):not([class*="image"]):not([class*="thumb"]):not([class*="media"]):not([class*="illustration"]),
+  html[data-theme="dark"]:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(
+    [data-mm-dark-surface="true"],
+    [class*="card"],
+    [class*="step"],
+    [class*="box"],
+    [class*="panel"],
+    [class*="callout"],
+    [class*="disclosure"],
+    [class*="notice"],
+    [class*="banner"],
+    [class*="pantry"],
+    [class*="store"],
+    [class*="finder"],
+    [class*="tier"],
+    [class*="ingredient"],
+    [class*="instruction"],
+    [class*="tip"],
+    [class*="note"],
+    [class*="nutrition"],
+    blockquote,
+    fieldset,
+    table
+  ):not(.mm-hero-banner):not(.mm-visitor-pill):not(.mm-nav-ig):not([class*="image"]):not([class*="thumb"]):not([class*="media"]):not([class*="illustration"]) {
     background-color: #1c1916 !important;
     background-image: none !important;
-    border-color: #362f29 !important;
+    border-color: #38312b !important;
     color: #f4efe6 !important;
   }
 
-  /* 2. Dark Elevated Pills, Cook-Time Chips, Category/Dietary Tags, Disclosure & Buttons */
-  html.dark:root [data-mm-dark-pill="true"],
-  html[data-theme="dark"]:root [data-mm-dark-pill="true"] {
+  /* 2. Dark elevated chips, dietary tags, cook-time pills, step hints & Supermarket badges */
+  html.dark:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(
+    [data-mm-dark-pill="true"],
+    [class*="badge"],
+    [class*="tag"],
+    [class*="pill"],
+    [class*="chip"],
+    [class*="diet"],
+    [class*="category"],
+    [class*="time"],
+    [class*="duration"],
+    [class*="hint"],
+    [class*="supermarket"],
+    [class*="source"]
+  ):not(.mm-visitor-pill):not(.mm-nav-ig):not([class*="heat"]):not([class*="spice"]),
+  html[data-theme="dark"]:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(
+    [data-mm-dark-pill="true"],
+    [class*="badge"],
+    [class*="tag"],
+    [class*="pill"],
+    [class*="chip"],
+    [class*="diet"],
+    [class*="category"],
+    [class*="time"],
+    [class*="duration"],
+    [class*="hint"],
+    [class*="supermarket"],
+    [class*="source"]
+  ):not(.mm-visitor-pill):not(.mm-nav-ig):not([class*="heat"]):not([class*="spice"]) {
     background-color: #27221d !important;
     background-image: none !important;
-    border-color: #463d34 !important;
+    border-color: #4a4037 !important;
     color: #f4efe6 !important;
   }
 
-  html.dark:root [data-mm-dark-pill="true"] :is(span, strong, b, p, a, small, svg),
-  html[data-theme="dark"]:root [data-mm-dark-pill="true"] :is(span, strong, b, p, a, small, svg) {
+  html.dark:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(
+    [data-mm-dark-pill="true"],
+    [class*="badge"],
+    [class*="tag"],
+    [class*="pill"],
+    [class*="chip"],
+    [class*="diet"],
+    [class*="category"],
+    [class*="time"],
+    [class*="duration"],
+    [class*="hint"],
+    [class*="supermarket"],
+    [class*="source"]
+  ):not(.mm-visitor-pill):not(.mm-nav-ig):not([class*="heat"]):not([class*="spice"]) :is(span, strong, b, p, a, small, svg),
+  html[data-theme="dark"]:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(
+    [data-mm-dark-pill="true"],
+    [class*="badge"],
+    [class*="tag"],
+    [class*="pill"],
+    [class*="chip"],
+    [class*="diet"],
+    [class*="category"],
+    [class*="time"],
+    [class*="duration"],
+    [class*="hint"],
+    [class*="supermarket"],
+    [class*="source"]
+  ):not(.mm-visitor-pill):not(.mm-nav-ig):not([class*="heat"]):not([class*="spice"]) :is(span, strong, b, p, a, small, svg) {
     color: #f4efe6 !important;
   }
 
-  /* 3. Form inputs & selects */
-  html.dark:root :is(main, article, section) :is(input, select, textarea),
-  html[data-theme="dark"]:root :is(main, article, section) :is(input, select, textarea) {
+  /* 3. High-contrast headings, body text, form fields & links across every page */
+  html.dark:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(h1, h2, h3, h4, h5, h6, strong, b, th),
+  html[data-theme="dark"]:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(h1, h2, h3, h4, h5, h6, strong, b, th) {
+    color: #f6f1e9 !important;
+  }
+
+  html.dark:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(p, li, dt, dd, td, label, small, span, blockquote, figcaption):not(.mm-star-filled):not(.mm-star-empty):not([data-mm-contrast="dark"]),
+  html[data-theme="dark"]:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(p, li, dt, dd, td, label, small, span, blockquote, figcaption):not(.mm-star-filled):not(.mm-star-empty):not([data-mm-contrast="dark"]) {
+    color: #dfd8ce !important;
+  }
+
+  html.dark:root :is(header:not(.mm-site-header), main, article, section, aside, footer) a:not([class*="btn"]):not([class*="button"]):not([data-mm-dark-pill]):not([data-mm-contrast="dark"]):not([data-mm-contrast="light"]),
+  html[data-theme="dark"]:root :is(header:not(.mm-site-header), main, article, section, aside, footer) a:not([class*="btn"]):not([class*="button"]):not([data-mm-dark-pill]):not([data-mm-contrast="dark"]):not([data-mm-contrast="light"]) {
+    color: #fbbf24 !important;
+  }
+
+  html.dark:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(input, select, textarea),
+  html[data-theme="dark"]:root :is(header:not(.mm-site-header), main, article, section, aside, footer) :is(input, select, textarea) {
     background-color: #221e1a !important;
-    border-color: #463d34 !important;
+    border-color: #4a4037 !important;
     color: #f4efe6 !important;
   }
 
-  /* 4. Guaranteed WCAG Foreground Contrast Enforcement */
+  /* 4. Runtime contrast attributes */
   html.dark:root [data-mm-contrast="light"],
   html[data-theme="dark"]:root [data-mm-contrast="light"] {
     color: #f4efe6 !important;
@@ -789,7 +901,7 @@ a.mm-card-stars:hover {
 
   html.dark:root [data-mm-contrast="muted"],
   html[data-theme="dark"]:root [data-mm-contrast="muted"] {
-    color: #d4cdc2 !important;
+    color: #dfd8ce !important;
   }
 
   html.dark:root [data-mm-contrast="link"],
@@ -800,13 +912,5 @@ a.mm-card-stars:hover {
   html.dark:root [data-mm-contrast="dark"],
   html[data-theme="dark"]:root [data-mm-contrast="dark"] {
     color: #14110e !important;
-  }
-
-  /* 5. Related recipe cards ("More in ...") */
-  html.dark:root main a[href*="/recipes/"]:has(h2, h3, h4, svg, img),
-  html[data-theme="dark"]:root main a[href*="/recipes/"]:has(h2, h3, h4, svg, img) {
-    background-color: #1c1916 !important;
-    border-color: #362f29 !important;
-    color: #f4efe6 !important;
   }
 }
