@@ -235,6 +235,8 @@ describe("Masala Mood — Google Recipe Structured Data (JSON-LD)", () => {
         assert.ok(recipeNode, slug + " missing Recipe JSON-LD");
         assert.ok(recipeNode.author && recipeNode.author.name, slug + " missing JSON-LD author");
         assert.ok(recipeNode.nutrition && recipeNode.nutrition.calories, slug + " missing JSON-LD nutrition");
+        const visibleBody = html.replace(/<script[\s\S]*?<\/script>/gi, "");
+        assert.ok(visibleBody.includes("kcal"), slug + " missing visible kcal nutrition badge");
         assert.ok(Array.isArray(recipeNode.recipeInstructions) && recipeNode.recipeInstructions.length > 0, slug + " missing recipeInstructions");
         for (const step of recipeNode.recipeInstructions) {
           assert.match(step.url || "", /#step-\d+$/, slug + " step missing fragment url");
