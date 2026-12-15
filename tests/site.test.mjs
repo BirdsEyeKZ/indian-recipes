@@ -207,3 +207,40 @@ describe("Masala Mood — All-Recipes Micro-Animations & Timer Coverage", () => 
     }
   });
 });
+
+describe("Masala Mood — Google Recipe Structured Data (JSON-LD)", () => {
+  it("includes author, nutrition, and step url/image fields on compiled recipe pages", () => {
+    const slugPage = fs.readFileSync("src/pages/recipes/[slug].astro", "utf8");
+    assert.match(slugPage, /__enrichRecipeJsonLd/);
+    assert.match(slugPage, /NutritionInformation/);
+    assert.match(slugPage, /#step-/);
+
+    if (fs.existsSync("dist/recipes")) {
+      const builtSlugs = fs.readdirSync("dist/recipes").filter((d) =>
+        fs.existsSync(path.join("dist/recipes", d, "index.html"))
+      );
+      assert.ok(builtSlugs.length >= 62, "Expected at least 62 built recipe pages, found " + builtSlugs.length);
+
+      for (const slug of builtSlugs) {
+        const html = fs.readFileSync(path.join("dist/recipes", slug, "index.html"), "utf8");
+        const scripts = Array.from(html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi));
+        let recipeNode = null;
+        for (const m of scripts) {
+          const parsed = JSON.parse(m[1]);
+          if (parsed["@type"] === "Recipe") recipeNode = parsed;
+          else if (Array.isArray(parsed["@graph"])) {
+            recipeNode = parsed["@graph"].find((n) => n["@type"] === "Recipe") || recipeNode;
+          }
+        }
+        assert.ok(recipeNode, slug + " missing Recipe JSON-LD");
+        assert.ok(recipeNode.author && recipeNode.author.name, slug + " missing JSON-LD author");
+        assert.ok(recipeNode.nutrition && recipeNode.nutrition.calories, slug + " missing JSON-LD nutrition");
+        assert.ok(Array.isArray(recipeNode.recipeInstructions) && recipeNode.recipeInstructions.length > 0, slug + " missing recipeInstructions");
+        for (const step of recipeNode.recipeInstructions) {
+          assert.match(step.url || "", /#step-\d+$/, slug + " step missing fragment url");
+          assert.match(step.image || "", /^https:\/\/masalamood\.com\//, slug + " step missing absolute image URL");
+        }
+      }
+    }
+  });
+});

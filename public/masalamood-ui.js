@@ -797,6 +797,12 @@
 
     attachSteamToHero();
     injectInlineTimers();
+    const stepNodes = Array.from(document.querySelectorAll('[data-step], [class*="step-card"], [class*="instruction-step"], ol > li'))
+      .filter((el) => !el.closest('header, footer, nav, .mm-reviews-section'));
+    stepNodes.forEach((el, idx) => {
+      if (!el.id) el.id = 'step-' + (idx + 1);
+      el.dataset.mmStepAnchorAssigned = '1';
+    });
 
     if (!window.__mmTimersBound) {
       window.__mmTimersBound = true;

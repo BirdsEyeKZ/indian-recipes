@@ -38,6 +38,8 @@ const recipes = defineCollection({
       })
     ),
     pantryIds: z.array(z.string()).default([]),
+    calories: z.number().optional(),
+    videoUrl: z.string().url().optional(),
   }),
 });
 

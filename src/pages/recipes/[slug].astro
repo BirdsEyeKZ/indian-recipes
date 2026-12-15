@@ -68,13 +68,101 @@ const jsonLd: Record<string, unknown> = {
     text: step.text,
   })),
 };
+
+function __estimateRecipeCalories(entry: any): number {
+  if (typeof entry?.data?.calories === 'number' && entry.data.calories > 0) {
+    return Math.round(entry.data.calories);
+  }
+  const cat = String(entry?.data?.category || '').toLowerCase();
+  const title = String(entry?.data?.title || '').toLowerCase();
+  if (/coffee|chai|lassi/.test(title)) return 145;
+  if (/raita|chutney/.test(title)) return 85;
+  if (/naan|chapati|paratha/.test(title)) return 210;
+  if (/rice|poha|upma|idli|dosa/.test(title)) return 260;
+  if (/halwa|kheer|jamun/.test(title) || cat.includes('sweet')) return 295;
+  if (/butter chicken|tikka masala|biryani|rogan josh|korma|malai kofta|shahi paneer|dal makhani/.test(title)) return 410;
+  if (cat.includes('chicken') || cat.includes('meat')) return 375;
+  return 310;
+}
+
+function __enrichRecipeJsonLd(raw: any, entry: any, siteUrl: URL | undefined) {
+  if (!raw || typeof raw !== 'object') return raw;
+  const base = (siteUrl ? String(siteUrl) : 'https://masalamood.com').replace(/\/$/, '');
+  const slug = String(entry?.slug || entry?.id || '').replace(/\.md$/, '');
+  const recipeUrl = base + '/recipes/' + slug + '/';
+
+  const applyToRecipe = (node: any) => {
+    if (!node || node['@type'] !== 'Recipe') return node;
+    const rawImg = Array.isArray(node.image)
+      ? node.image[0]
+      : (node.image || entry?.data?.image || '/images/recipes/' + slug + '.svg');
+    const imgStr = String(rawImg);
+    const absImg = /^https?:\/\//i.test(imgStr)
+      ? imgStr
+      : base + (imgStr.startsWith('/') ? '' : '/') + imgStr;
+
+    if (!node.author || typeof node.author === 'string') {
+      node.author = {
+        '@type': 'Organization',
+        name: typeof node.author === 'string' ? node.author : 'Masala Mood',
+        url: base + '/about/'
+      };
+    }
+
+    if (!node.nutrition) {
+      node.nutrition = {
+        '@type': 'NutritionInformation',
+        calories: __estimateRecipeCalories(entry) + ' kcal',
+        servingSize: '1 serving'
+      };
+    }
+
+    if (Array.isArray(node.recipeInstructions)) {
+      node.recipeInstructions = node.recipeInstructions.map((step: any, idx: number) => {
+        const stepObj = typeof step === 'string'
+          ? { '@type': 'HowToStep', text: step }
+          : { '@type': 'HowToStep', ...step };
+        return {
+          ...stepObj,
+          position: stepObj.position || idx + 1,
+          url: recipeUrl + '#step-' + (idx + 1),
+          image: stepObj.image || absImg
+        };
+      });
+    }
+
+    if (entry?.data?.videoUrl && !node.video) {
+      node.video = {
+        '@type': 'VideoObject',
+        name: node.name || entry.data.title,
+        description: node.description || entry.data.subtitle,
+        thumbnailUrl: [absImg],
+        uploadDate: entry.data.publishDate || '2026-12-13',
+        contentUrl: entry.data.videoUrl,
+        embedUrl: entry.data.videoUrl
+      };
+    }
+
+    return node;
+  };
+
+  if (Array.isArray(raw)) {
+    return raw.map(applyToRecipe);
+  }
+  if (Array.isArray(raw['@graph'])) {
+    raw['@graph'] = raw['@graph'].map(applyToRecipe);
+    return raw;
+  }
+  return applyToRecipe(raw);
+}
+
 ---
 
 <BaseLayout
   title={`${data.title} | Masala Mood Cooking`}
   description={data.subtitle}
   image={heroImage}
-  jsonLd={jsonLd}
+  jsonLd={__enrichRecipeJsonLd(jsonLd, entry, Astro.site)}
 >
   <main class="mx-auto max-w-3xl px-4 py-8 sm:py-10">
     <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-xs font-bold text-[#6E4730] print:hidden">
