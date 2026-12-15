@@ -705,8 +705,6 @@
   }
 
   function attachSteamToHero() {
-    if (document.querySelector(".mm-demo-steam-layer")) return;
-
     const dishImg = document.querySelector(
       'main img[src*="/images/recipes/"], article img[src*="/images/recipes/"], img[src*="/images/recipes/"]'
     );
@@ -724,6 +722,7 @@
       }
     } else {
       const largeSvg = Array.from(document.querySelectorAll("main svg, article svg")).find((svg) => {
+        if (svg.classList.contains("mm-steam-svg")) return false;
         const vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
         return (vb.length === 4 && vb[2] >= 300) || svg.getBoundingClientRect().width >= 180;
       });
@@ -735,19 +734,28 @@
       }
     }
 
-    if (!hostBox) return;
+    if (!hostBox || hostBox.querySelector(".mm-demo-steam-layer")) return;
 
     const steamLayer = document.createElement("div");
     steamLayer.className = "mm-demo-steam-layer";
     steamLayer.innerHTML = [
-      '<svg viewBox="0 0 140 90" aria-hidden="true">',
-      '  <path class="mm-steam-wisp" d="M45 75 C38 58, 52 44, 44 24" />',
-      '  <path class="mm-steam-wisp" d="M70 78 C63 58, 77 42, 69 20" />',
-      '  <path class="mm-steam-wisp" d="M95 75 C88 58, 102 44, 94 24" />',
+      '<svg class="mm-steam-svg" viewBox="0 0 180 110" aria-hidden="true">',
+      '  <g class="mm-steam-group">',
+      '    <path class="mm-steam-halo" d="M54 92 C44 72, 64 54, 52 28" />',
+      '    <path class="mm-steam-core" d="M54 92 C44 72, 64 54, 52 28" />',
+      '  </g>',
+      '  <g class="mm-steam-group">',
+      '    <path class="mm-steam-halo" d="M90 96 C78 72, 102 50, 88 22" />',
+      '    <path class="mm-steam-core" d="M90 96 C78 72, 102 50, 88 22" />',
+      '  </g>',
+      '  <g class="mm-steam-group">',
+      '    <path class="mm-steam-halo" d="M126 92 C116 72, 136 54, 124 28" />',
+      '    <path class="mm-steam-core" d="M126 92 C116 72, 136 54, 124 28" />',
+      '  </g>',
       '</svg>',
-      '<span class="mm-spice-mote" style="left:42%;top:48%;--dx:-10px;animation-delay:0.35s;"></span>',
-      '<span class="mm-spice-mote" style="left:51%;top:44%;--dx:12px;animation-delay:1.4s;background:#f97316;"></span>',
-      '<span class="mm-spice-mote" style="left:58%;top:50%;--dx:-6px;animation-delay:2.3s;background:#84cc16;"></span>'
+      '<span class="mm-spice-mote" style="left:41%;top:46%;--dx:-12px;animation-delay:0.35s;"></span>',
+      '<span class="mm-spice-mote" style="left:51%;top:41%;--dx:14px;animation-delay:1.4s;background:#ea580c;"></span>',
+      '<span class="mm-spice-mote" style="left:59%;top:48%;--dx:-8px;animation-delay:2.3s;background:#65a30d;"></span>'
     ].join("");
     hostBox.appendChild(steamLayer);
   }

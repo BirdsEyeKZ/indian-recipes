@@ -168,12 +168,14 @@ describe("Masala Mood — All-Recipes Micro-Animations & Timer Coverage", () => 
     const css = read("public/masalamood-ui.css");
     const js = read("public/masalamood-ui.js");
 
-    assert.match(css, /@keyframes mmSteamRise/);
+    assert.match(css, /@keyframes mmSteamTrail/);
     assert.match(css, /@keyframes mmSpiceFloat/);
     assert.match(css, /@keyframes mmStepBurst/);
     assert.match(css, /\.mm-inline-timer/);
     assert.match(js, /initRecipeAnimations/);
     assert.match(js, /mm-demo-steam-layer/);
+    assert.match(js, /mm-steam-halo/);
+    assert.match(js, /mm-steam-core/);
     assert.match(js, /mm-inline-timer/);
     assert.doesNotMatch(js, /DEMO_SLUG/);
 
